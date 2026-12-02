@@ -31,9 +31,9 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Invite code | A one-time code or link that joins your two accounts | The parent who invites | Used to link accounts |
 | Children's profiles | First name and colour; optional birthday and photo | Either parent | Both parents |
 | Children's school notes (optional) | School and contact. Only add contact details you need for your child's care. | Either parent | Both parents |
-| Calendar | Custody pattern, handoffs, swap requests, holidays, events | Either parent | Both parents |
+| Calendar | Custody pattern, handoffs, swap requests, holidays, events; for a request, the time an answer is asked for | Either parent | Both parents |
 | Expenses | Description, amount, date, who paid, split, category, child, receipt photo, approvals, decline reasons, edit history, settled status; recurring expense rules | Either parent | Both parents |
-| Messages | Text, sent time, viewed time; lines recording decisions | Either parent | Both parents |
+| Messages | Text, sent time, viewed time; whether a message asks for an answer and by when, which question a message answers, and when and how a question was answered; lines recording decisions | Either parent | Both parents |
 | Family settings | Currency symbol | Either parent | Both parents |
 | To-dos and activity | To-dos and due dates; a log of recent changes (last 300) | Either parent | Both parents |
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
@@ -145,6 +145,7 @@ The "Check tone" helper reads your draft on your phone only. Your text is never 
 | Server backups | Overwritten within 7 days |
 | Notification tokens and alert settings | Until you sign out on that phone (if it's offline then, as soon as it's back online) or delete your account. If you remove the app, we delete them soon after an alert can't reach that phone. |
 | Sent alerts (which phones an alert went to, and its words) | 1 hour |
+| Which requests and questions already had their reminder alert (an ID and the time, never the words) | 14 days |
 | Alert sending problems (an error code, never the words) | 30 days |
 | Support emails | 24 months |
 | Billing records | As long as tax law requires (5 years) |
