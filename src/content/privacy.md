@@ -31,9 +31,9 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Invite code | A one-time code or link that joins your two accounts | The parent who invites | Used to link accounts |
 | Children's profiles | First name and colour; optional birthday and photo | Either parent | Both parents |
 | Children's school notes (optional) | School and contact. Only add contact details you need for your child's care. | Either parent | Both parents |
-| Calendar | Custody pattern, handoffs, swap requests, holidays, events | Either parent | Both parents |
+| Calendar | Custody pattern, handoffs, swap requests, holidays, events; for a request, the time an answer is asked for | Either parent | Both parents |
 | Expenses | Description, amount, date, who paid, split, category, child, receipt photo, approvals, decline reasons, edit history, settled status; recurring expense rules | Either parent | Both parents |
-| Messages | Text, sent time, viewed time; lines recording decisions | Either parent | Both parents |
+| Messages | Text, sent time, viewed time; whether a message asks for an answer and by when, which question a message answers, and who answered a question, when and how (a Reply, or marked answered by the parent who asked; never any words). That a question was answered stays visible to both parents, even while one blocks the other. Lines recording decisions | Either parent | Both parents |
 | Family settings | Currency symbol | Either parent | Both parents |
 | To-dos and activity | To-dos and due dates; a log of recent changes (last 300) | Either parent | Both parents |
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
@@ -69,7 +69,7 @@ The app reads your phone's language on the phone, only to show dates in your reg
 | Keep entries that mention you, including ones made before you joined | Our legitimate interest in letting both parents keep one shared record |
 | Manage subscriptions | Contract |
 | Keep billing and tax records | Legal obligation |
-| Send notifications (you can turn them off) | Contract |
+| Send notifications, including one reminder before an answer is due (you can turn them off) | Contract |
 | Send the early-access invite you asked for, including through Apple's or Google's test lists | Steps you asked us to take before a contract |
 | Read any optional answers you give on the sign-up form, to help shape the app | Your consent |
 | Keep the service and our website secure and prevent misuse | Our legitimate interest in protecting the service and your data |
@@ -138,13 +138,14 @@ The "Check tone" helper reads your draft on your phone only. Your text is never 
 | Your account | Until you delete it |
 | Private notes | Until you delete them or your account |
 | Blocks | Until you unblock, or delete your account |
-| Shared records (messages with their sent and viewed times, calendar entries and requests, expenses, recurring expense rules, to-dos, the activity log and children's profiles) | While either parent's account is open. After you delete your account, they stay for the other parent, shown as from "Former member". We delete them 90 days after both accounts are closed. If no other parent is linked to your family, deleting your account deletes all the family's records within 30 days. |
+| Shared records (messages with their sent and viewed times and whether and how they were answered, calendar entries and requests, expenses, recurring expense rules, to-dos, the activity log and children's profiles) | While either parent's account is open. After you delete your account, they stay for the other parent, shown as from "Former member". We delete them 90 days after both accounts are closed. If no other parent is linked to your family, deleting your account deletes all the family's records within 30 days. |
 | Receipt photos | 3 months after they're added, or 2 weeks after the expense is approved or declined, whichever is later. While the expense is still waiting for a reply, the photo stays. A new photo that replaces a receipt starts a new 3 months. The app shows a "Kept until" date under each photo, so you can save a copy to your phone first. We delete the photo within a day after that date. The expense itself stays. |
 | Photos that aren't attached to anything (for example, one picked for an expense you didn't save) | Within 2 days |
 | Unused invite codes | 30 days |
 | Server backups | Overwritten within 7 days |
 | Notification tokens and alert settings | Until you sign out on that phone (if it's offline then, as soon as it's back online) or delete your account. If you remove the app, we delete them soon after an alert can't reach that phone. |
 | Sent alerts (which phones an alert went to, and its words) | 1 hour |
+| Which requests and questions already had their reminder alert (an ID and the time, kept only on our servers, never the words) | 14 days |
 | Alert sending problems (an error code, never the words) | 30 days |
 | Support emails | 24 months |
 | Billing records | As long as tax law requires (5 years) |
@@ -167,7 +168,7 @@ We may keep data longer if the law requires it, or to deal with a legal claim. W
     - if you delete in the app, the list of message records you saved on that phone (the PDFs stay where you saved them).
 - **Open requests:** your requests still waiting for an answer (swaps, holidays, schedule changes, expenses and recurring expenses) are marked withdrawn, so your co-parent isn't left waiting. They stay in the shared history like other records.
 - **What we keep, and why:**
-    - Shared records (messages with their sent and viewed times, calendar entries and requests, expenses, recurring expense rules, to-dos, the activity log and children's profiles) stay for the other parent (section 11). Your name on them is replaced with "Former member". If no other parent is linked, we delete them within 30 days. Receipt photos are still deleted on their usual date (section 11).
+    - Shared records (messages with their sent and viewed times and whether and how they were answered, calendar entries and requests, expenses, recurring expense rules, to-dos, the activity log and children's profiles) stay for the other parent (section 11). Your name on them is replaced with "Former member". If no other parent is linked, we delete them within 30 days. Receipt photos are still deleted on their usual date (section 11).
     - Billing records are kept for as long as tax law requires (5 years).
     - We also ask RevenueCat, which tracks subscription status for us, to delete your subscription record.
 - **Subscriptions:** deleting your account doesn't cancel a subscription. We can't cancel it for you, so cancel it in the App Store or Google Play first.

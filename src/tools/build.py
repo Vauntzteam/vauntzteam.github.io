@@ -46,8 +46,9 @@ LAUNCH = "27 November 2026"
 PAGES = {
     "privacy": dict(
         title="Privacy Policy", h1="Privacy Policy", toc=True, legal=True,
-        version="1.8 (pre-launch)", updated="27 November 2026",
-        history=[("1.8 (pre-launch)", "27 November 2026", "this whole policy now applies, from 27 November 2026, including to testers (the effective date and the note at the top)."),
+        version="1.9 (pre-launch)", updated="2 December 2026",
+        history=[("1.9 (pre-launch)", "2 December 2026", "a swap, holiday, schedule change or message can now ask for an answer by a time. We keep that time, which question a message answers, and who answered a question, when and how. We also keep a short record of which items already had their one reminder alert, for 14 days (sections 4, 5, 11 and 12)."),
+                 ("1.8 (pre-launch)", "27 November 2026", "this whole policy now applies, from 27 November 2026, including to testers (the effective date and the note at the top)."),
                  ("1.7 (pre-launch)", "27 November 2026", "people in the European Economic Area and the United Kingdom can join our closed tests as testers, and this policy covers their data in the same way; Evenstep still isn't offered to the public there (sections 2 and 5)."),
                  ("1.6 (pre-launch)", "20 November 2026", "message records: you can save your messages as a PDF on your phone; what one holds, and that a parent who blocked may include the messages their block hides (sections 4 and 16); the list of records you saved stays on your phone, and deleting your account in the app deletes it (sections 4 and 12); security logs show which requests were made (section 4); the app has no backup file, backup reminder or date-format setting, so that wording now names expense reports and message records and the Appearance setting (sections 4, 12 and 16)."),
                  ("1.5 (pre-launch)", "20 November 2026", "a message, expense or recurring expense you save when the app can't reach us is kept on your phone until it's sent (section 4)."),
