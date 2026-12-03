@@ -17,7 +17,7 @@
 - In an emergency, call your local emergency number.
 - We don't promise that a court will accept the app's records.
 - The tone check only makes suggestions. You decide what to send, and you're responsible for what you send.
-- Calm view, if you turn it on, only folds messages on your own screen. It may fold a message that isn't upsetting or miss one that is, and it never changes or deletes a message.
+- Calm view, if you turn it on, only folds messages on your own screen. It may fold a message that isn't upsetting or miss one that is. A folded message still counts as viewed once you open the conversation. Calm view never changes or deletes a message.
 - The app records expenses and who owes what. It doesn't move money.
 
 ## 4. Evenstep Plus subscription and free trial
