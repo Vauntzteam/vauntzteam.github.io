@@ -40,7 +40,12 @@ No. Messages are permanent and time-stamped, so both parents can rely on them. T
 
 - **Expense reports:** Money > Report gives you an Excel or PDF file.
 - **Message records:** Messages > Save a record (PDF) saves a PDF of your messages with your co-parent: all of them, the last 3 months or dates you choose. It shows who sent each one, and when it was sent and viewed. Your co-parent isn't told. Settings > Records you saved lists them, on this phone only.
+- **Calendar records:** Calendar > Save a record (PDF), at the bottom, saves a PDF of every change to your shared calendar: schedule changes, swaps, holidays and events, who made each one and when, and how each request ended. The same choices of dates, and your co-parent isn't told.
 - **Receipt photos:** tap Save or share under the photo. We delete them about 3 months after they're added.
+
+### Can I avoid reading heated messages straight away?
+
+Yes. Turn on Settings > Calm view. A message from your co-parent that may be upsetting then shows as "This message may be upsetting" until you tap Show it. It works on your phone only, your co-parent isn't told, and the message itself never changes.
 
 ### Report a problem with your co-parent
 

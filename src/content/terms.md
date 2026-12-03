@@ -17,6 +17,7 @@
 - In an emergency, call your local emergency number.
 - We don't promise that a court will accept the app's records.
 - The tone check only makes suggestions. You decide what to send, and you're responsible for what you send.
+- Calm view, if you turn it on, only folds messages on your own screen. It may fold a message that isn't upsetting or miss one that is, and it never changes or deletes a message.
 - The app records expenses and who owes what. It doesn't move money.
 
 ## 4. Evenstep Plus subscription and free trial
@@ -28,7 +29,7 @@
     - Your subscription renews automatically at the end of each period unless you cancel.
     - On the App Store, cancel at least 24 hours before the period ends, or you'll be charged for the next one.
     - To avoid being charged after a free trial, cancel before the trial ends.
-- **One subscription covers both linked parents.** If it ends, both of you can still see everything and save expense reports and message records. Adding and editing pause until one of you subscribes again.
+- **One subscription covers both linked parents.** If it ends, both of you can still see everything and save expense reports, message records and calendar records. Adding and editing pause until one of you subscribes again.
 - **If the subscriber deletes their account,** the other parent keeps Plus until the end of the period already paid for. After that, Plus ends for both of you, even if the subscription keeps renewing in the store. We can't cancel it for you, so cancel in the App Store or Google Play first.
 - **Price changes:** Apple and Google tell you about price changes and ask for consent where the law requires it.
 
