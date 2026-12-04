@@ -46,8 +46,9 @@ LAUNCH = "27 November 2026"
 PAGES = {
     "privacy": dict(
         title="Privacy Policy", h1="Privacy Policy", toc=True, legal=True,
-        version="1.11 (pre-launch)", updated="4 December 2026",
-        history=[("1.11 (pre-launch)", "4 December 2026", "an expense can have a date to pay by, and the parent who owes can mark an expense or the balance as paid. We keep that mark: who made it, when, the amount, which expenses it covers, and whether and when it was taken back. Expense reports show both (sections 4, 11, 12 and 16)."),
+        version="1.12 (pre-launch)", updated="4 December 2026",
+        history=[("1.12 (pre-launch)", "4 December 2026", "event reminders: each parent's phones can get a reminder at about 6 pm the day before calendar events, saying only how many there are. Each phone's alert settings now include Event reminders, and your saved time zone sets when the reminder comes (sections 4, 5 and 9)."),
+                 ("1.11 (pre-launch)", "4 December 2026", "an expense can have a date to pay by, and the parent who owes can mark an expense or the balance as paid. We keep that mark: who made it, when, the amount, which expenses it covers, and whether and when it was taken back. Expense reports show both (sections 4, 11, 12 and 16)."),
                  ("1.10 (pre-launch)", "3 December 2026", "calendar records: you can save the calendar's history as a PDF on your phone, and what one holds (sections 4, 12 and 16); Calm view, an optional setting kept on your phone, uses the on-phone tone check to fold a message that may be upsetting, and a folded message still counts as viewed (sections 4 and 8); the log of changes is kept in full, not just the last 300 changes (section 4); your public holidays choice stays on your phone, and the phone's language and time zone also pick the public holidays first shown and suggest the family's currency (section 4)."),
                  ("1.9 (pre-launch)", "2 December 2026", "a swap, holiday, schedule change or message can now ask for an answer by a time. We keep that time, which question a message answers, and who answered a question, when and how. We also keep a short record of which items already had their one reminder alert, for 14 days (sections 4, 5, 11 and 12)."),
                  ("1.8 (pre-launch)", "27 November 2026", "this whole policy now applies, from 27 November 2026, including to testers (the effective date and the note at the top)."),
@@ -64,8 +65,9 @@ PAGES = {
                "This whole policy has applied since 27 November 2026, including to testers."),
     "terms": dict(
         title="Terms of Use", h1="Terms of Use", toc=True, legal=True,
-        version="1.4 (pre-launch)", updated="3 December 2026",
-        history=[("1.4 (pre-launch)", "3 December 2026", "Calm view only folds messages on your own screen, may get it wrong, and a folded message still counts as viewed (section 3); if a subscription ends, you can also still save calendar records (section 4)."),
+        version="1.5 (pre-launch)", updated="4 December 2026",
+        history=[("1.5 (pre-launch)", "4 December 2026", "alerts and reminders can arrive late or not at all, and the calendar in the app is the record (section 3)."),
+                 ("1.4 (pre-launch)", "3 December 2026", "Calm view only folds messages on your own screen, may get it wrong, and a folded message still counts as viewed (section 3); if a subscription ends, you can also still save calendar records (section 4)."),
                  ("1.3 (pre-launch)", "27 November 2026", "these Terms now apply, from 27 November 2026, including to testers (the effective date and the note at the top)."),
                  ("1.2 (pre-launch)", "27 November 2026", "the US price of Evenstep Plus is now US$4.99 a month or US$38.99 a year (section 4)."),
                  ("1.1 (pre-launch)", "21 November 2026", "if a subscription ends, you can still see everything and save expense reports and message records; the app has no backup file (section 4)."),
