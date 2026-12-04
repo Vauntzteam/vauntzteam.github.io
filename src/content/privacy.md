@@ -35,7 +35,7 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Expenses | Description, amount, date, who paid, split, category, child, receipt photo, approvals, decline reasons, edit history, settled status; recurring expense rules | Either parent | Both parents |
 | Messages | Text, sent time, viewed time; whether a message asks for an answer and by when, which question a message answers, and who answered a question, when and how (a Reply, or marked answered by the parent who asked; never any words). That a question was answered stays visible to both parents, even while one blocks the other. Lines recording decisions | Either parent | Both parents |
 | Family settings | Currency symbol | Either parent | Both parents |
-| To-dos and activity | To-dos and due dates; a log of recent changes (last 300) | Either parent | Both parents |
+| To-dos and activity | To-dos and due dates; a log of changes (what changed, who changed it and when), which calendar records are made from | Either parent | Both parents |
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
 | Blocks | That you blocked your co-parent's messages, and when. Their new messages are kept but hidden from you until you unblock (or you choose to include them in a message record you save), and while you block, the app doesn't mark their messages as viewed. | You | Only you (your co-parent isn't told) |
 | Subscription | Plan, status, renewal dates, store transaction ID (never card numbers) | Apple or Google, through RevenueCat | Both parents see whether the family has Plus |
@@ -51,13 +51,14 @@ Receipt photos may show names, addresses or the last digits of a card, so crop t
 
 **Kept only on your phone (we never receive it):**
 
-- your Appearance setting (light, dark or the phone's);
-- report files you save (expense reports and message records), unless you send them to us;
-- a list of the message records you saved (the dates each one covers, how many messages it holds and when you saved it), shown in Settings. Signing out or deleting your account deletes the list.
+- your Appearance setting (light, dark or the phone's) and your Calm view setting (section 8);
+- your public holidays choice (country and region);
+- report files you save (expense reports, message records and calendar records), unless you send them to us;
+- a list of the message and calendar records you saved (the dates each one covers, how many messages or changes it holds and when you saved it), shown in Settings. Signing out or deleting your account deletes the list.
 
 **Kept on your phone until it's sent:** a message, expense or recurring expense (with its receipt photo) that you save when the app can't reach us, for example without signal. The app sends it by itself once you're back online with the app open, then deletes the phone's copy. A message shows the time it reaches us. If you choose not to send it, or it can't be sent and you remove it, it's deleted from your phone. Signing out or deleting your account deletes it too.
 
-The app reads your phone's language on the phone, only to show dates in your region's style. It saves your time zone with your account, so "today" is right for both parents.
+The app reads your phone's language and time zone on the phone, to show dates in your region's style, to pick the public holidays it first shows and to suggest the family's currency. It saves your time zone with your account, so "today" is right for both parents.
 
 ## 5. Why we use it and our legal bases
 
@@ -98,6 +99,8 @@ We list EU and UK legal bases because your data is stored in the EU and people t
 ## 8. The tone check runs on your phone
 
 The "Check tone" helper reads your draft on your phone only. Your text is never sent to us or anyone else for this. Its suggestions are optional, and it makes no decisions about you.
+
+Calm view is off unless you turn it on in Settings. It uses the same check, on your phone only, to fold a message from your co-parent that may be upsetting until you choose to show it. What it finds isn't saved or sent anywhere, and it makes no decisions about anyone. The message itself doesn't change: we, your co-parent and any record you save still have it word for word. A folded message still counts as viewed when you open the conversation, like any other message. We aren't told that Calm view is on, and neither is your co-parent.
 
 ## 9. Who sees or receives your data
 
@@ -165,14 +168,14 @@ We may keep data longer if the law requires it, or to deal with a legal claim. W
     - your private notes and your blocks;
     - your notification tokens;
     - any unused invite codes;
-    - if you delete in the app, the list of message records you saved on that phone (the PDFs stay where you saved them).
+    - if you delete in the app, the list of message and calendar records you saved on that phone (the PDFs stay where you saved them).
 - **Open requests:** your requests still waiting for an answer (swaps, holidays, schedule changes, expenses and recurring expenses) are marked withdrawn, so your co-parent isn't left waiting. They stay in the shared history like other records.
 - **What we keep, and why:**
     - Shared records (messages with their sent and viewed times and whether and how they were answered, calendar entries and requests, expenses, recurring expense rules, to-dos, the activity log and children's profiles) stay for the other parent (section 11). Your name on them is replaced with "Former member". If no other parent is linked, we delete them within 30 days. Receipt photos are still deleted on their usual date (section 11).
     - Billing records are kept for as long as tax law requires (5 years).
     - We also ask RevenueCat, which tracks subscription status for us, to delete your subscription record.
 - **Subscriptions:** deleting your account doesn't cancel a subscription. We can't cancel it for you, so cancel it in the App Store or Google Play first.
-- **Export first:** save an expense report or a message record before you delete.
+- **Export first:** save an expense report, a message record or a calendar record before you delete.
 
 ## 13. Your rights
 
@@ -207,8 +210,8 @@ You need an email address to create an account. Everything else is optional, inc
 
 ## 16. Report files on your phone
 
-- **What's in them:** an expense report holds the expenses you chose, with any receipt photos we still keep. A message record holds the messages between you and your co-parent from the dates you chose: who sent each one, when it was sent and viewed, its words, and lines recording expenses and decisions. At the top it names the children (first names), both parents, who made it and when, and your phone's time zone. If you blocked your co-parent, it says so. Private notes, to-dos and messages not sent yet are never included.
-- **Made on your phone:** the app makes them from what you can already see in the app, plus, only if you tick the box, the messages your block hides. Your co-parent isn't told, and we keep no list of the records you make. Our security logs keep the app's requests for 7 days, like any request, so they may show that messages were fetched (section 11).
+- **What's in them:** an expense report holds the expenses you chose, with any receipt photos we still keep. A message record holds the messages between you and your co-parent from the dates you chose: who sent each one, when it was sent and viewed, its words, and lines recording expenses and decisions. At the top it names the children (first names), both parents, who made it and when, and your phone's time zone. If you blocked your co-parent, it says so. Private notes, to-dos and messages not sent yet are never included. A calendar record holds the changes to your shared calendar made in the dates you chose: schedule changes, swaps, holidays and events, with their details (such as an event's title and child, or a note sent with a swap), who made each change and when, by when an answer was asked, and how each request ended or that it's still open. At the top it names the same things as a message record. Private notes and your phone's public holidays are never included.
+- **Made on your phone:** the app makes them from what you can already see in the app, plus, only if you tick the box, the messages your block hides. A calendar record also uses the calendar's history that we already keep for both parents (who changed what, and when, removed events included). Your co-parent isn't told, and we keep no list of the records you make. Our security logs keep the app's requests for 7 days, like any request, so they may show that messages or the calendar's history were fetched (section 11).
 - **Where they go:** you choose where to save them, and we don't receive them.
 - **Keep them safe:** store them carefully, and only share them with people you trust.
 

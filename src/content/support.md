@@ -40,7 +40,12 @@ No. Messages are permanent and time-stamped, so both parents can rely on them. T
 
 - **Expense reports:** Money > Report gives you an Excel or PDF file.
 - **Message records:** Messages > Save a record (PDF) saves a PDF of your messages with your co-parent: all of them, the last 3 months or dates you choose. It shows who sent each one, and when it was sent and viewed. Your co-parent isn't told. Settings > Records you saved lists them, on this phone only.
+- **Calendar records:** Calendar > Save a record (PDF), at the bottom, saves a PDF of the changes to your shared calendar: schedule changes, swaps, holidays and events, who made each change and when, by when an answer was asked, and how each request ended. Choose all of them, the last 3 months or dates you choose (by when the change was made). Your co-parent isn't told. Settings > Records you saved lists them, on this phone only.
 - **Receipt photos:** tap Save or share under the photo. We delete them about 3 months after they're added.
+
+### Can I avoid reading heated messages straight away?
+
+Yes. In Settings, under Calm view, tick Fold heated messages. A message from your co-parent that may be upsetting then shows as "This message may be upsetting." until you tap Show it, and its words stay off Today and out of replies. It folds again the next time the app starts. A folded message still counts as viewed when you open the conversation. To report it, tap Show it first. Calm view works on your phone only, your co-parent isn't told, and the message itself never changes.
 
 ### Report a problem with your co-parent
 

@@ -46,8 +46,9 @@ LAUNCH = "27 November 2026"
 PAGES = {
     "privacy": dict(
         title="Privacy Policy", h1="Privacy Policy", toc=True, legal=True,
-        version="1.9 (pre-launch)", updated="2 December 2026",
-        history=[("1.9 (pre-launch)", "2 December 2026", "a swap, holiday, schedule change or message can now ask for an answer by a time. We keep that time, which question a message answers, and who answered a question, when and how. We also keep a short record of which items already had their one reminder alert, for 14 days (sections 4, 5, 11 and 12)."),
+        version="1.10 (pre-launch)", updated="3 December 2026",
+        history=[("1.10 (pre-launch)", "3 December 2026", "calendar records: you can save the calendar's history as a PDF on your phone, and what one holds (sections 4, 12 and 16); Calm view, an optional setting kept on your phone, uses the on-phone tone check to fold a message that may be upsetting, and a folded message still counts as viewed (sections 4 and 8); the log of changes is kept in full, not just the last 300 changes (section 4); your public holidays choice stays on your phone, and the phone's language and time zone also pick the public holidays first shown and suggest the family's currency (section 4)."),
+                 ("1.9 (pre-launch)", "2 December 2026", "a swap, holiday, schedule change or message can now ask for an answer by a time. We keep that time, which question a message answers, and who answered a question, when and how. We also keep a short record of which items already had their one reminder alert, for 14 days (sections 4, 5, 11 and 12)."),
                  ("1.8 (pre-launch)", "27 November 2026", "this whole policy now applies, from 27 November 2026, including to testers (the effective date and the note at the top)."),
                  ("1.7 (pre-launch)", "27 November 2026", "people in the European Economic Area and the United Kingdom can join our closed tests as testers, and this policy covers their data in the same way; Evenstep still isn't offered to the public there (sections 2 and 5)."),
                  ("1.6 (pre-launch)", "20 November 2026", "message records: you can save your messages as a PDF on your phone; what one holds, and that a parent who blocked may include the messages their block hides (sections 4 and 16); the list of records you saved stays on your phone, and deleting your account in the app deletes it (sections 4 and 12); security logs show which requests were made (section 4); the app has no backup file, backup reminder or date-format setting, so that wording now names expense reports and message records and the Appearance setting (sections 4, 12 and 16)."),
@@ -62,8 +63,9 @@ PAGES = {
                "This whole policy has applied since 27 November 2026, including to testers."),
     "terms": dict(
         title="Terms of Use", h1="Terms of Use", toc=True, legal=True,
-        version="1.3 (pre-launch)", updated="27 November 2026",
-        history=[("1.3 (pre-launch)", "27 November 2026", "these Terms now apply, from 27 November 2026, including to testers (the effective date and the note at the top)."),
+        version="1.4 (pre-launch)", updated="3 December 2026",
+        history=[("1.4 (pre-launch)", "3 December 2026", "Calm view only folds messages on your own screen, may get it wrong, and a folded message still counts as viewed (section 3); if a subscription ends, you can also still save calendar records (section 4)."),
+                 ("1.3 (pre-launch)", "27 November 2026", "these Terms now apply, from 27 November 2026, including to testers (the effective date and the note at the top)."),
                  ("1.2 (pre-launch)", "27 November 2026", "the US price of Evenstep Plus is now US$4.99 a month or US$38.99 a year (section 4)."),
                  ("1.1 (pre-launch)", "21 November 2026", "if a subscription ends, you can still see everything and save expense reports and message records; the app has no backup file (section 4)."),
                  ("1.0 (pre-launch)", "22 October 2026", "first published.")],
