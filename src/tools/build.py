@@ -66,7 +66,7 @@ PAGES = {
     "terms": dict(
         title="Terms of Use", h1="Terms of Use", toc=True, legal=True,
         version="1.5 (pre-launch)", updated="4 December 2026",
-        history=[("1.5 (pre-launch)", "4 December 2026", "alerts and reminders can arrive late or not at all, and the calendar in the app is the record (section 3)."),
+        history=[("1.5 (pre-launch)", "4 December 2026", "alerts and reminders can arrive late or not at all, so don't rely on them alone: check the app (section 3)."),
                  ("1.4 (pre-launch)", "3 December 2026", "Calm view only folds messages on your own screen, may get it wrong, and a folded message still counts as viewed (section 3); if a subscription ends, you can also still save calendar records (section 4)."),
                  ("1.3 (pre-launch)", "27 November 2026", "these Terms now apply, from 27 November 2026, including to testers (the effective date and the note at the top)."),
                  ("1.2 (pre-launch)", "27 November 2026", "the US price of Evenstep Plus is now US$4.99 a month or US$38.99 a year (section 4)."),
