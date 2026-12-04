@@ -18,6 +18,7 @@
 - We don't promise that a court will accept the app's records.
 - The tone check only makes suggestions. You decide what to send, and you're responsible for what you send.
 - Calm view, if you turn it on, only folds messages on your own screen. It may fold a message that isn't upsetting or miss one that is. A folded message still counts as viewed once you open the conversation. Calm view never changes or deletes a message.
+- Alerts and reminders can arrive late or not at all, for example when a phone is off or offline. Don't rely on them alone: check the app.
 - The app records expenses and who owes what. It doesn't move money.
 
 ## 4. Evenstep Plus subscription and free trial

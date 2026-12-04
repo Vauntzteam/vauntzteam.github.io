@@ -39,7 +39,7 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
 | Blocks | That you blocked your co-parent's messages, and when. Their new messages are kept but hidden from you until you unblock (or you choose to include them in a message record you save), and while you block, the app doesn't mark their messages as viewed. | You | Only you (your co-parent isn't told) |
 | Subscription | Plan, status, renewal dates, store transaction ID (never card numbers) | Apple or Google, through RevenueCat | Both parents see whether the family has Plus |
-| Device | Notification token, which alerts the phone gets (Calendar, Money, Messages) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
+| Device | Notification token, which alerts the phone gets (Calendar, Money, Messages, Event reminders) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
 | Support emails | What you send us. Bug-report drafts include the app version, screen, theme and mode. A message report includes who sent the message, its text, when it was sent and its ID. | You | Not shown |
 | Security logs | IP address, times, which requests were made, errors, kept by Supabase, our app's hosting provider | Automatically | Not shown |
 | Website visits | IP address, browser type and the pages requested, kept in our website host's logs | Your browser | Not shown |
@@ -58,7 +58,7 @@ Receipt photos may show names, addresses or the last digits of a card, so crop t
 
 **Kept on your phone until it's sent:** a message, expense or recurring expense (with its receipt photo) that you save when the app can't reach us, for example without signal. The app sends it by itself once you're back online with the app open, then deletes the phone's copy. A message shows the time it reaches us. If you choose not to send it, or it can't be sent and you remove it, it's deleted from your phone. Signing out or deleting your account deletes it too.
 
-The app reads your phone's language and time zone on the phone, to show dates in your region's style, to pick the public holidays it first shows and to suggest the family's currency. It saves your time zone with your account, so "today" is right for both parents.
+The app reads your phone's language and time zone on the phone, to show dates in your region's style, to pick the public holidays it first shows and to suggest the family's currency. It saves your time zone with your account, so "today" is right for both parents and event reminders come in your evening.
 
 ## 5. Why we use it and our legal bases
 
@@ -70,7 +70,7 @@ The app reads your phone's language and time zone on the phone, to show dates in
 | Keep entries that mention you, including ones made before you joined | Our legitimate interest in letting both parents keep one shared record |
 | Manage subscriptions | Contract |
 | Keep billing and tax records | Legal obligation |
-| Send notifications, including one reminder before an answer is due (you can turn them off) | Contract |
+| Send notifications, including one reminder before an answer is due and a reminder the evening before calendar events (you can turn them off) | Contract |
 | Send the early-access invite you asked for, including through Apple's or Google's test lists | Steps you asked us to take before a contract |
 | Read any optional answers you give on the sign-up form, to help shape the app | Your consent |
 | Keep the service and our website secure and prevent misuse | Our legitimate interest in protecting the service and your data |
@@ -120,7 +120,7 @@ Calm view is off unless you turn it on in Settings. It uses the same check, on y
 | Apple (TestFlight) and Google (Play testing) | Receive testers' email addresses to send test invites | United States |
 | GitHub (GitHub Pages) | Hosts our website and keeps visitors' IP addresses in its logs for security | United States |
 
-- **Alerts** (push notifications) pass through Expo, and Google or Apple, on their way to the phone. They say only who did what, for example "Sam added an expense." They never include a message's words, a private note, or a record's name or amount. Alerts about what you do go only to your co-parent's phones. If you block your co-parent, you get no alerts for their messages, and their other alerts say "Your co-parent" instead of their name.
+- **Alerts** (push notifications) pass through Expo, and Google or Apple, on their way to the phone. They say only who did what, for example "Sam added an expense." Alerts never include a message's words, a private note, or a record's name or amount. Alerts about what you do go only to your co-parent's phones. Event reminders are different: each parent gets their own, on their own phones, at about 6 pm in their time zone, saying only how many events are on the calendar tomorrow (weekly ones aren't counted), for example "Reminder: 2 events on the calendar tomorrow." If you block your co-parent, you get no alerts for their messages, and their other alerts say "Your co-parent" instead of their name.
 
 - **Apple and Google** handle purchases under their own terms and privacy policies.
 - **Legal requests:** we disclose data when the law requires it, or when we need it to make or defend a legal claim. We'll try to tell you first, unless the law forbids it.
