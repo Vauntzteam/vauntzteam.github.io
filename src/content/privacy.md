@@ -54,7 +54,7 @@ Receipt photos may show names, addresses or the last digits of a card, so crop t
 - your Appearance setting (light, dark or the phone's) and your Calm view setting (section 8);
 - your public holidays choice (country and region);
 - report files you save (expense reports, message records and calendar records), unless you send them to us;
-- a list of the message and calendar records you saved (the dates each one covers, how many messages or changes it holds and when you saved it), shown in Settings. Signing out or deleting your account deletes the list.
+- a list of the records and reports you saved: which kind each is (message record, calendar record or expense report), the dates it covers, how many messages, changes or expenses it holds, when you saved it, and the file's name and the folder you saved it in. It's shown in Settings → Records you saved, where you can open, share or delete each one (section 16). Signing out or deleting your account deletes the list, and the copies the app made to open or share a file; the files themselves stay where you saved them.
 
 **Kept on your phone until it's sent:** a message, expense or recurring expense (with its receipt photo) that you save when the app can't reach us, for example without signal. The app sends it by itself once you're back online with the app open, then deletes the phone's copy. A message shows the time it reaches us. If you choose not to send it, or it can't be sent and you remove it, it's deleted from your phone. Signing out or deleting your account deletes it too.
 
@@ -168,7 +168,7 @@ We may keep data longer if the law requires it, or to deal with a legal claim. W
     - your private notes and your blocks;
     - your notification tokens;
     - any unused invite codes;
-    - if you delete in the app, the list of message and calendar records you saved on that phone (the PDFs stay where you saved them).
+    - if you delete in the app, the list of records and reports you saved on that phone (the files stay where you saved them).
 - **Open requests:** your requests still waiting for an answer (swaps, holidays, schedule changes, expenses and recurring expenses) are marked withdrawn, so your co-parent isn't left waiting. They stay in the shared history like other records.
 - **What we keep, and why:**
     - Shared records (messages with their sent and viewed times and whether and how they were answered, calendar entries and requests, expenses with their payment marks, recurring expense rules, to-dos, the activity log and children's profiles) stay for the other parent (section 11). Your name on them is replaced with "Former member". If no other parent is linked, we delete them within 30 days. Receipt photos are still deleted on their usual date (section 11).
@@ -212,7 +212,7 @@ You need an email address to create an account. Everything else is optional, inc
 
 - **What's in them:** an expense report holds the expenses you chose, with each one's pay-by date and, if it was marked as paid, who marked it and on which day, and any receipt photos we still keep. A message record holds the messages between you and your co-parent from the dates you chose: who sent each one, when it was sent and viewed, its words, and lines recording expenses and decisions. At the top it names the children (first names), both parents, who made it and when, and your phone's time zone. If you blocked your co-parent, it says so. Private notes, to-dos and messages not sent yet are never included. A calendar record holds the changes to your shared calendar made in the dates you chose: schedule changes, swaps, holidays and events, with their details (such as an event's title and child, or a note sent with a swap), who made each change and when, by when an answer was asked, and how each request ended or that it's still open. At the top it names the same things as a message record. Private notes and your phone's public holidays are never included.
 - **Made on your phone:** the app makes them from what you can already see in the app, plus, only if you tick the box, the messages your block hides. A calendar record also uses the calendar's history that we already keep for both parents (who changed what, and when, removed events included). Your co-parent isn't told, and we keep no list of the records you make. Our security logs keep the app's requests for 7 days, like any request, so they may show that messages or the calendar's history were fetched (section 11).
-- **Where they go:** you choose where to save them, and we don't receive them.
+- **Where they go:** you choose where to save them, and we don't receive them. Settings → Records you saved lists the ones you saved on this phone: Open shows a file in an app on your phone, Share uses your phone's share menu to send it to the app or person you pick, and Delete removes the file from your phone, after asking. To open or share a file, the app makes a copy in its own temporary storage on your phone.
 - **Keep them safe:** store them carefully, and only share them with people you trust.
 
 ## 17. United States
