@@ -18,6 +18,9 @@ VERSION = "1.0 (pre-launch)"
 # While it's empty, the /calm/ page asks people to email instead, so nothing broken is ever shown.
 EARLY_ACCESS_URL = "https://forms.gle/FTUVDpLibvoAQpgg6"
 EMAIL = "vauntz.team@gmail.com"
+# The public app on Google Play (founder, 14 Dec 2026: production access granted). Merge this at
+# go-live, once Google has published the app, so the link never opens an empty Play page.
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.evenstep.app"
 
 # The "e" of the app icon (Evenstep repo, docs/icon-handoff/evenstep-e/mark-light.svg; founder,
 # 7 Nov 2026): navy on the left, coral on the right, each with a soft shade. One copy of its parts,
@@ -207,7 +210,7 @@ SCENE = """<svg class="scene" viewBox="0 0 320 150" role="img" aria-label="Two h
 HOME = f"""<section class="hero">
 <h1>One calm place for two homes.</h1>
 <p class="lede">Evenstep is a co-parenting app for separated parents. You share one custody calendar, agree on expenses, and keep a clear record of what was said.</p>
-<p class="soon">Coming soon to the App Store and Google Play</p>
+<p><a class="soon" href="{PLAY_URL}"><strong>Get it on Google Play</strong></a> <span class="meta">iPhone: coming soon</span></p>
 {SCENE}
 </section>
 <div class="doc">
@@ -219,7 +222,7 @@ HOME = f"""<section class="hero">
 <li><strong>To-dos and private notes.</strong> Share what needs doing, and keep private notes your co-parent never sees.</li>
 </ul>
 <p>One Evenstep Plus subscription covers both parents, with a 7-day free trial.</p>
-<p><strong>Free for co-parents now:</strong> <a href="/calm/">12 calm texts to copy-paste</a>, plus early access.</p>
+<p><strong>Free for co-parents:</strong> <a href="/calm/">12 calm texts to copy-paste</a>.</p>
 <h2>Questions</h2>
 <p>Read our <a href="/support/">support page</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>"""
@@ -251,18 +254,19 @@ def calm_page():
         "".join(f"<li><strong>{html.escape(t)}:</strong> “{html.escape(x)}”</li>" for t, x in items) + "</ul>"
         for g, items in CALM_TEXTS)
     if EARLY_ACCESS_URL:
-        early = (f'<p><a href="{html.escape(EARLY_ACCESS_URL, quote=True)}"><strong>Join early access</strong></a> '
-                 "(a short Google Form). It's free, there's no card, and you can leave anytime. I'll only email you about your invite. <a href='/privacy/'>Privacy Policy</a></p>")
+        early = (f'<a href="{html.escape(EARLY_ACCESS_URL, quote=True)}"><strong>Join the iPhone list</strong></a> '
+                 "(a short Google Form). I'll only email you when it's out. <a href='/privacy/'>Privacy Policy</a></p>")
     else:
-        early = (f'<p>Early-access sign-up opens soon. To be added now, email <a href="mailto:{EMAIL}?subject=Early%20access">{EMAIL}</a> '
-                 "with “early access” and whether you use iPhone or Android. I'll send your invite when it opens, and I'll only email you about your invite. <a href='/privacy/'>Privacy Policy</a></p>")
+        early = (f'Email <a href="mailto:{EMAIL}?subject=iPhone">{EMAIL}</a> '
+                 "with “iPhone”, and I'll only email you when it's out. <a href='/privacy/'>Privacy Policy</a></p>")
     return f"""<h1>12 calm texts for co-parents</h1>
 <p class="lede">Free, with no sign-up. Press and hold to select a text, then copy it and make it yours. “[Name]” is where your child's name goes.</p>
 <div class="doc">
 {groups}
 <h2>Want all this in one place?</h2>
-<p>I'm building Evenstep on my own: one shared custody calendar, expenses you both approve, and messages you can rely on. It's early, and early testers help shape it.</p>
-{early}
+<p>I'm building Evenstep on my own: one shared custody calendar, expenses you both approve, and messages you can rely on.</p>
+<p><a href="{html.escape(PLAY_URL, quote=True)}"><strong>Get Evenstep on Google Play</strong></a> for Android, with a 7-day free trial.</p>
+<p>On iPhone? {early}
 <p class="meta">Made for cooperative co-parenting, and not legal advice. If you don't feel safe with the other parent, please contact local support. In danger? Call 911 or your local emergency number.</p>
 </div>"""
 
