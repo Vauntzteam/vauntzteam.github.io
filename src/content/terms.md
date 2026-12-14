@@ -25,6 +25,7 @@
 
 - **Trial:** eligible new subscribers get a 7-day free trial. Apple or Google decides who is eligible (usually one trial per store account).
 - **Price:** after the trial, Plus costs the price shown in the App Store or Google Play when you buy. In the US this is currently US$4.99 a month or US$38.99 a year; prices vary by country.
+- **Offers:** we may offer a family a one-time discount to come back to Plus. The price, how long it lasts and the price after are shown before you buy. On the plan it covers, an offer takes the place of the free trial.
 - **Payment:** you pay through your Apple or Google account.
 - **Renewal:**
     - Your subscription renews automatically at the end of each period unless you cancel.

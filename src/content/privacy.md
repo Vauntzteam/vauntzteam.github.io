@@ -39,7 +39,8 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
 | Blocks | That you blocked your co-parent's messages, and when. Their new messages are kept but hidden from you until you unblock (or you choose to include them in a message record you save), and while you block, the app doesn't mark their messages as viewed. | You | Only you (your co-parent isn't told) |
 | Subscription | Plan, status, renewal dates, store transaction ID (never card numbers) | Apple or Google, through RevenueCat | Both parents see whether the family has Plus |
-| Device | Notification token, which alerts the phone gets (Calendar, Money, Messages, Event reminders) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
+| Device | Notification token, which alerts the phone gets (Calendar, Money, Messages, Event reminders and, on Android, Offers) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
+| Offer to come back | Whether your family came back to Plus after its plan had been over for 30 days or more (which uses its one-time offer), when, and when the plan had ended; which parents were sent the offer alert, and when | Our server, from your family's subscription status | Not shown. While your family can have the offer, both parents see it in the app |
 | Support emails | What you send us. Bug-report drafts include the app version, screen, theme and mode. A message report includes who sent the message, its text, when it was sent and its ID. | You | Not shown |
 | Security logs | IP address, times, which requests were made, errors, kept by Supabase, our app's hosting provider | Automatically | Not shown |
 | Website visits | IP address, browser type and the pages requested, kept in our website host's logs | Your browser | Not shown |
@@ -71,6 +72,7 @@ The app reads your phone's language and time zone on the phone, to show dates in
 | Manage subscriptions | Contract |
 | Keep billing and tax records | Legal obligation |
 | Send notifications, including one reminder before an answer is due and a reminder the evening before calendar events (you can turn them off) | Contract |
+| Offer a family a one-time discount to come back to Plus after its plan ends, and send each parent one alert about it (you can turn Offers off) | Our legitimate interest in telling past subscribers about an offer |
 | Send the early-access invite you asked for, including through Apple's or Google's test lists | Steps you asked us to take before a contract |
 | Read any optional answers you give on the sign-up form, to help shape the app | Your consent |
 | Keep the service and our website secure and prevent misuse | Our legitimate interest in protecting the service and your data |
@@ -120,7 +122,7 @@ Calm view is off unless you turn it on in Settings. It uses the same check, on y
 | Apple (TestFlight) and Google (Play testing) | Receive testers' email addresses to send test invites | United States |
 | GitHub (GitHub Pages) | Hosts our website and keeps visitors' IP addresses in its logs for security | United States |
 
-- **Alerts** (push notifications) pass through Expo, and Google or Apple, on their way to the phone. They say only who did what, for example "Sam added an expense." Alerts never include a message's words, a private note, or a record's name or amount. Alerts about what you do go only to your co-parent's phones. Event reminders are different: each parent gets their own, on their own phones, at about 6 pm in their time zone, saying only how many events are on the calendar tomorrow (weekly ones aren't counted), for example "Reminder: 2 events on the calendar tomorrow." If you block your co-parent, you get no alerts for their messages, and their other alerts say "Your co-parent" instead of their name.
+- **Alerts** (push notifications) pass through Expo, and Google or Apple, on their way to the phone. They say only who did what, for example "Sam added an expense." Alerts never include a message's words, a private note, or a record's name or amount. Alerts about what you do go only to your co-parent's phones. Event reminders are different: each parent gets their own, on their own phones, at about 6 pm in their time zone, saying only how many events are on the calendar tomorrow (weekly ones aren't counted), for example "Reminder: 2 events on the calendar tomorrow." The offer alert is different too: if your family's plan (or free trial) ends, each parent may get one alert, once, on their phones with Offers on, at about 10 am in their time zone during the week after the plan has been over for 30 days: "Come back to Plus: 50% off your first month, or 25% off your first year." It never mentions your family's records. Offers is on to start on Android, and you can turn it off in Settings > Alerts on this phone; iPhones don't get it. If you block your co-parent, you get no alerts for their messages, and their other alerts say "Your co-parent" instead of their name.
 
 - **Apple and Google** handle purchases under their own terms and privacy policies.
 - **Legal requests:** we disclose data when the law requires it, or when we need it to make or defend a legal claim. We'll try to tell you first, unless the law forbids it.
@@ -150,6 +152,8 @@ Calm view is off unless you turn it on in Settings. It uses the same check, on y
 | Sent alerts (which phones an alert went to, and its words) | 1 hour |
 | Which requests and questions already had their reminder alert (an ID and the time, kept only on our servers, never the words) | 14 days |
 | Alert sending problems (an error code, never the words) | 30 days |
+| Whether your family came back to Plus after a long break (which uses its one-time offer), and when its plan had ended | As long as the family's shared records |
+| Which parents were sent the offer alert, and when | Until that parent deletes their account, or the family's shared records are deleted |
 | Support emails | 24 months |
 | Billing records | As long as tax law requires (5 years) |
 | App security logs | 7 days |
@@ -167,6 +171,7 @@ We may keep data longer if the law requires it, or to deal with a legal claim. W
     - your profile (your name and time zone);
     - your private notes and your blocks;
     - your notification tokens;
+    - the note of whether and when you were sent the offer alert;
     - any unused invite codes;
     - if you delete in the app, the list of records and reports you saved on that phone (the files stay where you saved them).
 - **Open requests:** your requests still waiting for an answer (swaps, holidays, schedule changes, expenses and recurring expenses) are marked withdrawn, so your co-parent isn't left waiting. They stay in the shared history like other records.
