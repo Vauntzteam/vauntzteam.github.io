@@ -21,6 +21,7 @@ Open Evenstep > Settings > Account > **Delete account**, type DELETE and confirm
 - your profile (your name and time zone);
 - your private notes and your blocks;
 - your notification tokens;
+- the note of whether and when you were sent the offer alert;
 - any unused invite codes;
 - if you delete in the app, the list of message and calendar records you saved on that phone (the PDFs stay where you saved them).
 
