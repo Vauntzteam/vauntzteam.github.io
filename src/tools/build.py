@@ -46,8 +46,9 @@ LAUNCH = "27 November 2026"
 PAGES = {
     "privacy": dict(
         title="Privacy Policy", h1="Privacy Policy", toc=True, legal=True,
-        version="1.13 (pre-launch)", updated="9 December 2026",
-        history=[("1.13 (pre-launch)", "9 December 2026", "Settings → Records you saved now also lists the expense reports you save, and keeps each file's name, folder and location on your phone, on your phone only, so you can open, share or delete the file from the app. To open or share a file, the app makes a copy in its own temporary storage on your phone, deleted when you sign out (sections 4, 12 and 16)."),
+        version="1.14 (pre-launch)", updated="14 December 2026",
+        history=[("1.14 (pre-launch)", "14 December 2026", "a family whose plan has been over for 30 days or more can be offered, once, a discount to come back to Plus. We keep whether and when your family came back (which uses up the offer) and when its plan had ended, and which parents were sent the one alert about it. That alert has its own switch, Offers, on Android only and off until you turn it on; iPhones don't get it (sections 4, 5, 9, 11, 12 and 13)."),
+                 ("1.13 (pre-launch)", "9 December 2026", "Settings → Records you saved now also lists the expense reports you save, and keeps each file's name, folder and location on your phone, on your phone only, so you can open, share or delete the file from the app. To open or share a file, the app makes a copy in its own temporary storage on your phone, deleted when you sign out (sections 4, 12 and 16)."),
                  ("1.12 (pre-launch)", "4 December 2026", "event reminders: each parent's phones can get a reminder at about 6 pm the day before calendar events, saying only how many there are (not weekly ones). Each phone's alert settings now include Event reminders, and your saved time zone sets when the reminder comes (sections 4, 5 and 9)."),
                  ("1.11 (pre-launch)", "4 December 2026", "an expense can have a date to pay by, and the parent who owes can mark an expense or the balance as paid. We keep that mark: who made it, when, the amount, which expenses it covers, and whether and when it was taken back. Expense reports show both (sections 4, 11, 12 and 16)."),
                  ("1.10 (pre-launch)", "3 December 2026", "calendar records: you can save the calendar's history as a PDF on your phone, and what one holds (sections 4, 12 and 16); Calm view, an optional setting kept on your phone, uses the on-phone tone check to fold a message that may be upsetting, and a folded message still counts as viewed (sections 4 and 8); the log of changes is kept in full, not just the last 300 changes (section 4); your public holidays choice stays on your phone, and the phone's language and time zone also pick the public holidays first shown and suggest the family's currency (section 4)."),
@@ -66,8 +67,9 @@ PAGES = {
                "This whole policy has applied since 27 November 2026, including to testers."),
     "terms": dict(
         title="Terms of Use", h1="Terms of Use", toc=True, legal=True,
-        version="1.5 (pre-launch)", updated="4 December 2026",
-        history=[("1.5 (pre-launch)", "4 December 2026", "alerts and reminders can arrive late or not at all, so don't rely on them alone: check the app (section 3)."),
+        version="1.6 (pre-launch)", updated="14 December 2026",
+        history=[("1.6 (pre-launch)", "14 December 2026", "we may offer a family a one-time discount to come back to Plus, once; coming back another way first uses it up. Before you buy, the app shows its price, how long it lasts and the price after. A plan with an offer has no free trial (section 4)."),
+                 ("1.5 (pre-launch)", "4 December 2026", "alerts and reminders can arrive late or not at all, so don't rely on them alone: check the app (section 3)."),
                  ("1.4 (pre-launch)", "3 December 2026", "Calm view only folds messages on your own screen, may get it wrong, and a folded message still counts as viewed (section 3); if a subscription ends, you can also still save calendar records (section 4)."),
                  ("1.3 (pre-launch)", "27 November 2026", "these Terms now apply, from 27 November 2026, including to testers (the effective date and the note at the top)."),
                  ("1.2 (pre-launch)", "27 November 2026", "the US price of Evenstep Plus is now US$4.99 a month or US$38.99 a year (section 4)."),
