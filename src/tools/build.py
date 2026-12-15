@@ -84,7 +84,7 @@ PAGES = {
     "support": dict(
         title="Support", h1="Support", toc=False, legal=False,
         desc="Get help with Evenstep: subscriptions, refunds, records and your account.",
-        notice="<strong>Evenstep is in testing and isn't in the App Store or Google Play for everyone yet.</strong> You can still email us with any question."),
+        notice="<strong>Evenstep is on Google Play for Android, outside the EU, EEA and UK.</strong> iPhone is coming soon. You can email us with any question."),
     "delete-account": dict(
         title="Delete your account", h1="Delete your Evenstep account", toc=False, legal=False,
         desc="How to delete your Evenstep account, with or without the app, and what is deleted or kept.",
@@ -210,7 +210,8 @@ SCENE = """<svg class="scene" viewBox="0 0 320 150" role="img" aria-label="Two h
 HOME = f"""<section class="hero">
 <h1>One calm place for two homes.</h1>
 <p class="lede">Evenstep is a co-parenting app for separated parents. You share one custody calendar, agree on expenses, and keep a clear record of what was said.</p>
-<p><a class="soon" href="{PLAY_URL}"><strong>Get it on Google Play</strong></a> <span class="meta">iPhone: coming soon</span></p>
+<p><strong>Now on Google Play for Android</strong> (outside the EU, EEA and UK). iPhone coming soon.</p>
+<p><a class="soon" href="{PLAY_URL}">Get it on Google Play</a></p>
 {SCENE}
 </section>
 <div class="doc">
@@ -222,7 +223,7 @@ HOME = f"""<section class="hero">
 <li><strong>To-dos and private notes.</strong> Share what needs doing, and keep private notes your co-parent never sees.</li>
 </ul>
 <p>One Evenstep Plus subscription covers both parents, with a 7-day free trial.</p>
-<p><strong>Free for co-parents:</strong> <a href="/calm/">12 calm texts to copy-paste</a>.</p>
+<p><strong>Free for co-parents:</strong> <a href="/calm/">12 calm texts to copy-paste</a>. <a href="{PLAY_URL}">Get Evenstep on Google Play</a>.</p>
 <h2>Questions</h2>
 <p>Read our <a href="/support/">support page</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>"""
@@ -253,20 +254,13 @@ def calm_page():
         f"<h2>{html.escape(g)}</h2><ul>" +
         "".join(f"<li><strong>{html.escape(t)}:</strong> “{html.escape(x)}”</li>" for t, x in items) + "</ul>"
         for g, items in CALM_TEXTS)
-    if EARLY_ACCESS_URL:
-        early = (f'<a href="{html.escape(EARLY_ACCESS_URL, quote=True)}"><strong>Join the iPhone list</strong></a> '
-                 "(a short Google Form). I'll only email you when it's out. <a href='/privacy/'>Privacy Policy</a></p>")
-    else:
-        early = (f'Email <a href="mailto:{EMAIL}?subject=iPhone">{EMAIL}</a> '
-                 "with “iPhone”, and I'll only email you when it's out. <a href='/privacy/'>Privacy Policy</a></p>")
     return f"""<h1>12 calm texts for co-parents</h1>
 <p class="lede">Free, with no sign-up. Press and hold to select a text, then copy it and make it yours. “[Name]” is where your child's name goes.</p>
 <div class="doc">
 {groups}
 <h2>Want all this in one place?</h2>
-<p>I'm building Evenstep on my own: one shared custody calendar, expenses you both approve, and messages you can rely on.</p>
-<p><a href="{html.escape(PLAY_URL, quote=True)}"><strong>Get Evenstep on Google Play</strong></a> for Android, with a 7-day free trial.</p>
-<p>On iPhone? {early}
+<p>Evenstep is now on Google Play for Android (outside the EU, EEA and UK): one shared custody calendar, expenses you both approve, and calm messages that stay as sent. iPhone coming soon.</p>
+<p><a href="{html.escape(PLAY_URL, quote=True)}"><strong>Get Evenstep on Google Play</strong></a></p>
 <p class="meta">Made for cooperative co-parenting, and not legal advice. If you don't feel safe with the other parent, please contact local support. In danger? Call 911 or your local emergency number.</p>
 </div>"""
 
@@ -310,7 +304,7 @@ def main():
     left = [str(p.relative_to(OUT)) for p in built if p.suffix == ".html" if re.search(r"\[(?!Name\])[^\]]*\]", re.sub(r"<[^>]+>", "", p.read_text()))]  # "[Name]" on /calm/ is intentional
     print("built", sorted(str(p.relative_to(OUT)) for p in built))
     print("pages with [brackets] :", left or "none")
-    print("early-access link:", EARLY_ACCESS_URL or "not set yet (the /calm/ page asks people to email)")
+    print("early-access link:", EARLY_ACCESS_URL or "not set", "(no longer shown on the site since go-live)")
 
 
 if __name__ == "__main__":
