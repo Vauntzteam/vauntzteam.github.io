@@ -49,8 +49,9 @@ LAUNCH = "27 November 2026"
 PAGES = {
     "privacy": dict(
         title="Privacy Policy", h1="Privacy Policy", toc=True, legal=True,
-        version="1.14 (pre-launch)", updated="14 December 2026",
-        history=[("1.14 (pre-launch)", "14 December 2026", "a family whose plan has been over for 30 days or more can be offered, once, a discount to come back to Plus. We keep whether and when your family came back (which uses up the offer) and when its plan had ended, and which parents were sent the one alert about it. That alert has its own switch, Offers, on Android only and off until you turn it on; iPhones don't get it (sections 4, 5, 9, 11, 12 and 13)."),
+        version="1.15", updated="18 December 2026",
+        history=[("1.15", "18 December 2026", "Evenstep is now on Google Play for Android, outside the EU, EEA and UK, so the note at the top no longer says it's in testing. Nothing else changed."),
+                 ("1.14 (pre-launch)", "14 December 2026", "a family whose plan has been over for 30 days or more can be offered, once, a discount to come back to Plus. We keep whether and when your family came back (which uses up the offer) and when its plan had ended, and which parents were sent the one alert about it. That alert has its own switch, Offers, on Android only and off until you turn it on; iPhones don't get it (sections 4, 5, 9, 11, 12 and 13)."),
                  ("1.13 (pre-launch)", "9 December 2026", "Settings → Records you saved now also lists the expense reports you save, and keeps each file's name, folder and location on your phone, on your phone only, so you can open, share or delete the file from the app. To open or share a file, the app makes a copy in its own temporary storage on your phone, deleted when you sign out (sections 4, 12 and 16)."),
                  ("1.12 (pre-launch)", "4 December 2026", "event reminders: each parent's phones can get a reminder at about 6 pm the day before calendar events, saying only how many there are (not weekly ones). Each phone's alert settings now include Event reminders, and your saved time zone sets when the reminder comes (sections 4, 5 and 9)."),
                  ("1.11 (pre-launch)", "4 December 2026", "an expense can have a date to pay by, and the parent who owes can mark an expense or the balance as paid. We keep that mark: who made it, when, the amount, which expenses it covers, and whether and when it was taken back. Expense reports show both (sections 4, 11, 12 and 16)."),
@@ -66,12 +67,13 @@ PAGES = {
                  ("1.1 (pre-launch)", "23 October 2026", "added the early-access list (sections 3, 4, 5, 9, 11 and 13)."),
                  ("1.0 (pre-launch)", "22 October 2026", "first published.")],
         desc="How Evenstep, the co-parenting app, collects, uses and protects your data.",
-        notice="<strong>Evenstep is in testing.</strong> It isn't in the App Store or Google Play for everyone yet. "
+        notice="<strong>Evenstep is on Google Play for Android, outside the EU, EEA and UK.</strong> iPhone is coming soon. "
                "This whole policy has applied since 27 November 2026, including to testers."),
     "terms": dict(
         title="Terms of Use", h1="Terms of Use", toc=True, legal=True,
-        version="1.6 (pre-launch)", updated="14 December 2026",
-        history=[("1.6 (pre-launch)", "14 December 2026", "we may offer a family a one-time discount to come back to Plus, once; coming back another way first uses it up. Before you buy, the app shows its price, how long it lasts and the price after. A plan with an offer has no free trial (section 4)."),
+        version="1.7", updated="18 December 2026",
+        history=[("1.7", "18 December 2026", "Evenstep is now on Google Play for Android, outside the EU, EEA and UK, so the note at the top no longer says it's in testing. Nothing else changed."),
+                 ("1.6 (pre-launch)", "14 December 2026", "we may offer a family a one-time discount to come back to Plus, once; coming back another way first uses it up. Before you buy, the app shows its price, how long it lasts and the price after. A plan with an offer has no free trial (section 4)."),
                  ("1.5 (pre-launch)", "4 December 2026", "alerts and reminders can arrive late or not at all, so don't rely on them alone: check the app (section 3)."),
                  ("1.4 (pre-launch)", "3 December 2026", "Calm view only folds messages on your own screen, may get it wrong, and a folded message still counts as viewed (section 3); if a subscription ends, you can also still save calendar records (section 4)."),
                  ("1.3 (pre-launch)", "27 November 2026", "these Terms now apply, from 27 November 2026, including to testers (the effective date and the note at the top)."),
@@ -79,7 +81,7 @@ PAGES = {
                  ("1.1 (pre-launch)", "21 November 2026", "if a subscription ends, you can still see everything and save expense reports and message records; the app has no backup file (section 4)."),
                  ("1.0 (pre-launch)", "22 October 2026", "first published.")],
         desc="The terms for using Evenstep and the Evenstep Plus subscription.",
-        notice="<strong>Evenstep is in testing.</strong> It isn't in the App Store or Google Play for everyone yet. "
+        notice="<strong>Evenstep is on Google Play for Android, outside the EU, EEA and UK.</strong> iPhone is coming soon. "
                "These Terms have applied since 27 November 2026, including to testers."),
     "support": dict(
         title="Support", h1="Support", toc=False, legal=False,
@@ -87,8 +89,7 @@ PAGES = {
         notice="<strong>Evenstep is on Google Play for Android, outside the EU, EEA and UK.</strong> iPhone is coming soon. You can email us with any question."),
     "delete-account": dict(
         title="Delete your account", h1="Delete your Evenstep account", toc=False, legal=False,
-        desc="How to delete your Evenstep account, with or without the app, and what is deleted or kept.",
-        notice="<strong>Evenstep is in testing.</strong> Testers can delete their accounts as this page explains."),
+        desc="How to delete your Evenstep account, with or without the app, and what is deleted or kept."),
 }
 NAV = [("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
 FOOT = [("support", "Support"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("delete-account", "Delete your account")]
@@ -185,7 +186,7 @@ def legal_page(key, cfg):
     parts = [f"<h1>{cfg['h1']}</h1>"]
     if cfg["legal"]:
         parts.append(f'<p class="meta">Effective: {LAUNCH}<br>Last updated: {cfg.get("updated", UPDATED)}<br>Version {cfg.get("version", VERSION)}</p>')
-    if cfg.get("notice"):  # "in testing" notes since 27 Nov 2026; update or remove them at the public launch
+    if cfg.get("notice"):  # top-of-page notes (go-live wording since 18 Dec 2026)
         parts.append(f'<div class="notice" role="note"><p>{cfg["notice"]}</p></div>')
     if cfg["toc"]:
         items = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["name"])}</a></li>' for t in md.toc_tokens)
