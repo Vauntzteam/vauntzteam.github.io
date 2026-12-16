@@ -17,6 +17,9 @@ GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".
 # The site's address, for canonical links, the sitemap and link previews. If the site moves to its own
 # domain, change it here (GitHub Pages then redirects the old github.io addresses to the new domain).
 SITE = "https://vauntzteam.github.io"
+# Google Search Console's ownership check (founder, 16 Dec 2026). It must stay on the home page:
+# if it's removed, Google stops treating the site as the founder's. Bing imports the site from Google.
+GOOGLE_SITE_VERIFICATION = "PEbtTO22dkvfjpc0MqFcr5HcS_CujHuIbpJ5eU4Lwbk"
 UPDATED = "22 October 2026"
 VERSION = "1.0 (pre-launch)"
 # Paste the Google Form link here once the founder has made it (Instagram playbook section 6).
@@ -159,6 +162,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
                f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                f'<meta property="og:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n'
                f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n')
+    verify = f'<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">\n' if page == "home" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -166,7 +170,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
-{seo}<meta name="color-scheme" content="light">
+{seo}{verify}<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fbeee6">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
