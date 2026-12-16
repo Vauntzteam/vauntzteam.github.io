@@ -1,6 +1,6 @@
-title: Custody Schedule Examples: 50/50 Calendars and How to Choose
+title: Custody Schedule Examples: 50/50, 2-2-3, 2-2-5-5 and More
 desc: Compare 2-2-3, 2-2-5-5, 3-4-4-3, week-on, week-off and every other weekend side by side, with example calendars, pros and cons, and free 2027 printables.
-h1: Custody schedule examples
+h1: Custody schedule examples: 50/50 and more
 crumb: Custody schedules
 lede: A custody schedule, or parenting time schedule, sets which home your child sleeps at each night. Most repeat every two weeks. Here are the common ones side by side, each with an example calendar and a free printable for 2027.
 updated: 16 December 2026
@@ -14,7 +14,7 @@ updated: 16 December 2026
 ## 50/50 schedules
 
 - **[2-2-3](/custody-schedules/2-2-3/):** 2 nights, 2 nights, then 3 nights, flipping every week. Never more than 3 nights away from either parent, but 3 handoffs a week.
-- **[2-2-5-5](/custody-schedules/2-2-5-5/):** each parent keeps the same two weekdays every week, and you take turns with 5-night stretches that include the weekend. Two handoffs a week.
+- **[2-2-5-5](/custody-schedules/2-2-5-5/):** each parent keeps the same two weekdays every week, and you take turns with 5-night stretches that include the weekend. Four handoffs every two weeks.
 - **[3-4-4-3](/custody-schedules/3-4-4-3/):** 3 nights and 4 nights, then 4 and 3. Two handoffs a week, and only one weekday changes hands from week to week.
 - **[Week-on, week-off](/custody-schedules/week-on-week-off/):** a full week in each home, also called alternating weeks. One handoff a week, but 7 nights away from each parent.
 
@@ -26,11 +26,11 @@ updated: 16 December 2026
 
 There's no best schedule, only the one that fits your child and your two homes. These questions help:
 
-- **How old is your child?** Younger children often cope better with shorter gaps, so 2-2-3 or 2-2-5-5 is a common choice for them. Many older children and teens prefer fewer moves, such as week-on, week-off. Ask an older child what works for them, without asking them to choose between you.
+- **How old is your child?** Younger children often cope better with shorter gaps, so 2-2-3 is a common choice for them. Many older children and teens prefer fewer moves, such as week-on, week-off. Ask an older child what works for them, without asking them to choose between you.
 - **How far apart are the homes and school?** Two or three handoffs a week works when homes are close to each other and to school. With a long drive, fewer handoffs are easier.
 - **What do your work schedules allow?** Shift work or travel may suit your own rotation better than a named pattern.
-- **How do handoffs go?** Every handoff is a moment of contact. If they're tense, pick a schedule with fewer, or hand off at school: one parent drops off in the morning and the other picks up after school, so you don't need to meet.
-- **Who has the weekends?** Most 50/50 schedules alternate weekends. With 3-4-4-3, it depends on the start day.
+- **How do handoffs go?** Every handoff is a moment of contact. If they're tense, and your order or plan allows, pick a schedule with fewer, or hand off at school: one parent drops off in the morning and the other picks up after school, so you don't need to meet. If a handoff ever feels unsafe, use a public or supervised place, and see the note at the end of this page.
+- **Who has the weekends?** Most 50/50 schedules alternate weekends. A 3-4-4-3 doesn't: each parent has the same weekend nights every week.
 
 ## Holidays and school breaks
 
@@ -61,7 +61,7 @@ Evenstep is a co-parenting app with these schedules built in: 2-2-3, 2-2-5-5, al
 
 ### What is the most common custody schedule?
 
-It varies by country, state and family. Many separated parents now share time 50/50, most often with week-on, week-off, 2-2-5-5 or 2-2-3. Every other weekend is still common when one parent has most nights.
+It varies by country, state and family. Many separated parents now share time 50/50. Common 50/50 choices are week-on, week-off, 2-2-5-5 and 2-2-3. Every other weekend is still common when one parent has most nights.
 
 ### What is a good 50/50 schedule for a toddler?
 

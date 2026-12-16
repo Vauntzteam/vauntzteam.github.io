@@ -1,6 +1,6 @@
-title: Free Printable 2027 Custody Calendar Templates | Evenstep
+title: Custody Calendar Template 2027: Free Printable, Color-Coded
 desc: Free printable 2027 custody calendars with your schedule filled in: 2-2-3, 2-2-5-5, 3-4-4-3, week-on, week-off or every other weekend, plus a blank template.
-h1: Free printable custody calendars for 2027
+h1: Free custody calendar templates for 2027
 crumb: Printable calendars
 lede: Print a whole year with your custody schedule already filled in, color-coded for each parent, or a blank calendar to fill in yourself. Free, with no sign-up and no email.
 updated: 16 December 2026
@@ -45,4 +45,4 @@ The regular schedule, handoff times and places, holidays and school breaks, and 
 
 ### Will there be a 2028 calendar?
 
-Yes. We update these calendars each December for the year ahead.
+We plan to add 2028 calendars in December 2027.

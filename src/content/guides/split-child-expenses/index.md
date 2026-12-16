@@ -45,7 +45,7 @@ In many places, a court or agency sets child support, and the order may also say
 
 ## Agree the rules before the costs
 
-Most arguments about money come from rules nobody agreed. Settle these first:
+Many arguments about money come from rules nobody agreed. Settle these first:
 
 1. **What's shared.** The kinds of costs you'll split.
 2. **The split.** Half each, by income, or by kind of cost.
@@ -87,7 +87,7 @@ More short, friendly messages: [12 calm texts for co-parents](/calm/).
 
 ## Do it in the app
 
-Evenstep, a co-parenting app, keeps shared costs in one place. Log an expense with a receipt photo and how it's split, and your co-parent approves or declines it. The balance shows who owes what. You can add a date to pay by, the parent who owes can mark it as paid, and regular costs like lessons are approved once. Each kind of cost starts at the split you last both approved, such as medical at 70/30. When you need one, save a PDF or Excel report.
+Evenstep, a co-parenting app, keeps shared costs in one place. Log an expense with a receipt photo and how it's split, and your co-parent approves or declines it. The balance shows who owes what. You can add a date to pay by, the parent who owes can mark it as paid, and regular costs like lessons are approved once. Each kind of cost starts at the split you last both approved, such as medical at 70/30. When you need one, save a PDF or Excel report. Receipt photos are kept in the app for 3 months, so save a report of anything you'll need later.
 
 {{play}}
 

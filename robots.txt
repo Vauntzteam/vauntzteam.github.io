@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /CLAUDE.md
+Disallow: /README.md
 
 Sitemap: https://vauntzteam.github.io/sitemap.xml

@@ -1,8 +1,8 @@
-title: Every Other Weekend Custody Schedule: Calendar, Pros and Cons
+title: Every Other Weekend Custody Schedule: Percentage and Calendar
 desc: How every other weekend custody works: example calendars with and without a midweek night, the percentage of time, pros and cons, and a 2027 printable.
 h1: The every-other-weekend custody schedule
 crumb: Every other weekend
-lede: In an every-other-weekend schedule, your child lives mostly with one parent and spends every other weekend with the other. With weekends from Friday after school to Monday morning, that's 11 nights and 3 nights every two weeks, roughly 80/20.
+lede: In an every-other-weekend schedule, your child lives mostly with one parent and spends every other weekend with the other. With weekends from Friday after school to Monday morning, that's 11 nights and 3 nights every two weeks, about 79/21.
 updated: 16 December 2026
 ---
 {{facts:every-other-weekend}}
@@ -17,7 +17,7 @@ Here, A is the main home. B has every other weekend, from Friday after school to
 
 ## Every other weekend plus a midweek overnight
 
-Many families add a midweek night, so the gap between visits is shorter. With a Wednesday overnight every week, the split becomes 9 nights and 5 nights (about 64/36), and your child is never more than 6 nights away from either parent.
+Many families add a midweek night, so the gap between visits is shorter. With a Wednesday overnight every week, the split becomes 9 nights and 5 nights (about 64/36), and your child is never more than 6 nights away from either parent. It does mean more handoffs: 6 every two weeks instead of 2.
 
 {{calendar:every-other-weekend-midweek}}
 
@@ -64,7 +64,7 @@ Holidays often balance an every-other-weekend schedule. For example, the weekend
 
 ## Keep the weekends in one place
 
-Evenstep, a co-parenting app, has every other weekend built in, or you can set up your own rotation with a midweek night. Set it up once, and you and your co-parent both see whose day it is, today and months ahead. Ask to swap a weekend or plan a holiday, and your co-parent approves or declines in the app.
+Evenstep, a co-parenting app, has every other weekend built in, or you can set up your own rotation with a midweek night. Set it up once, and you and your co-parent both see whose day it is, today and months ahead. Ask to swap a day or plan a holiday, and your co-parent approves or declines in the app.
 
 {{play}}
 
@@ -80,6 +80,6 @@ There's no single standard. Some places have a default schedule that starts from
 
 ### Can every other weekend change to 50/50 later?
 
-Yes, many families move to more shared time as circumstances change. If your schedule is in a court order, a change may need to be agreed in writing or approved by the court.
+Yes, many families move to more shared time as circumstances change, often to [week-on, week-off](/custody-schedules/week-on-week-off/) or [2-2-5-5](/custody-schedules/2-2-5-5/). If your schedule is in a court order, a change may need to be agreed in writing or approved by the court.
 
-See all the [custody schedule examples](/custody-schedules/) side by side.
+See all the [custody schedule examples](/custody-schedules/) side by side, or read [how to split child expenses](/split-child-expenses/) with a co-parent.

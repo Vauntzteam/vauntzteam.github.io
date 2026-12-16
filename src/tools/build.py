@@ -143,7 +143,8 @@ def links(h, page):
 
 def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website"):
     """One page. page: its nav key; path: its address ("/" for home, None for the 404 page, which has no canonical)."""
-    nav = "".join(f'<li><a href="/{k}/"{" aria-current=page" if page == k or page.startswith(k + "/") else ""}>{v}</a></li>' for k, v in NAV)
+    cur = lambda k: ' aria-current="page"' if page == k else ' aria-current="true"' if page.startswith(k + "/") else ""
+    nav = "".join(f'<li><a href="/{k}/"{cur(k)}>{v}</a></li>' for k, v in NAV)
     foot = "".join(f'<li><a href="/{k}/">{v}</a></li>' for k, v in FOOT)
     gfoot = "".join(f'<li><a href="/{k}/">{v}</a></li>' for k, v in GUIDES)
     full = full or (f"{title} – Evenstep" if page != "home" else HOME_TITLE)
@@ -156,7 +157,8 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
                f'<meta property="og:title" content="{e(full)}">\n<meta property="og:description" content="{e(desc)}">\n'
                f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/og/{og}.png">\n'
                f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-               f'<meta name="twitter:card" content="summary_large_image">\n')
+               f'<meta property="og:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n'
+               f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -237,7 +239,7 @@ HOME = f"""<section class="hero">
 {SCENE}
 </section>
 <div class="doc">
-<h2>What it does</h2>
+<h2>A co-parenting app with a shared custody calendar</h2>
 <ul>
 <li><strong>Custody calendar.</strong> See who has the children each day, plan holidays and ask for swaps that the other parent approves.</li>
 <li><strong>Shared expenses.</strong> Log costs with a receipt photo. The other parent approves each one, and you can make Excel or PDF reports.</li>
@@ -259,7 +261,7 @@ HOME = f"""<section class="hero">
 <div hidden itemscope itemtype="https://schema.org/WebSite"><meta itemprop="name" content="Evenstep"><link itemprop="url" href="{SITE}/"></div>"""
 HOME_TITLE = "Evenstep: Co-Parenting App with a Shared Custody Calendar"
 HOME_DESC = ("Evenstep is a calm co-parenting app for separated parents: one shared custody calendar, "
-             "child expenses you both approve, and messages that stay as sent.")
+             "shared child expenses with approvals, and messages that stay as sent.")
 
 # The free pack that the Instagram CALM DM and the bio link point to. Keep these 12 texts in sync with
 # marketing/kit/calmtexts.json in the claude.ai project (they must never repeat a post's slide-9 scripts).
@@ -294,6 +296,7 @@ def calm_page():
 <h2>Want all this in one place?</h2>
 <p>Evenstep is now on Google Play for Android (outside the EU, EEA and UK): one shared custody calendar, expenses you both approve, and calm messages that stay as sent. iPhone coming soon.</p>
 <p><a href="{html.escape(PLAY_URL, quote=True)}"><strong>Get Evenstep on Google Play</strong></a></p>
+<p>More free guides: <a href="/custody-schedules/">custody schedule examples</a>, <a href="/custody-calendar-template/">printable 2027 custody calendars</a> and <a href="/split-child-expenses/">how to split child expenses</a>.</p>
 <p class="meta">Made for cooperative co-parenting, and not legal advice. If you don't feel safe with the other parent, please contact local support. In danger? Call 911 or your local emergency number.</p>
 </div>"""
 
@@ -319,7 +322,7 @@ def touch_icon(path):
 PLAY_CTA = (f'<p class="cta"><a class="btn" href="{PLAY_URL}">Get Evenstep on Google Play</a></p>'
             '<p class="meta">For Android phones, outside the EU, EEA and UK. iPhone coming soon.</p>')
 DISCLAIMER = ('<p class="meta disclaimer">General information, not legal advice. Follow your court order or parenting plan '
-              "and the law where you live. If you don't feel safe with the other parent, please contact local support. "
+              "and the law where you live. If you don't feel safe with the other parent, please contact a local domestic abuse service or helpline. "
               "In danger? Call 911 or your local emergency number.</p>")
 PRINT_PATH = "/custody-calendar-template/"
 
@@ -353,6 +356,7 @@ def article(path, names, h1, lede, updated, inner, published=None, cls=""):
 {crumbs(trail_for(path, names))}
 <h1 itemprop="headline">{h1}</h1>
 <p class="lede" itemprop="description">{lede}</p>
+<link itemprop="image" href="{SITE}/assets/og/{path.strip("/").replace("/", "-")}.png">
 <p class="meta byline">Updated <time itemprop="dateModified" datetime="{when}">{updated}</time> · By <span itemprop="author" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">Evenstep</span><link itemprop="url" href="{SITE}/"></span><meta itemprop="datePublished" content="{iso(published or updated)}"></p>
 {inner}
 </article>"""
@@ -384,7 +388,7 @@ def placeholder(m):
 
 
 def guide_page(path, meta, body, names):
-    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"],
+    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc", "fenced_code"],
                            extension_configs={"toc": {"slugify": slug, "toc_depth": "2"}})
     h = links(tables(md.convert(body)), "guide")
     h = re.sub(r"<p>\{\{([^}]+)\}\}</p>", placeholder, h)
@@ -401,7 +405,7 @@ def printable_page(key, names):
         h1 = f"{y} blank custody calendar"
         lede = (f"Free to print: all of {y}, a month to a box, with room to mark each night A or B, or to color it in. "
                 "Weeks start on Monday.")
-        how = ("Choose a colour or letter for each parent and fill in the nights your child sleeps at each home. "
+        how = ("Choose a color or letter for each parent and fill in the nights your child sleeps at each home. "
                "Handoff days and holidays can go in the corner of the square.")
         grid = f'<section class="version">{guides.PRINT_KEY}{guides.year_grid()}</section>'
         about = '<p>Want a pattern filled in for you? Pick one of the <a href="/custody-calendar-template/">printable pattern calendars</a>.</p>'
@@ -412,12 +416,15 @@ def printable_page(key, names):
                 "Each square is a night, and A or B is the parent your child sleeps at. Weeks start on Monday.")
         how, grid = guides.printable_body(key)
         about = f'<p>New to this schedule? Read <a href="/custody-schedules/{key}/">how the {html.escape(guides.lname(key))} schedule works</a>, with its pros and cons.</p>'
+    others = "".join(f'<li><a href="{PRINT_PATH}{k}/">{y} {html.escape(guides.lname(k) if k != "blank" else "blank")} calendar</a></li>'
+                     for k in list(guides.PATTERNS) + ["blank"] if k != key)
     inner = f"""<div class="doc noprint">
 <p>{how}</p>
 <p><strong>To print it or save it as a PDF:</strong> open your browser's Print (on a phone, it's in the Share or ⋮ menu), then pick a printer or "Save as PDF". If the colors don't show, turn on "Background graphics". The letters print either way.</p>
 {about}
 </div>
 {grid}
+<div class="doc noprint"><h2>Other {y} calendars</h2><ul>{others}</ul></div>
 <p class="printurl">Free from {SITE.split("//")[1]}{path} · Evenstep, the co-parenting app</p>
 <div class="doc noprint">
 <h2>Rather not print it?</h2>
@@ -488,8 +495,7 @@ def build_guides():
         slug_ = path.strip("/").replace("/", "-")
         og_image(OUT / "assets" / "og" / f"{slug_}.png", f"Free printable {h1}", guides.PATTERNS[key]["shape"] if key != "blank" else None)
         nm = "blank" if key == "blank" else guides.PATTERNS[key]["name"]
-        full = f"Free Printable {guides.CAL_YEAR} {nm.title()} Custody Calendar"
-        full += " | Evenstep" if len(full) <= 49 else ""
+        full = f"{nm.title() if key != '2-2-3' else nm} Custody Calendar {guides.CAL_YEAR}: Free Printable"
         desc = (f"Print a free {guides.CAL_YEAR} custody calendar with the {guides.lname(key) if key != 'blank' else nm} schedule filled in, night by night, "
                 "color-coded for each parent. No sign-up." if key != "blank" else
                 f"Print a free blank {guides.CAL_YEAR} custody calendar: a month to a box, Monday to Sunday, to mark each parent's nights. No sign-up.")
@@ -524,7 +530,7 @@ def main():
     (OUT / "index.html").write_text(shell("home", "Evenstep", HOME_DESC, HOME, path="/"))
     (OUT / "404.html").write_text(shell("404", "Page not found", "This page doesn't exist.", NOTFOUND))
     (OUT / "calm").mkdir()
-    (OUT / "calm" / "index.html").write_text(shell("calm", "12 calm texts for co-parents", "Free: 12 short, friendly texts co-parents can copy for pickups, swaps, costs and check-ins.", calm_page(),
+    (OUT / "calm" / "index.html").write_text(shell("calm", "12 calm texts for co-parents", "Free co-parenting text examples: 12 short, friendly messages to copy for pickups, swaps, shared costs and check-ins, with no sign-up.", calm_page(),
                                                    path="/calm/", full="Co-Parenting Text Examples: 12 Calm Messages to Copy", og="calm"))
     for k, cfg in PAGES.items():
         (OUT / k).mkdir()

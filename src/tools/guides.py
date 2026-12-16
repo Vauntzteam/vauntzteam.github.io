@@ -22,10 +22,11 @@ PATTERNS = {
     "2-2-5-5": dict(name="2-2-5-5", shape="AABBAAAAABBBBB", app="named",
                     weekends="Alternate: each parent has every other weekend, as part of a 5-night stretch."),
     "3-4-4-3": dict(name="3-4-4-3", shape="AABBBBAAAABBBA", app="custom",
-                    weekends="Split as shown here: Friday and Saturday nights with B, Sunday night with A. It depends on the start day."),
-    "week-on-week-off": dict(name="Week-on, week-off", lname="week-on, week-off", shape="AAAAAAABBBBBBB", app="named",
+                    weekends="Split, the same each week: here B has Friday and Saturday nights, A has Sunday night."),
+    "week-on-week-off": dict(name="Week-on, week-off", lname="week-on, week-off", shape="AAAAAAABBBBBBB", app="named", app_name="Alternate weeks",
                              weekends="Alternate: each parent has every other weekend."),
     "every-other-weekend": dict(name="Every other weekend", lname="every-other-weekend", shape="AAAAAAAAAAABBB", app="named",
+                                handoffs="2 every 2 weeks, at the start and end of B's weekend",
                                 weekends="B has every other weekend, Friday to Sunday night. A has the rest."),
 }
 # Shown on pages but not in the comparison or the printables.
@@ -56,7 +57,8 @@ def stats(shape):
     runs = [(m.group(0)[0], len(m.group(0))) for m in re.finditer(r"A+|B+", rot)]
     longest = {p: max([k for q, k in runs if q == p] or [0]) for p in "AB"}
     a = shape.count("A")
-    return dict(a=a, b=n - a, handoffs=handoffs,
+    weeks = tuple(sum(shape[i] != shape[i - 1] for i in range(k, k + 7)) for k in (0, 7))
+    return dict(a=a, b=n - a, handoffs=handoffs, weeks=weeks,
                 away_from_a=longest["B"], away_from_b=longest["A"])
 
 
@@ -67,9 +69,14 @@ def split_text(s):
     return f"{s['a']} nights with A and {s['b']} with B every 2 weeks (about {pa}/{100 - pa})"
 
 
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four"}
+
+
 def handoff_text(s):
-    week = {1: "one a week", 2: "two a week", 3: "three a week"}.get(s["handoffs"] // 2, f"{s['handoffs'] // 2} a week")
-    return f"{s['handoffs']} every 2 weeks ({week})" if s["handoffs"] % 2 == 0 else f"{s['handoffs']} every 2 weeks"
+    w1, w2 = s["weeks"]
+    if w1 == w2:
+        return f"{s['handoffs']} every 2 weeks ({WORDS.get(w1, w1)} a week)"
+    return f"{s['handoffs']} every 2 weeks ({w1} one week, {w2} the next)"
 
 
 def away_text(s):
@@ -81,11 +88,12 @@ def away_text(s):
 def facts(key):
     p = PATTERNS.get(key) or VARIANTS[key]
     s = stats(p["shape"])
-    rows = [("Time split", split_text(s)), ("Repeats every", "2 weeks"), ("Handoffs", handoff_text(s)),
+    rows = [("Time split", split_text(s)), ("Repeats every", "2 weeks"), ("Handoffs", p.get("handoffs") or handoff_text(s)),
             ("Longest time away from a parent", away_text(s))]
     if p.get("weekends"):
         rows.append(("Weekends", p["weekends"]))
-    rows.append(("In the Evenstep app", "A ready-made pattern" if p["app"] == "named" else "Your own 2-week rotation"))
+    rows.append(("In the Evenstep app", (f"Ready-made, as \u201c{p['app_name']}\u201d" if p.get("app_name") else "A ready-made pattern")
+                 if p["app"] == "named" else "Your own 2-week rotation"))
     items = "".join(f"<div><dt>{html.escape(a)}</dt><dd>{html.escape(b)}</dd></div>" for a, b in rows)
     return f'<div class="facts"><h2 class="facts-h">{html.escape(p["name"])} at a glance</h2><dl>{items}</dl></div>'
 
@@ -111,17 +119,19 @@ def example_calendar(key, weeks=4):
 
 def compare_table():
     """The schedules side by side, worked out from their shapes."""
-    head = "<thead><tr><th>Schedule</th><th>Time split</th><th>Longest away from a parent</th><th>Handoffs</th><th>Weekends</th></tr></thead>"
+    head = ('<thead role="rowgroup"><tr role="row">' + "".join(f'<th role="columnheader">{h}</th>' for h in
+            ["Schedule", "Time split", "Longest away from a parent", "Handoffs", "Weekends"]) + "</tr></thead>")
     rows = ""
     for key, p in PATTERNS.items():
         s = stats(p["shape"])
         split = "50/50" if s["a"] == s["b"] else f"{s['a']}/{s['b']} nights"
         wk = p["weekends"].split(":")[0].split(".")[0]
         cells = [("Time split", split), ("Longest away from a parent", away_text(s)),
-                 ("Handoffs", handoff_text(s).replace(" every 2 weeks", " in 2 weeks")), ("Weekends", wk)]
-        rows += (f'<tr><th scope="row"><a href="/custody-schedules/{key}/">{html.escape(p["name"])}</a></th>'
-                 + "".join(f'<td data-label="{a}">{html.escape(b)}</td>' for a, b in cells) + "</tr>")
-    return f'<div class="tbl"><table>{head}<tbody>{rows}</tbody></table></div>'
+                 ("Handoffs", (p.get("handoffs") or handoff_text(s)).split(",")[0].replace(" every 2 weeks", " in 2 weeks")), ("Weekends", wk)]
+        rows += (f'<tr role="row"><th scope="row" role="rowheader"><a href="/custody-schedules/{key}/">{html.escape(p["name"])}</a></th>'
+                 + "".join(f'<td role="cell" data-label="{a}">{html.escape(b)}</td>' for a, b in cells) + "</tr>")
+    return (f'<div class="tbl"><table role="table"><caption>The common custody schedules compared, over two weeks</caption>'
+            f'{head}<tbody role="rowgroup">{rows}</tbody></table></div>')
 
 
 # ---------- printable calendars ----------
@@ -170,7 +180,33 @@ def version_label(shape, offset):
     if len(who) == 1 and shape.count("A") > shape.count("B"):
         w = who.pop()
         return f"the weekend of Friday 8 to Sunday 10 January {CAL_YEAR} is with {w}" + (", the main home" if w == "A" else "")
-    return f"the week of Monday 4 January {CAL_YEAR} runs {first_week(shape, offset)} (Monday to Sunday)"
+    return f"week 1 begins on Monday 4 January {CAL_YEAR} and runs {first_week(shape, offset)}"
+
+
+def easter(y):
+    """Easter Sunday (Western), by the Meeus/Jones/Butcher method."""
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = divmod(b, 4)
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    return dt.date(y, month, day + 1)
+
+
+def year_summary(shape, offset):
+    """This calendar's own numbers: nights each in the year, and who has some big days before any holiday plan."""
+    who = lambda d: shape[((d - CAL_START).days + offset) % 14]
+    days = [dt.date(CAL_YEAR, 1, 1) + dt.timedelta(n) for n in range(366 if calendar.isleap(CAL_YEAR) else 365)]
+    a = sum(who(d) == "A" for d in days)
+    big = [("New Year's Day", dt.date(CAL_YEAR, 1, 1)), ("Easter Sunday", easter(CAL_YEAR)),
+           ("Christmas Eve", dt.date(CAL_YEAR, 12, 24)), ("Christmas Day", dt.date(CAL_YEAR, 12, 25)),
+           ("New Year's Eve", dt.date(CAL_YEAR, 12, 31))]
+    parts = [f"{n} ({d.strftime('%A %-d %B')}) is with {who(d)}" for n, d in big]
+    return (f"In {CAL_YEAR}, this calendar gives A {a} nights and B {len(days) - a}. Before any holiday plan you agree, "
+            + ", ".join(parts[:-1]) + f" and {parts[-1]}.")
 
 
 def printable_body(key):
@@ -179,17 +215,19 @@ def printable_body(key):
     start = CAL_START.strftime("%-d %B %Y")
     if symmetric(shape):
         versions = [("", 0)]
-        how = (f"The pattern starts on Monday {start}: {version_label(shape, 0)}. If your rotation is a week out from this one, "
+        how = (f"Here {version_label(shape, 0)}. If your rotation is a week out from this one, "
                "write each parent's name next to the other letter: it's the same calendar.")
     else:
         versions = [("Version 1", 0), ("Version 2", 7)]
         how = (f"This pattern changes if you start it a week later, so there are two versions. In version 1, "
                f"{version_label(shape, 0)}. In version 2, {version_label(shape, 7)}. Use the one that matches your family, "
                "and to print only one, choose its pages in the print window.")
+    how += (" Handoffs here fall on the same weekdays as the example in the guide. If yours fall on other days, "
+            'the <a href="/custody-calendar-template/blank/">blank calendar</a> may suit you better.')
     out = []
     for label, off in versions:
-        h = f'<h2 class="vh">{label}: {version_label(shape, off)}</h2>' if label else ""
-        out.append(f'<section class="version">{h}{PRINT_KEY}{year_grid(shape, off)}</section>')
+        h = f'<h2 class="vh">{label}</h2><p class="vnote">{version_label(shape, off)[0].upper() + version_label(shape, off)[1:]}.</p>' if label else ""
+        out.append(f'<section class="version">{h}<p class="vnote noprint">{year_summary(shape, off)}</p>{PRINT_KEY}{year_grid(shape, off)}</section>')
     return how, "".join(out)
 
 
@@ -204,17 +242,20 @@ def money(x):
 
 
 def split_table():
-    head = "<thead><tr><th>Cost</th>" + "".join(f"<th>{a}/{b}</th>" for a, b in SPLITS) + "</tr></thead>"
+    head = ('<thead role="rowgroup"><tr role="row"><th role="columnheader">Cost</th>'
+            + "".join(f'<th role="columnheader">{a}/{b}</th>' for a, b in SPLITS) + "</tr></thead>")
     rows = ""
     for amt in AMOUNTS:
-        cells = "".join(f'<td data-label="{a}/{b}">{money(amt * a / 100)} / {money(amt * b / 100)}</td>' for a, b in SPLITS)
-        rows += f'<tr><th scope="row">{money(amt)}</th>{cells}</tr>'
-    return f'<div class="tbl splits"><table>{head}<tbody>{rows}</tbody></table></div>'
+        cells = "".join(f'<td role="cell" data-label="{a}/{b}">{money(amt * a / 100)} / {money(amt * b / 100)}</td>' for a, b in SPLITS)
+        rows += f'<tr role="row"><th scope="row" role="rowheader">{money(amt)}</th>{cells}</tr>'
+    return (f'<div class="tbl splits"><table role="table"><caption>What each parent pays, by split</caption>'
+            f'{head}<tbody role="rowgroup">{rows}</tbody></table></div>')
 
 
 def robots(site):
     """robots.txt: every page may be crawled, and here's the sitemap."""
-    return f"User-agent: *\nAllow: /\n\nSitemap: {site}/sitemap.xml\n"
+    return (f"User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /CLAUDE.md\nDisallow: /README.md\n\n"
+            f"Sitemap: {site}/sitemap.xml\n")
 
 
 # ---------- guide pages from Markdown ----------
