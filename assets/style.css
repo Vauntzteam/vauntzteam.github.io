@@ -62,12 +62,12 @@ h1{font-weight:800;font-size:clamp(2.1rem,8vw,3rem);line-height:1.05;letter-spac
 .doc thead th{font-weight:800;color:var(--mut);border-top:0;padding-top:0}
 .doc tbody th{font-weight:800}
 @media (max-width:40rem){
-  .doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .doc table,.doc tbody,.doc tr,.doc th,.doc td{display:block;width:100%}
-  .doc tbody tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
-  .doc tbody th,.doc tbody td{border:0;padding:2px 0}
-  .doc tbody th{font-size:1rem;margin-bottom:4px}
-  .doc tbody td::before{content:attr(data-label) ": ";font-weight:800;color:var(--mut)}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl table,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+  .tbl tbody tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+  .tbl tbody th,.tbl tbody td{border:0;padding:2px 0}
+  .tbl tbody th{font-size:1rem;margin-bottom:4px}
+  .tbl tbody td::before{content:attr(data-label) ": ";font-weight:800;color:var(--mut)}
 }
 
 /* home */
@@ -80,6 +80,7 @@ h1{font-weight:800;font-size:clamp(2.1rem,8vw,3rem);line-height:1.05;letter-spac
 /* footer */
 .foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:.92rem}
 .foot ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:0 18px}
+.foot .fh{margin:.4em 0 0;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .foot li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
 .foot p{margin:.3em 0}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -91,3 +92,72 @@ h1{font-weight:800;font-size:clamp(2.1rem,8vw,3rem);line-height:1.05;letter-spac
 .toc li{padding:0}
 .toc li a{display:block;padding:10px 0}
 h1,.doc h2,.doc h3{text-wrap:balance}
+
+/* free guides (16 Dec 2026): breadcrumbs, facts, example calendars, printable year calendars */
+.crumbs ol{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:.92rem;color:var(--mut)}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"›";margin-right:8px;color:var(--line2)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.crumbs [aria-current]{font-weight:700;color:var(--ink)}
+.crumbs+h1{margin-top:8px}
+.byline{margin-top:-2px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 18px 8px;margin:22px 0 8px}
+.doc .facts-h{font-size:1.05rem;margin:12px 0 4px}
+.facts dl{margin:0}
+.facts dl>div{display:flex;flex-wrap:wrap;gap:0 14px;padding:9px 0;border-top:1px solid var(--line)}
+.facts dt{font-weight:800;flex:0 0 13rem;max-width:100%}
+.facts dd{margin:0;flex:1 1 14rem}
+.calwrap{margin:16px 0 20px}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-weight:700;font-size:.95rem}
+.sw{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:.45em;font-weight:800;font-size:.85rem}
+.sw.a,.cal td.a{background:var(--navy);color:#fff}
+.sw.b,.cal td.b{background:var(--coral);color:var(--navy)}
+.sw.b{margin-left:8px}
+.doc table.cal{border-collapse:separate;border-spacing:4px;width:100%;max-width:32rem;table-layout:fixed;font-size:.95rem;margin:0 -4px}
+.doc .cal th,.doc .cal td{border:0;padding:0;text-align:center;vertical-align:middle}
+.doc .cal td{height:2.5rem;border-radius:10px;font-weight:800}
+.doc .cal thead th{font-size:.78rem;color:var(--mut);font-weight:700;padding-bottom:2px}
+.doc .cal tbody th{width:3.6rem;font-size:.75rem;color:var(--mut);font-weight:700;text-align:left;padding-left:2px}
+.cal caption{caption-side:bottom;text-align:left;font-size:.88rem;line-height:1.45;color:var(--mut);padding:8px 4px 0}
+.cal abbr,.month abbr{text-decoration:none}
+.plink a,.cta .btn{font-weight:800}
+.plink{background:var(--card);border:1.5px dashed var(--line2);border-radius:16px;padding:10px 16px}
+.plink a{display:inline-flex;align-items:center;min-height:44px}
+.cta{margin:14px 0 4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none}
+.btn:hover{background:#3a3c70;color:#fff}
+.disclaimer{margin-top:2.4em;padding-top:14px;border-top:1px solid var(--line)}
+.splits table{font-variant-numeric:tabular-nums}
+.version{margin:24px 0}
+.doc .vh,.vh{font-size:1.05rem;font-weight:800;margin:0 0 6px}
+.pkey{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 12px;font-weight:700}
+.pkey p{display:flex;align-items:center;gap:8px;margin:0}
+.pkey .line{display:inline-block;width:10rem;border-bottom:1.5px solid var(--line2);height:1.2em}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:18px 22px}
+table.month{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:.85rem;line-height:1.1}
+.month caption{text-align:left;font-weight:800;font-size:.98rem;padding:0 0 4px 3px}
+.month th{font-size:.7rem;color:var(--mut);font-weight:700;text-align:center;padding:0 0 2px}
+.month td{height:2.3rem;border-radius:7px;padding:3px 5px;vertical-align:top;text-align:right;font-weight:800}
+.month td .d{float:left;font-size:.7rem;font-weight:700;color:var(--mut)}
+.month td.a{background:#dcdcef;color:var(--navy)}
+.month td.b{background:#fad4cc;color:var(--navy)}
+.month td.n{background:var(--card);border:1px solid var(--line)}
+.printurl{font-size:.85rem;color:var(--mut);margin:18px 0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:11mm}
+  .noprint,.printable .byline,.printable .lede,body:has(.printable) .top,body:has(.printable) .foot{display:none!important}
+  body:has(.printable){font-size:10.5pt}
+  body:has(.printable) .wrap{max-width:none;padding:0}
+  .printable h1{font-size:18pt;margin:0 0 6pt}
+  .version{margin:0}
+  .version+.version{break-before:page}
+  .months{grid-template-columns:repeat(3,1fr);gap:8pt 12pt}
+  table.month{break-inside:avoid;font-size:8.5pt}
+  .month td{height:1.55rem;padding:1px 3px}
+  .month td.a{background:#d3d3ea}.month td.b{background:#f7c9bf}
+  .printurl{margin:8pt 0 0}
+  body:has(.printable) main{padding:0}
+}
+.doc pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:.8em 0 1.2em;font:500 .95rem/1.6 var(--f)}
+.doc code{font:inherit}
