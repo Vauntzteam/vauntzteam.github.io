@@ -54,13 +54,13 @@ Receipt photos may show names, addresses or the last digits of a card, so crop t
 
 - your Appearance setting (light, dark or the phone's) and your Calm view setting (section 8);
 - your public holidays choice (country and region);
-- when you first and last opened the app, on how many different days you've used it, and when and how many times the app has asked you to rate it, used only to decide when it may ask (section 9);
+- the days you first and last opened the app, on how many different days you've used it, and when and how many times the app has asked you to rate it, used only to decide when it may ask (section 9). It stays on your phone until you remove the app;
 - report files you save (expense reports, message records and calendar records), unless you send them to us;
 - a list of the records and reports you saved: which kind each is (message record, calendar record or expense report), the dates it covers, how many messages, changes or expenses it holds, when you saved it, and the file's name, the folder you saved it in and where the file is on your phone. It's shown in Settings → Records you saved, where you can open, share or delete each one (section 16). Signing out or deleting your account deletes the list, and the copies the app made to open or share a file; the files themselves stay where you saved them.
 
 **Kept on your phone until it's sent:** a message, expense or recurring expense (with its receipt photo) that you save when the app can't reach us, for example without signal. The app sends it by itself once you're back online with the app open, then deletes the phone's copy. A message shows the time it reaches us. If you choose not to send it, or it can't be sent and you remove it, it's deleted from your phone. Signing out or deleting your account deletes it too.
 
-The app reads your phone's language, time zone and 12- or 24-hour clock setting on the phone, to show dates and times in your region's style, to pick the public holidays it first shows and to suggest the family's currency. It saves your time zone with your account, so "today" is right for both parents and event reminders come in your evening.
+The app reads your phone's language, time zone and 12- or 24-hour clock setting on the phone, to show dates in your region's style and times in your phone's 12- or 24-hour format, to pick the public holidays it first shows, to suggest the family's currency and to pick a helpline (section 8). It saves your time zone with your account, so "today" is right for both parents and event reminders come in your evening.
 
 ## 5. Why we use it and our legal bases
 
@@ -106,7 +106,7 @@ The "Check tone" helper reads your draft on your phone only. Your text is never 
 
 Calm view is off unless you turn it on in Settings. It uses the same check, on your phone only, to fold a message from your co-parent that may be upsetting until you choose to show it. What it finds isn't saved or sent anywhere, and it makes no decisions about anyone. The message itself doesn't change: we, your co-parent and any record you save still have it word for word. A folded message still counts as viewed when you open the conversation, like any other message. We aren't told that Calm view is on, and neither is your co-parent.
 
-If a message you send may mean you're thinking of harming yourself, the app shows you a helpline for your country (from your phone's language and time zone), on your phone only. The message is sent as you wrote it, and nothing about this is saved or sent: we and your co-parent aren't told.
+If a message you send may mean you're thinking of harming yourself, the same check shows you a helpline, on your phone only: for your country where the app knows one (from your phone's language and time zone), with a Call button, and otherwise a reminder that a local crisis line can help. The helpline doesn't change or stop your message. Nothing about this is saved or sent, and we and your co-parent aren't told.
 
 ## 9. Who sees or receives your data
 
@@ -130,7 +130,7 @@ If a message you send may mean you're thinking of harming yourself, the app show
 - **The offer alert** goes only to Android phones where you turned Offers on (Settings > Alerts on this phone; it's off until you do). If your family's plan or free trial ends, you may get one alert about a discount to come back. It comes once, at about 10 am in your time zone, in the week after the plan has been over for 30 days, and says: "Come back to Plus: 50% off your first month, or 25% off your first year." It never mentions your family's records. iPhones don't get it.
 
 - **Apple and Google** handle purchases under their own terms and privacy policies.
-- **Ratings:** after you've used the app on at least 7 different days, and only right after something went well (such as settling up), the app may ask Google Play or the App Store to show their rating window. It asks at most 3 times, at least 4 months apart, and they may show nothing. If you rate or review the app, that goes to them under your own account and their terms; we aren't told whether you did, or what you wrote.
+- **Ratings:** once you've used the app on at least 7 different days, and at least 14 days after you first opened it, the app may ask Google Play or the App Store to show their rating window. It asks only right after you settle up or agree to your co-parent's swap, holiday or schedule change, at most 3 times and at least 120 days apart, and they may show nothing. If you rate or review the app, that goes to them under your own account and their terms; we aren't told whether you did, or what you wrote.
 - **Legal requests:** we disclose data when the law requires it, or when we need it to make or defend a legal claim. We'll try to tell you first, unless the law forbids it.
 - **If the app moves to a company** we set up later, your data moves with it under this policy, and we'll tell you first.
 - **No sale:** we don't sell or share personal information for advertising.
