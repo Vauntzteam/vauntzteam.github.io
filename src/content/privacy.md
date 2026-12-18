@@ -117,11 +117,10 @@ If a message you send may mean you're thinking of harming yourself, the same che
 | Provider | What it does | Where |
 | --- | --- | --- |
 | Supabase | Database, sign-in and file storage | European Union (Frankfurt, Germany) |
-| Resend | Sends sign-in emails | United States |
 | Expo | Relays push notifications | United States |
 | Google (Firebase Cloud Messaging) and Apple (Push Notification service) | Deliver notifications to phones | United States |
 | RevenueCat | Tracks subscription status | United States |
-| Google (Gmail) | Our support inbox, and sends early-access invites | United States |
+| Google (Gmail) | Our support inbox; sends sign-in emails and early-access invites | United States |
 | Google (Forms and Sheets) | Holds early-access sign-ups | United States |
 | Apple (TestFlight) and Google (Play testing) | Receive testers' email addresses to send test invites | United States |
 | GitHub (GitHub Pages) | Hosts our website and keeps visitors' IP addresses in its logs for security | United States |
