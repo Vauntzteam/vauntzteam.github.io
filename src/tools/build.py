@@ -5,13 +5,21 @@ which GitHub Pages serves from the main branch.
 Edit the Markdown in src/content/, update UPDATED and VERSION below, then run:
     python3 src/tools/build.py
 """
-import html, re, shutil
+import datetime as dt, html, re, shutil
 from pathlib import Path
 import markdown
+import guides
 
 ROOT = Path(__file__).resolve().parent.parent          # src/
 OUT = ROOT.parent                                       # repo root (published)
-GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".nojekyll", "assets", "calm"]
+GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".nojekyll", "assets", "calm",
+             "custody-schedules", "custody-calendar-template", "split-child-expenses", "robots.txt", "sitemap.xml"]
+# The site's address, for canonical links, the sitemap and link previews. If the site moves to its own
+# domain, change it here (GitHub Pages then redirects the old github.io addresses to the new domain).
+SITE = "https://vauntzteam.github.io"
+# Google Search Console's ownership check (founder, 16 Dec 2026). It must stay on the home page:
+# if it's removed, Google stops treating the site as the founder's. Bing imports the site from Google.
+GOOGLE_SITE_VERIFICATION = "PEbtTO22dkvfjpc0MqFcr5HcS_CujHuIbpJ5eU4Lwbk"
 UPDATED = "22 October 2026"
 VERSION = "1.0 (pre-launch)"
 # Paste the Google Form link here once the founder has made it (Instagram playbook section 6).
@@ -91,7 +99,10 @@ PAGES = {
         title="Delete your account", h1="Delete your Evenstep account", toc=False, legal=False,
         desc="How to delete your Evenstep account, with or without the app, and what is deleted or kept."),
 }
-NAV = [("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
+NAV = [("custody-schedules", "Schedules"), ("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
+# The free guides (16 Dec 2026): in the footer of every page and on the home page.
+GUIDES = [("custody-schedules", "Custody schedules"), ("custody-calendar-template", "Printable custody calendars"),
+          ("split-child-expenses", "Splitting child expenses"), ("calm", "Calm texts for co-parents")]
 FOOT = [("support", "Support"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("delete-account", "Delete your account")]
 CHANGES = f"\n\n## Changes\n\n- **Version {VERSION}, {UPDATED}:** first published.\n"
 
@@ -133,18 +144,33 @@ def links(h, page):
     return h
 
 
-def shell(page, title, desc, body, h1=None):
-    nav = "".join(f'<li><a href="/{k}/"{" aria-current=page" if k == page else ""}>{v}</a></li>' for k, v in NAV)
+def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website"):
+    """One page. page: its nav key; path: its address ("/" for home, None for the 404 page, which has no canonical)."""
+    cur = lambda k: ' aria-current="page"' if page == k else ' aria-current="true"' if page.startswith(k + "/") else ""
+    nav = "".join(f'<li><a href="/{k}/"{cur(k)}>{v}</a></li>' for k, v in NAV)
     foot = "".join(f'<li><a href="/{k}/">{v}</a></li>' for k, v in FOOT)
-    full = f"{title} – Evenstep" if page != "home" else "Evenstep – calm co-parenting for two homes"
+    gfoot = "".join(f'<li><a href="/{k}/">{v}</a></li>' for k, v in GUIDES)
+    full = full or (f"{title} – Evenstep" if page != "home" else HOME_TITLE)
+    e = lambda x: html.escape(x, quote=True)
+    seo = ""
+    if path:
+        url = SITE + path
+        seo = (f'<link rel="canonical" href="{url}">\n'
+               f'<meta property="og:type" content="{kind}">\n<meta property="og:site_name" content="Evenstep">\n'
+               f'<meta property="og:title" content="{e(full)}">\n<meta property="og:description" content="{e(desc)}">\n'
+               f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/og/{og}.png">\n'
+               f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+               f'<meta property="og:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n'
+               f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n')
+    verify = f'<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">\n' if page == "home" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{full}</title>
-<meta name="description" content="{html.escape(desc, quote=True)}">
-<meta name="color-scheme" content="light">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+{seo}{verify}<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fbeee6">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -162,7 +188,8 @@ def shell(page, title, desc, body, h1=None):
 {body}
 </main>
 <footer class="foot">
-<nav aria-label="Help and policies"><ul>{foot}</ul></nav>
+<nav aria-label="Free guides"><p class="fh">Free guides</p><ul>{gfoot}</ul></nav>
+<nav aria-label="Help and policies"><p class="fh">Help and policies</p><ul>{foot}</ul></nav>
 <p>Evenstep is made by Wong Shou Hong, an individual developer in Singapore.</p>
 <p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </footer>
@@ -192,7 +219,7 @@ def legal_page(key, cfg):
         items = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["name"])}</a></li>' for t in md.toc_tokens)
         parts.append(f'<details class="toc"><summary>Jump to a section</summary><ul>{items}</ul></details>')
     parts.append(f'<div class="doc">{h}</div>')
-    return shell(key, cfg["title"], cfg["desc"], "\n".join(parts))
+    return shell(key, cfg["title"], cfg["desc"], "\n".join(parts), path=f"/{key}/")
 
 
 SCENE = """<svg class="scene" viewBox="0 0 320 150" role="img" aria-label="Two homes, one navy and one coral, joined by a path under the hills">
@@ -216,7 +243,7 @@ HOME = f"""<section class="hero">
 {SCENE}
 </section>
 <div class="doc">
-<h2>What it does</h2>
+<h2>A co-parenting app with a shared custody calendar</h2>
 <ul>
 <li><strong>Custody calendar.</strong> See who has the children each day, plan holidays and ask for swaps that the other parent approves.</li>
 <li><strong>Shared expenses.</strong> Log costs with a receipt photo. The other parent approves each one, and you can make Excel or PDF reports.</li>
@@ -224,10 +251,21 @@ HOME = f"""<section class="hero">
 <li><strong>To-dos and private notes.</strong> Share what needs doing, and keep private notes your co-parent never sees.</li>
 </ul>
 <p>One Evenstep Plus subscription covers both parents, with a 7-day free trial.</p>
-<p><strong>Free for co-parents:</strong> <a href="/calm/">12 calm texts to copy-paste</a>. <a href="{PLAY_URL}">Get Evenstep on Google Play</a>.</p>
+<p><a href="{PLAY_URL}">Get Evenstep on Google Play</a>.</p>
+<h2>Free guides for co-parents</h2>
+<ul>
+<li><a href="/custody-schedules/">Custody schedules explained</a>: 2-2-3, 2-2-5-5, 3-4-4-3, week-on, week-off and every other weekend, each with an example calendar.</li>
+<li><a href="/custody-calendar-template/">Free printable 2027 custody calendars</a>, with your pattern filled in, or blank.</li>
+<li><a href="/split-child-expenses/">How to split child expenses</a>, with a split table and a simple agreement to copy.</li>
+<li><a href="/calm/">12 calm texts to copy-paste</a> for pickups, swaps, costs and check-ins.</li>
+</ul>
 <h2>Questions</h2>
 <p>Read our <a href="/support/">support page</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-</div>"""
+</div>
+<div hidden itemscope itemtype="https://schema.org/WebSite"><meta itemprop="name" content="Evenstep"><link itemprop="url" href="{SITE}/"></div>"""
+HOME_TITLE = "Evenstep: Co-Parenting App with a Shared Custody Calendar"
+HOME_DESC = ("Evenstep is a calm co-parenting app for separated parents: one shared custody calendar, "
+             "shared child expenses with approvals, and messages that stay as sent.")
 
 # The free pack that the Instagram CALM DM and the bio link point to. Keep these 12 texts in sync with
 # marketing/kit/calmtexts.json in the claude.ai project (they must never repeat a post's slide-9 scripts).
@@ -262,6 +300,7 @@ def calm_page():
 <h2>Want all this in one place?</h2>
 <p>Evenstep is now on Google Play for Android (outside the EU, EEA and UK): one shared custody calendar, expenses you both approve, and calm messages that stay as sent. iPhone coming soon.</p>
 <p><a href="{html.escape(PLAY_URL, quote=True)}"><strong>Get Evenstep on Google Play</strong></a></p>
+<p>More free guides: <a href="/custody-schedules/">custody schedule examples</a>, <a href="/custody-calendar-template/">printable 2027 custody calendars</a> and <a href="/split-child-expenses/">how to split child expenses</a>.</p>
 <p class="meta">Made for cooperative co-parenting, and not legal advice. If you don't feel safe with the other parent, please contact local support. In danger? Call 911 or your local emergency number.</p>
 </div>"""
 
@@ -282,6 +321,204 @@ def touch_icon(path):
     Image.open(ROOT / "assets" / "app-icon-1024.png").convert("RGB").resize((180, 180), Image.LANCZOS).save(path, optimize=True)
 
 
+# ---------- free guides (16 Dec 2026): custody schedules, printable calendars, child expenses ----------
+
+PLAY_CTA = (f'<p class="cta"><a class="btn" href="{PLAY_URL}">Get Evenstep on Google Play</a></p>'
+            '<p class="meta">For Android phones, outside the EU, EEA and UK. iPhone coming soon.</p>')
+DISCLAIMER = ('<p class="meta disclaimer">General information, not legal advice. Follow your court order or parenting plan '
+              "and the law where you live. If you don't feel safe with the other parent, please contact a local domestic abuse service or helpline. "
+              "In danger? Call 911 or your local emergency number.</p>")
+PRINT_PATH = "/custody-calendar-template/"
+
+
+def iso(day):
+    return dt.datetime.strptime(day, "%d %B %Y").date().isoformat()
+
+
+def crumbs(trail):
+    """Breadcrumbs, marked up so search results can show them."""
+    items = []
+    for i, (name, path) in enumerate(trail, 1):
+        inner = (f'<a itemprop="item" href="{path}"><span itemprop="name">{html.escape(name)}</span></a>' if path
+                 else f'<span itemprop="name" aria-current="page">{html.escape(name)}</span>')
+        items.append(f'<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">{inner}<meta itemprop="position" content="{i}"></li>')
+    return f'<nav class="crumbs noprint" aria-label="Breadcrumb"><ol itemscope itemtype="https://schema.org/BreadcrumbList">{"".join(items)}</ol></nav>'
+
+
+def trail_for(path, names):
+    parts = path.strip("/").split("/")
+    trail = [("Home", "/")]
+    for i in range(1, len(parts) + 1):
+        sub = "/" + "/".join(parts[:i]) + "/"
+        trail.append((names[sub], None if sub == path else sub))
+    return trail
+
+
+def article(path, names, h1, lede, updated, inner, published=None, cls=""):
+    when = iso(updated)
+    return f"""<article{f' class="{cls}"' if cls else ""} itemscope itemtype="https://schema.org/Article">
+{crumbs(trail_for(path, names))}
+<h1 itemprop="headline">{h1}</h1>
+<p class="lede" itemprop="description">{lede}</p>
+<link itemprop="image" href="{SITE}/assets/og/{path.strip("/").replace("/", "-")}.png">
+<p class="meta byline">Updated <time itemprop="dateModified" datetime="{when}">{updated}</time> · By <span itemprop="author" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">Evenstep</span><link itemprop="url" href="{SITE}/"></span><meta itemprop="datePublished" content="{iso(published or updated)}"></p>
+{inner}
+</article>"""
+
+
+def printable_link(key):
+    name = "blank" if key == "blank" else guides.lname(key)
+    return f'<p class="plink"><a href="{PRINT_PATH}{key}/">Free printable {guides.CAL_YEAR} {html.escape(name)} calendar</a></p>'
+
+
+def placeholder(m):
+    name, *args = m.group(1).split(":")
+    if name == "facts":
+        return guides.facts(args[0])
+    if name == "calendar":
+        return guides.example_calendar(args[0], int(args[1]) if len(args) > 1 else 4)
+    if name == "compare":
+        return guides.compare_table()
+    if name == "play":
+        return PLAY_CTA
+    if name == "printable":
+        return printable_link(args[0])
+    if name == "printables":
+        return "<ul>" + "".join(f'<li><a href="{PRINT_PATH}{k}/">{guides.CAL_YEAR} {html.escape(guides.lname(k))} calendar</a>, printable</li>'
+                                for k, p in guides.PATTERNS.items()) + f'<li><a href="{PRINT_PATH}blank/">{guides.CAL_YEAR} blank custody calendar</a>, to fill in yourself</li></ul>'
+    if name == "splits":
+        return guides.split_table()
+    raise ValueError(f"unknown placeholder {m.group(0)}")
+
+
+def guide_page(path, meta, body, names):
+    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc", "fenced_code"],
+                           extension_configs={"toc": {"slugify": slug, "toc_depth": "2"}})
+    h = links(tables(md.convert(body)), "guide")
+    h = re.sub(r"<p>\{\{([^}]+)\}\}</p>", placeholder, h)
+    if "{{" in h:
+        raise ValueError(f"{path}: a placeholder isn't on a line of its own")
+    inner = f'<div class="doc" itemprop="articleBody">{h}\n{DISCLAIMER}</div>'
+    return article(path, names, meta["h1"], meta["lede"], meta["updated"], inner, meta.get("published"))
+
+
+def printable_page(key, names):
+    path = f"{PRINT_PATH}{key}/"
+    y = guides.CAL_YEAR
+    if key == "blank":
+        h1 = f"{y} blank custody calendar"
+        lede = (f"Free to print: all of {y}, a month to a box, with room to mark each night A or B, or to color it in. "
+                "Weeks start on Monday.")
+        how = ("Choose a color or letter for each parent and fill in the nights your child sleeps at each home. "
+               "Handoff days and holidays can go in the corner of the square.")
+        grid = f'<section class="version">{guides.PRINT_KEY}{guides.year_grid()}</section>'
+        about = '<p>Want a pattern filled in for you? Pick one of the <a href="/custody-calendar-template/">printable pattern calendars</a>.</p>'
+    else:
+        p = guides.PATTERNS[key]
+        h1 = f"{y} {guides.lname(key)} custody calendar"
+        lede = (f"Free to print: all of {y} with the {guides.lname(key)} schedule filled in, night by night, color-coded for each parent. "
+                "Each square is a night, and A or B is the parent your child sleeps at. Weeks start on Monday.")
+        how, grid = guides.printable_body(key)
+        about = f'<p>New to this schedule? Read <a href="/custody-schedules/{key}/">how the {html.escape(guides.lname(key))} schedule works</a>, with its pros and cons.</p>'
+    others = "".join(f'<li><a href="{PRINT_PATH}{k}/">{y} {html.escape(guides.lname(k) if k != "blank" else "blank")} calendar</a></li>'
+                     for k in list(guides.PATTERNS) + ["blank"] if k != key)
+    inner = f"""<div class="doc noprint">
+<p>{how}</p>
+<p><strong>To print it or save it as a PDF:</strong> open your browser's Print (on a phone, it's in the Share or ⋮ menu), then pick a printer or "Save as PDF". If the colors don't show, turn on "Background graphics". The letters print either way.</p>
+{about}
+</div>
+{grid}
+<div class="doc noprint"><h2>Other {y} calendars</h2><ul>{others}</ul></div>
+<p class="printurl">Free from {SITE.split("//")[1]}{path} · Evenstep, the co-parenting app</p>
+<div class="doc noprint">
+<h2>Rather not print it?</h2>
+<p>Evenstep puts your pattern on one calendar you and your co-parent both see, all year, so nobody has to check a printout. Swaps and holidays are asked for and answered in the app, and the calendar updates for you both.</p>
+{PLAY_CTA}
+{DISCLAIMER}
+</div>"""
+    return path, h1, lede, inner
+
+
+def og_image(out, title, shape=None):
+    """A 1200 × 630 link-preview picture: the app's icon, the page's title and, for a schedule, its two weeks."""
+    from PIL import Image, ImageDraw, ImageFont
+    fonts = ROOT / "tools" / "fonts"
+    big = ImageFont.truetype(str(fonts / "Nunito_800ExtraBold.ttf"), 68)
+    brand = ImageFont.truetype(str(fonts / "Nunito_800ExtraBold.ttf"), 44)
+    small = ImageFont.truetype(str(fonts / "Nunito_700Bold.ttf"), 30)
+    im = Image.new("RGB", (1200, 630), "#fbeee6")
+    d = ImageDraw.Draw(im)
+    icon = Image.open(ROOT / "assets" / "app-icon-1024.png").convert("RGB").resize((96, 96), Image.LANCZOS)
+    mask = Image.new("L", (96, 96), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 95, 95), 22, fill=255)
+    im.paste(icon, (72, 60), mask)
+    d.text((186, 108), "Evenstep", font=brand, fill="#2b2c55", anchor="lm")
+    words, lines, line = title.split(), [], ""
+    for w in words:
+        test = f"{line} {w}".strip()
+        if d.textlength(test, font=big) > 1056 and line:
+            lines.append(line)
+            line = w
+        else:
+            line = test
+    lines.append(line)
+    y = 200
+    for ln in lines[:3]:
+        d.text((72, y), ln, font=big, fill="#2b2c55")
+        y += 82
+    if shape:
+        size, gap = 52, 10
+        for i, c in enumerate(shape):
+            x0 = 72 + (i % 7) * (size + gap) + (i // 7) * (7 * (size + gap) + 26)
+            d.rounded_rectangle((x0, 486, x0 + size, 486 + size), 12, fill="#2b2c55" if c == "A" else "#ee8c7e")
+    d.text((1128, 570), "Free guide · vauntzteam.github.io", font=small, fill="#5f6086", anchor="rs")
+    im.quantize(64).save(out, optimize=True)
+
+
+def build_guides():
+    """Every guide and printable page; returns (path, lastmod) for the sitemap."""
+    files = [(path, *guides.read_guide(f)) for path, f in guides.guide_files(ROOT)]
+    names = {path: meta["crumb"] for path, meta, _ in files}
+    for k, p in guides.PATTERNS.items():
+        names[f"{PRINT_PATH}{k}/"] = f"{guides.CAL_YEAR} {p['name']}"
+    names[f"{PRINT_PATH}blank/"] = f"{guides.CAL_YEAR} blank"
+    (OUT / "assets" / "og").mkdir()
+    done = []
+    for path, meta, body in files:
+        slug_ = path.strip("/").replace("/", "-")
+        key = path.strip("/").split("/")[-1]
+        og_image(OUT / "assets" / "og" / f"{slug_}.png", meta["h1"][0].upper() + meta["h1"][1:],
+                 guides.PATTERNS[key]["shape"] if key in guides.PATTERNS and path.startswith("/custody-schedules/") else None)
+        page = shell(path.strip("/"), meta["h1"], meta["desc"], guide_page(path, meta, body, names),
+                     path=path, full=meta["title"], og=slug_, kind="article")
+        (OUT / path.strip("/")).mkdir(parents=True, exist_ok=True)
+        (OUT / path.strip("/") / "index.html").write_text(page)
+        done.append((path, iso(meta["updated"])))
+    for key in list(guides.PATTERNS) + ["blank"]:
+        path, h1, lede, inner = printable_page(key, names)
+        slug_ = path.strip("/").replace("/", "-")
+        og_image(OUT / "assets" / "og" / f"{slug_}.png", f"Free printable {h1}", guides.PATTERNS[key]["shape"] if key != "blank" else None)
+        nm = "blank" if key == "blank" else guides.PATTERNS[key]["name"]
+        full = f"{nm.title() if key != '2-2-3' else nm} Custody Calendar {guides.CAL_YEAR}: Free Printable"
+        desc = (f"Print a free {guides.CAL_YEAR} custody calendar with the {guides.lname(key) if key != 'blank' else nm} schedule filled in, night by night, "
+                "color-coded for each parent. No sign-up." if key != "blank" else
+                f"Print a free blank {guides.CAL_YEAR} custody calendar: a month to a box, Monday to Sunday, to mark each parent's nights. No sign-up.")
+        (OUT / path.strip("/")).mkdir(parents=True, exist_ok=True)
+        (OUT / path.strip("/") / "index.html").write_text(
+            shell(path.strip("/"), h1, desc, article(path, names, h1, lede, GUIDES_UPDATED, inner, cls="printable"), path=path, full=full, og=slug_, kind="article"))
+        done.append((path, iso(GUIDES_UPDATED)))
+    return done
+
+
+GUIDES_UPDATED = "16 December 2026"  # the printable calendars' "Updated" date
+
+
+def sitemap(entries):
+    rows = "".join(f"<url><loc>{SITE}{p}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>\n" for p, m in entries)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + rows + "</urlset>\n")
+
+
 def main():
     for name in GENERATED + list(PAGES):  # only ever remove what this script makes
         p = OUT / name
@@ -294,13 +531,20 @@ def main():
     (OUT / ".nojekyll").write_text("")
     (OUT / "favicon.svg").write_text(favicon())
     touch_icon(OUT / "apple-touch-icon.png")
-    (OUT / "index.html").write_text(shell("home", "Evenstep", "Evenstep is a calm co-parenting app for separated parents: a shared custody calendar, expenses, messages and to-dos.", HOME))
+    (OUT / "index.html").write_text(shell("home", "Evenstep", HOME_DESC, HOME, path="/"))
     (OUT / "404.html").write_text(shell("404", "Page not found", "This page doesn't exist.", NOTFOUND))
     (OUT / "calm").mkdir()
-    (OUT / "calm" / "index.html").write_text(shell("calm", "12 calm texts for co-parents", "Free: 12 short, friendly texts co-parents can copy for pickups, swaps, costs and check-ins.", calm_page()))
+    (OUT / "calm" / "index.html").write_text(shell("calm", "12 calm texts for co-parents", "Free co-parenting text examples: 12 short, friendly messages to copy for pickups, swaps, shared costs and check-ins, with no sign-up.", calm_page(),
+                                                   path="/calm/", full="Co-Parenting Text Examples: 12 Calm Messages to Copy", og="calm"))
     for k, cfg in PAGES.items():
         (OUT / k).mkdir()
         (OUT / k / "index.html").write_text(legal_page(k, cfg))
+    entries = [("/", None), ("/calm/", None)] + [(f"/{k}/", iso(cfg["updated"]) if cfg.get("updated") else None) for k, cfg in PAGES.items()]
+    entries += build_guides()
+    og_image(OUT / "assets" / "og" / "evenstep.png", "One calm place for two homes.", "AABBAAABBAABBB")
+    og_image(OUT / "assets" / "og" / "calm.png", "12 calm texts for co-parents")
+    (OUT / "sitemap.xml").write_text(sitemap(entries))
+    (OUT / "robots.txt").write_text(guides.robots(SITE))
     built = [p for n in GENERATED + list(PAGES) for p in ([OUT / n] if (OUT / n).is_file() else (OUT / n).rglob("*")) if p.is_file()]
     left = [str(p.relative_to(OUT)) for p in built if p.suffix == ".html" if re.search(r"\[(?!Name\])[^\]]*\]", re.sub(r"<[^>]+>", "", p.read_text()))]  # "[Name]" on /calm/ is intentional
     print("built", sorted(str(p.relative_to(OUT)) for p in built))
