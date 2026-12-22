@@ -32,11 +32,11 @@ For Father's Day, the same swap is June 18 to 20 for June 25 to 27.
 
 | State | Mother's Day | Father's Day |
 | --- | --- | --- |
-| Texas | With their mother, from Friday to 6 pm Sunday, or until school on Monday | With their father, from 6 pm Friday to 6 pm Sunday, or 8 am Monday |
+| Texas (ages 3 and up) | With their mother, from Friday to 6 pm Sunday, or until school on Monday | With their father, from 6 pm Friday to 6 pm Sunday, or 8 am Monday |
 | Utah (ages 5 to 18) | 5:30 pm Saturday to 8:30 pm Sunday | 5:30 pm Saturday to 8:30 pm Sunday |
-| Indiana | 6 pm Friday to 6 pm Sunday | 6 pm Friday to 6 pm Sunday |
+| Indiana (ages 3 and up) | 6 pm Friday to 6 pm Sunday | 6 pm Friday to 6 pm Sunday |
 
-In all three, the day goes to that parent every year, whoever's weekend it is. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+In all three, the day goes to that parent every year, whoever's weekend it is. The Texas times are for homes within 50 miles of each other. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## Two moms, two dads, and other families
 

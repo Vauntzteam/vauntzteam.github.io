@@ -33,17 +33,17 @@ A fair trade that's easy to remember: one parent has Thanksgiving, the other has
 
 {{pairing}}
 
-You can [open that 2027 in the calendar maker](/custody-calendar-maker/#s=2-2-3&c=US&x=thanksgiving-2027:A.christmas-eve-2027:B.christmas-day-2027:B), then change the schedule, names and dates to yours and print it.
+You can [open that Thanksgiving and Christmas in the calendar maker](/custody-calendar-maker/#s=2-2-3&c=US&x=thanksgiving-2027:A.christmas-eve-2027:B.christmas-day-2027:B), then change the schedule, names and dates to yours and print it. It leaves the rest of the break on the regular schedule until you change that too.
 
 ## What three states' plans do with winter break
 
-| State | First part, with Christmas Day, in 2027 | Second part | When it changes over |
+| State | First part in 2027 | Second part | When it changes over |
 | --- | --- | --- | --- |
-| Texas | Custodial parent | Noncustodial parent | Noon on December 28 |
+| Texas (ages 3 and up) | Custodial parent | Noncustodial parent | Noon on December 28 |
 | Utah (ages 5 to 18) | Noncustodial parent | Custodial parent | 8:30 pm on December 27 |
-| Indiana | Noncustodial parent | Custodial parent | Halfway through the break |
+| Indiana (ages 3 and up) | Noncustodial parent | Custodial parent | Halfway through the break |
 
-All three swap in 2028. Under Indiana's guidelines, the parent whose half doesn't include Christmas Day has the children from noon to 9 pm that day, unless you agree on something else. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+Christmas Day is in the first part in Texas and Utah, and usually in Indiana too, where the halfway point depends on your school's dates. Indiana's other parent then has the children from noon to 9 pm on Christmas Day, unless you agree on something else. All three swap in 2028. The Texas times are for homes within 50 miles of each other. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## Details to settle by October
 
@@ -73,7 +73,7 @@ In Evenstep, a co-parenting app, you put in the holiday, its dates and who the c
 
 ### Who gets Christmas in odd years?
 
-Whoever your order or plan names. In 2027, an odd year, Texas's standard order gives Christmas Day to the custodial parent, while Utah's and Indiana's plans give it to the noncustodial parent.
+Whoever your order or plan names. In 2027, an odd year, Texas's standard order gives Christmas Day to the custodial parent and Utah's plan gives it to the noncustodial parent. Indiana's gives the noncustodial parent the first half of the break, which usually includes Christmas Day, and the other parent then has noon to 9 pm that day.
 
 ### What time should a Christmas handoff be?
 
@@ -81,7 +81,7 @@ Pick a natural gap: mid-morning once the presents are open, or noon on December 
 
 ### Can we spend Christmas together for the children?
 
-Some families do. If you both want to, agree when the visit starts and ends, and tell the children it's a visit, so they don't read more into it.
+Some families do. If you both want to, agree on when the visit starts and ends, and tell the children it's a visit, so they don't read more into it.
 
 ### What if we can't agree about Christmas?
 

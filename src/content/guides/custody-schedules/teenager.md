@@ -14,7 +14,7 @@ updated: 23 December 2026
 | One main home, with [every other weekend](/custody-schedules/every-other-weekend/) and a midweek evening | 2 every 2 weeks, plus the evening | 11 nights, with the evening in between | Suits a teen whose school and friends are all near one home. |
 | A flexible plan | You decide | You decide | A regular schedule to fall back on, with changes agreed week by week. |
 
-Arizona's court guide offers [alternating weeks](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-14), [a 2-2-5-5](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-13) and plans with one main home for this age. It adds that having no set plan can be an acceptable choice for a teenager.
+Arizona's court guide offers [alternating weeks](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-14), [a 2-2-5-5](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-13) and plans with one main home for this age. It adds that having no set plan can work for a teenager if you both agree, there's little conflict, and your teen still spends time with each of you.
 
 ## Week on, week off
 
@@ -40,7 +40,7 @@ Then the two of you decide, and tell them together if you can.
 
 - **Driving.** Who pays for insurance and gas, whose car it is, and whether it moves between homes.
 - **Work shifts.** Ask your teen to put them on the calendar as soon as the schedule comes out.
-- **Two of the boring things.** A charger, a toothbrush and a desk in each home save a lot of late-night drives.
+- **A second set of the basics.** A charger, a toothbrush and a desk in each home save a lot of late-night drives.
 - **House rules.** Curfew and screen time don't have to match, but you should each know what the other's are.
 - **Exams and college visits.** Mark them early, and agree on who goes.
 - **Costs.** Phones, sports and trips add up. Here's [how to split child expenses](/split-child-expenses/).
@@ -49,7 +49,7 @@ Indiana's guidelines tell the parent with less time to make reasonable efforts t
 
 ## When they want more time in one home
 
-It happens, and it often has more to do with a commute or a friend group than with either of you. Ask what would make the difference, try it for a month, and set a date to talk again. If your schedule is in a court order, a lasting change may need the court's approval, depending on where you live.
+It happens, and it often has more to do with a commute or a friend group than with either of you. Ask what would make the difference. If you both agree, try it for a month, put that in writing, and set a date to talk again. If your schedule is in a court order, check first whether even a trial needs the court's approval.
 
 Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF) and the [Indiana Parenting Time Guidelines, section II](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
@@ -71,7 +71,7 @@ It depends on where you live. In many places a court may listen to what an older
 
 ### What if my teenager doesn't want to go?
 
-Listen first, without taking sides. Tell your co-parent what was said, calmly and in writing, and keep to your order while you work on it. If it carries on, get help early from a family mediator, a counselor or a lawyer.
+Listen first, without taking sides. If your teen says they don't feel safe there, get help right away: a lawyer, a child abuse helpline, or 911 (your local number outside the US) in an emergency. Otherwise, tell your co-parent what was said, calmly and in writing, and keep to your order while you work on it. If it carries on, get help early from a family mediator, a counselor or a lawyer.
 
 ### Should siblings of different ages have the same schedule?
 

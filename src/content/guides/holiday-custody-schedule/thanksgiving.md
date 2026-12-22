@@ -28,7 +28,7 @@ If you split the day, find out when each home plans to eat before you set the ti
 
 {{pairing}}
 
-You can [open that 2027 in the calendar maker](/custody-calendar-maker/#s=2-2-3&c=US&x=thanksgiving-2027:A.christmas-eve-2027:B.christmas-day-2027:B), then change the schedule and names to yours.
+You can [open that Thanksgiving and Christmas in the calendar maker](/custody-calendar-maker/#s=2-2-3&c=US&x=thanksgiving-2027:A.christmas-eve-2027:B.christmas-day-2027:B), then change the schedule and names to yours.
 
 In Canada, Thanksgiving is Monday, October 11, in 2027. You can take turns with it in the same way, and the calendar maker has [Canada's holidays](/custody-calendar-maker/#s=2-2-3&c=CA&x=thanksgiving-canada-2027:A) too.
 
@@ -36,13 +36,13 @@ In Canada, Thanksgiving is Monday, October 11, in 2027. You can take turns with 
 
 | State | Who has it in 2027 | It starts | It ends |
 | --- | --- | --- | --- |
-| Texas | Noncustodial parent | When school lets out for the holiday | 6 pm Sunday |
+| Texas (ages 3 and up) | Noncustodial parent | When school lets out for the holiday | 6 pm Sunday |
 | Utah (ages 5 to 18) | Custodial parent | When school lets out for the holiday | 8:30 pm the day before school starts again |
-| Indiana | Custodial parent | 6 pm Wednesday | 6 pm Sunday |
+| Indiana (ages 3 and up) | Custodial parent | 6 pm Wednesday | 6 pm Sunday |
 
-The turns swap in 2028. In all three, the parent with Thanksgiving in 2027 doesn't have the part of winter break with Christmas Day. Your own order comes first, and some Texas orders start at 6 pm instead of when school lets out. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+The turns swap in 2028. In all three, the parent with Thanksgiving in 2027 has the second part of winter break, so Christmas Day is usually with the other one. The Texas times are for homes within 50 miles of each other. Your own order comes first, and some Texas orders start at 6 pm instead of when school lets out. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
-## Details worth agreeing
+## Details worth agreeing on
 
 - **When it starts.** It could be after school on Wednesday, 6 pm that evening or Thursday morning. Write down which one you mean.
 - **A whole week off.** Some schools close from the Monday. If yours does, say who has Monday to Wednesday.

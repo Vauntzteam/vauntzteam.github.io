@@ -6,7 +6,7 @@ The public pages for Evenstep, a co-parenting app by Wong Shou Hong. They live a
 - [Terms of Use](https://vauntzteam.github.io/terms/)
 - [Support](https://vauntzteam.github.io/support/): Apple's Support URL
 - [Delete your account](https://vauntzteam.github.io/delete-account/): Google Play's account-deletion URL
-- Free guides for co-parents, for search: the [custody calendar maker](https://vauntzteam.github.io/custody-calendar-maker/), [schedules](https://vauntzteam.github.io/custody-schedules/), [printable calendars](https://vauntzteam.github.io/custody-calendar-template/), [splitting expenses](https://vauntzteam.github.io/split-child-expenses/) and [calm texts](https://vauntzteam.github.io/calm/)
+- Free guides for co-parents, for search: the [custody calendar maker](https://vauntzteam.github.io/custody-calendar-maker/), [schedules](https://vauntzteam.github.io/custody-schedules/), [printable calendars](https://vauntzteam.github.io/custody-calendar-template/), the [2027 holiday schedule and planner](https://vauntzteam.github.io/holiday-custody-schedule/), [splitting expenses](https://vauntzteam.github.io/split-child-expenses/) and [calm texts](https://vauntzteam.github.io/calm/)
 
 ## How it's built
 

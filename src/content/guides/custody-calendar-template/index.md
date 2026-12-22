@@ -16,7 +16,7 @@ updated: 23 December 2026
 - Weeks start on Monday. Use the corner of a square for handoff times, school holidays and special days.
 - Some schedules come in two versions, depending on which week your family is in. Each calendar's page tells you how to pick.
 - Each calendar's page has a PDF to download. If the colors don't print, turn on "Background graphics". The letters print either way.
-- The [holiday planner](/holiday-custody-schedule/planner/) is a page of its own: every 2027 holiday, with room for who has it and the times.
+- The [holiday planner](/holiday-custody-schedule/planner/) is a page of its own: the main US holidays of 2027, with room for who has each one and the times.
 - Want your own start date, names and holidays? The [custody calendar maker](/custody-calendar-maker/) prints them on one page.
 
 ## Not sure which schedule?

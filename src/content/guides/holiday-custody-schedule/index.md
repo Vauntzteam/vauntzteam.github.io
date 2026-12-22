@@ -17,7 +17,7 @@ If you take turns with weekends all year, 2027's big days fall into two lists. I
 
 These are Friday to Sunday nights. A Monday holiday itself goes by your weekday pattern, unless your plan adds it to the weekend.
 
-So one home has both Mother's Day and Father's Day, while the other has Thanksgiving weekend and Christmas. Nobody planned it that way, and a trade is much easier to agree in January than in November.
+So one home has both Mother's Day and Father's Day, while the other has Thanksgiving weekend and Christmas. Nobody planned it that way, and a trade is much easier to agree on in January than in November.
 
 This doesn't work for a [3-4-4-3](/custody-schedules/3-4-4-3/), where each parent has the same weekend nights every week, or for a plan that uses the first, third and fifth weekends of the month. To see your own year, put your schedule into the [calendar maker](/custody-calendar-maker/). It lists who has each holiday, and you can change any of them.
 
@@ -42,14 +42,14 @@ Change anything you like. One trade is worth keeping: the parent with Thanksgivi
 
 Some states publish a standard holiday plan that courts can put into an order. They follow the same idea, but they don't start with the same parent.
 
-| 2027 | Texas | Utah (ages 5 to 18) | Indiana |
+| 2027 | Texas (ages 3 and up) | Utah (ages 5 to 18) | Indiana (ages 3 and up) |
 | --- | --- | --- | --- |
 | Thanksgiving | Noncustodial parent, from when school lets out to 6 pm Sunday | Custodial parent, from when school lets out to 8:30 pm the day before it starts again | Custodial parent, 6 pm Wednesday to 6 pm Sunday |
-| Winter break, first part, with Christmas Day | Custodial parent, to noon on December 28 | Noncustodial parent, to 8:30 pm on December 27 | Noncustodial parent, for the first half of the break |
+| Winter break, first part, with Christmas Day | Custodial parent, to noon on December 28 | Noncustodial parent, to 8:30 pm on December 27 | Noncustodial parent, for the first half of the break, which usually includes Christmas Day |
 | Winter break, second part | Noncustodial parent | Custodial parent | Custodial parent |
 | Mother's Day and Father's Day | With that parent, every year | With that parent, every year | With that parent, every year |
 
-In 2028 the Thanksgiving and winter break turns swap. These plans only count if your order uses them, so read your own first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+In 2028 the Thanksgiving and winter break turns swap. The Texas times are for homes within 50 miles of each other. These plans only count if your order uses them, so read your own first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## What to write down
 

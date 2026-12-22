@@ -13,7 +13,7 @@ The numbers are for a 10-week break.
 
 | How | Handoffs | Longest time away from a parent | Often suits |
 | --- | --- | --- | --- |
-| Keep your regular schedule, with a vacation week or two each | As now, plus the trips | The length of the trip | Younger children, and parents who already share time 50/50 |
+| Keep your regular schedule, with a vacation week or two each | As now, plus the trips | The trip, plus your regular nights on either side of it | Younger children, and parents who already share time 50/50 |
 | Week on, week off | 9 | 1 week | School-age children, homes close to camp |
 | Two weeks at a time | 5 | 2 weeks | Longer trips, homes farther apart |
 | Half each | 1 | 5 weeks | Older children, parents who live far apart |
@@ -41,9 +41,9 @@ Some states' standard plans set a date for telling the other parent which summer
 | May 1 | Utah | The noncustodial parent's summer plans. In even years, the custodial parent goes first. |
 | May 15 | Utah | The custodial parent's summer plans. If one of you misses your date, the other can set the schedule. |
 
-These belong to the standard plans, and your order may set other dates, so check it now. If you don't have an order, pick a date together. March 1 leaves time to book. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+These belong to the standard plans (Texas's is for ages 3 and up, Utah's for 5 to 18), and your order may set other dates, so check it now. If you don't have an order, pick a date together. March 1 leaves time to book. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
-## What to agree before anyone books
+## What to agree on before anyone books
 
 - **The dates themselves.** Use the school's calendar for the last day and the first day back.
 - **Notice for trips.** Say how far ahead you'll tell each other, and what you'll share: dates, flights and an address.
@@ -82,6 +82,6 @@ Usually the day school lets out, or the next day. Write down an hour as well as 
 
 ### What's a good summer schedule for a young child?
 
-Shorter turns. A week at a time, or your regular schedule with one short trip each, keeps the gaps small. Our [toddler schedule guide](/custody-schedules/toddler/) shows how long a gap two US court guides suggest by age.
+Keep your regular schedule and add one short trip each, so the gaps stay close to what your child is used to. Full weeks usually suit school-age children better. Our [toddler schedule guide](/custody-schedules/toddler/) shows how long a gap two US court guides suggest by age.
 
 See the whole year on the [2027 holiday schedule](/holiday-custody-schedule/), or go to [Mother's Day and Father's Day](/holiday-custody-schedule/mothers-day-fathers-day/).

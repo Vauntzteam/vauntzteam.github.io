@@ -11,11 +11,13 @@ Arizona's and Indiana's courts both publish guides for parents, and both set out
 
 | Age | Arizona's guide | Indiana's guidelines |
 | --- | --- | --- |
-| Under 2 | From a few short visits a week up to equal time. Its equal-time plan keeps to two days in a row away from either parent, and needs the two of you to talk easily. | To 18 months: three short visits a week, plus one overnight at most, and only with a parent who has already been doing regular care. |
+| Under 2 | From a few short visits a week up to equal time. Its equal-time plan keeps to two days in a row away from either parent, and is only for parents who talk often, argue little and both agree to it. | From 13 to 18 months: three visits a week, one of 10 hours and two of 3 hours. One overnight a week at most, and only with a parent who has already been doing regular care. Visits are shorter for babies. |
 | 2 to 3 | Ideally no more than three days away from either parent on a regular schedule. Now and then it can be longer, up to a week. | From 19 months: Saturday and Sunday for 10 hours each, every other weekend, and three hours midweek. Overnights where they suit the child. |
 | 3 to 5 | Three to four days. It has a plan with five days too, and warns that five may be too long for some. | Friday evening to Sunday evening, every other weekend, and one evening a week. |
 
 Indiana's guidelines add that, where you can manage it, a very young child shouldn't go more than two days without seeing the parent they don't live with.
+
+A 2-2-3 ends every week with three nights away from one of you. For a child under 2, that's a day longer than either guide suggests, so add a visit in between, or start with the steps further down.
 
 Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF), [Arizona's sample plans](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans) and the [Indiana Parenting Time Guidelines, section II](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
@@ -25,7 +27,7 @@ Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart]
 
 With every other weekend, the 11 nights are the wait between visits to the parent who has the weekends. For a toddler, many families add a midweek dinner or two so it's never that long.
 
-## A 2-2-3, two nights at a time
+## A 2-2-3, two or three nights at a time
 
 {{calendar:2-2-3}}
 

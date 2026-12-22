@@ -55,10 +55,10 @@ def two_lines(d):
     return f'{d.strftime("%b %-d")}<br><small>{d.strftime("%a")}</small>'
 
 
-def span(first, days=3):
-    """February 12 to 14, or December 31 to January 2."""
+def span(first, days=3, month="%B"):
+    """February 12 to 14, or December 31 to January 2; month="%b" for the short names the planner uses."""
     last = first + dt.timedelta(days - 1)
-    return f"{first.strftime('%B %-d')} to {last.strftime('%-d' if last.month == first.month else '%B %-d')}"
+    return f"{first.strftime(month + ' %-d')} to {last.strftime('%-d' if last.month == first.month else month + ' %-d')}"
 
 
 def weekend_of(d):
@@ -235,7 +235,7 @@ PLANNER_PATH = "/holiday-custody-schedule/planner/"
 
 
 def planner_rows():
-    w = lambda key, before, days: span(day(key) + dt.timedelta(before), days)
+    w = lambda key, before, days: span(day(key) + dt.timedelta(before), days, "%b")
     return [("New Year's Day", short(day("new-years-day"))),
             ("MLK Day weekend", w("martin-luther-king-day", -3, 4)),
             ("Presidents' Day weekend", w("presidents-day", -3, 4)),

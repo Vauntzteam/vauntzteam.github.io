@@ -338,7 +338,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .doc blockquote p{margin:0}
 .planner table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem;line-height:1.25}
 .planner th,.planner td{text-align:left;vertical-align:middle;padding:6px 8px 6px 0;border-bottom:1px solid var(--line2)}
-.planner thead th{font-size:.8rem;font-weight:700;color:var(--mut);border-bottom:2px solid var(--navy)}
+.planner thead th{white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--mut);border-bottom:2px solid var(--navy)}
 .planner tbody th{font-weight:800}
 .planner tbody th span{font-weight:600;color:var(--mut)}
 .planner tbody tr{height:2.5rem}

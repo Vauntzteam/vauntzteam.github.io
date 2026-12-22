@@ -19,7 +19,7 @@ updated: 23 December 2026
 
 ## The weekend question
 
-With week on, week off, each of you has a whole weekend every other week. In a 3-4-4-3, each of you has the same nights every week. In the example, B has every Friday and Saturday night and A has every Sunday night, all year.
+With week on, week off, each of you has a whole weekend every other week. In a 3-4-4-3, each of you has the same weekend nights every week. In the example, B has every Friday and Saturday night and A has every Sunday night, all year.
 
 There's a way to share weekends in a 3-4-4-3: make Saturday the night that takes turns.
 

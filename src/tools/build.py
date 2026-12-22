@@ -512,7 +512,7 @@ def planner_page():
     """The one-page holiday planner: the year's holidays with dates, and room to write who has each one."""
     y = guides.CAL_YEAR
     h1 = f"{y} holiday custody planner"
-    lede = (f"Free to print: one page with {y}'s US holidays and their dates, and room to write who has each one, "
+    lede = (f"Free to print: one page with the main US holidays of {y} and their dates, and room to write who has each one, "
             "when it starts and when it ends.")
     inner = f"""<div class="doc noprint">
 <p class="cta"><a class="btn" href="/assets/pdf/{PLANNER_FILE}.pdf" download>Download the PDF</a> <a class="btn ghost" href="{maker.PATH}">See your year on a calendar</a></p>
@@ -615,7 +615,7 @@ def build_guides():
     og_image(OUT / "assets" / "og" / f"{slug_}.png", f"Free printable {h1}", None, "Free, one page")
     (OUT / path.strip("/")).mkdir(parents=True, exist_ok=True)
     (OUT / path.strip("/") / "index.html").write_text(
-        shell(path.strip("/"), h1, f"Print a free one-page {guides.CAL_YEAR} holiday custody planner: every US holiday with its date, and room for who has it and the times. No sign-up.",
+        shell(path.strip("/"), h1, f"Print a free one-page {guides.CAL_YEAR} holiday custody planner: the main US holidays with their dates, and room for who has each one and the times. No sign-up.",
               article(path, names, h1, lede, PLANNER_UPDATED, inner, cls="printable"), path=path, full=f"Holiday Custody Planner {guides.CAL_YEAR}: Free One-Page Printable", og=slug_, kind="article"))
     done.append((path, iso(PLANNER_UPDATED)))
     return done
