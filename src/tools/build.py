@@ -10,11 +10,12 @@ from pathlib import Path
 from urllib.parse import quote
 import markdown
 import guides
+import maker
 
 ROOT = Path(__file__).resolve().parent.parent          # src/
 OUT = ROOT.parent                                       # repo root (published)
 GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".nojekyll", "assets", "calm",
-             "custody-schedules", "custody-calendar-template", "split-child-expenses", "robots.txt", "sitemap.xml"]
+             "custody-schedules", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "robots.txt", "sitemap.xml"]
 # The site's address, for canonical links, the sitemap and link previews. If the site moves to its own
 # domain, change it here (GitHub Pages then redirects the old github.io addresses to the new domain).
 SITE = "https://vauntzteam.github.io"
@@ -36,7 +37,7 @@ PLAY_URL = "https://play.google.com/store/apps/details?id=com.evenstep.app"
 def play_url(page):
     """The Play link for one page, with a fixed label naming the page it's on (founder, 22 Dec 2026), so
     Play Console can count visits by page. The label is the same for every visitor and says nothing
-    about them; the site still has no analytics, cookies or scripts."""
+    about them; the site still has no analytics or cookies."""
     label = "home" if page == "home" else page.strip("/").replace("/", "-")
     return f"{PLAY_URL}&referrer=" + quote(f"utm_source=website&utm_medium=referral&utm_campaign={label}", safe="")
 
@@ -110,9 +111,10 @@ PAGES = {
         title="Delete your account", h1="Delete your Evenstep account", toc=False, legal=False,
         desc="How to delete your Evenstep account, with or without the app, and what is deleted or kept."),
 }
-NAV = [("custody-schedules", "Schedules"), ("support", "Support"), ("privacy", "Privacy"), ("terms", "Terms")]
+# Privacy and Terms are in every page's footer (and linked straight from the app and Google Play).
+NAV = [("custody-calendar-maker", "Calendar maker"), ("custody-schedules", "Schedules"), ("support", "Support")]
 # The free guides (16 Dec 2026): in the footer of every page and on the home page.
-GUIDES = [("custody-schedules", "Custody schedules"), ("custody-calendar-template", "Printable custody calendars"),
+GUIDES = [("custody-calendar-maker", "Custody calendar maker"), ("custody-schedules", "Custody schedules"), ("custody-calendar-template", "Printable custody calendars"),
           ("split-child-expenses", "Splitting child expenses"), ("calm", "Calm texts for co-parents")]
 FOOT = [("support", "Support"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("delete-account", "Delete your account")]
 CHANGES = f"\n\n## Changes\n\n- **Version {VERSION}, {UPDATED}:** first published.\n"
@@ -155,7 +157,7 @@ def links(h, page):
     return h
 
 
-def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website"):
+def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website", script=None):
     """One page. page: its nav key; path: its address ("/" for home, None for the 404 page, which has no canonical)."""
     cur = lambda k: ' aria-current="page"' if page == k else ' aria-current="true"' if page.startswith(k + "/") else ""
     nav = "".join(f'<li><a href="/{k}/"{cur(k)}>{v}</a></li>' for k, v in NAV)
@@ -164,6 +166,8 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
     full = full or (f"{title} – Evenstep" if page != "home" else HOME_TITLE)
     e = lambda x: html.escape(x, quote=True)
     body = body.replace(f'href="{PLAY_URL}"', f'href="{e(play_url(page))}"')
+    # "3-4-4-3" stays on one line (outside tags only, so links and addresses aren't touched).
+    body = "".join(t if t.startswith("<") else re.sub(r"\b\d(?:-\d){2,3}\b", r'<span class="nb">\g<0></span>', t) for t in re.split(r"(<[^>]+>)", body))
     seo = ""
     if path:
         url = SITE + path
@@ -188,7 +192,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
-</head>
+{f'<script defer src="/assets/js/{script}"></script>' + chr(10) if script else ""}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -251,7 +255,7 @@ HOME = f"""<section class="hero">
 <h1>One calm place for two homes.</h1>
 <p class="lede">Evenstep is a co-parenting app for separated parents. You share one custody calendar, agree on expenses, and keep a clear record of what was said.</p>
 <p><strong>Now on Google Play for Android</strong> (outside the EU, EEA and UK). iPhone coming soon.</p>
-<p><a class="soon" href="{PLAY_URL}">Get it on Google Play</a></p>
+<p class="cta"><a class="btn" href="{PLAY_URL}">Get it on Google Play</a></p>
 {SCENE}
 </section>
 <div class="doc">
@@ -266,6 +270,7 @@ HOME = f"""<section class="hero">
 <p><a href="{PLAY_URL}">Get Evenstep on Google Play</a>.</p>
 <h2>Free guides for co-parents</h2>
 <ul>
+<li><a href="/custody-calendar-maker/">Custody calendar maker</a>: your schedule, dates and names on one printed page.</li>
 <li><a href="/custody-schedules/">Custody schedules explained</a>: 2-2-3, 2-2-5-5, 3-4-4-3, week-on, week-off and every other weekend, each with an example calendar.</li>
 <li><a href="/custody-calendar-template/">Free printable 2027 custody calendars</a>, with your pattern filled in, or blank.</li>
 <li><a href="/split-child-expenses/">How to split child expenses</a>, with a split table and a simple agreement to copy.</li>
@@ -380,7 +385,8 @@ def article(path, names, h1, lede, updated, inner, published=None, cls=""):
 
 def printable_link(key):
     name = "blank" if key == "blank" else guides.lname(key)
-    return f'<p class="plink"><a href="{PRINT_PATH}{key}/">Free printable {guides.CAL_YEAR} {html.escape(name)} calendar</a></p>'
+    own = "" if key == "blank" else f' <a href="{maker.PATH}#s={key}">Or make one with your dates and names</a>'
+    return f'<p class="plink"><a href="{PRINT_PATH}{key}/">Free printable {guides.CAL_YEAR} {html.escape(name)} calendar</a>{own}</p>'
 
 
 def placeholder(m):
@@ -396,8 +402,7 @@ def placeholder(m):
     if name == "printable":
         return printable_link(args[0])
     if name == "printables":
-        return "<ul>" + "".join(f'<li><a href="{PRINT_PATH}{k}/">{guides.CAL_YEAR} {html.escape(guides.lname(k))} calendar</a>, printable</li>'
-                                for k, p in guides.PATTERNS.items()) + f'<li><a href="{PRINT_PATH}blank/">{guides.CAL_YEAR} blank custody calendar</a>, to fill in yourself</li></ul>'
+        return printable_cards()
     if name == "splits":
         return guides.split_table()
     raise ValueError(f"unknown placeholder {m.group(0)}")
@@ -412,6 +417,30 @@ def guide_page(path, meta, body, names):
         raise ValueError(f"{path}: a placeholder isn't on a line of its own")
     inner = f'<div class="doc" itemprop="articleBody">{h}\n{DISCLAIMER}</div>'
     return article(path, names, meta["h1"], meta["lede"], meta["updated"], inner, meta.get("published"))
+
+
+def pdf_name(key):
+    """The PDF of a printable calendar, made by src/tools/pictures.py from the page itself."""
+    return f"{guides.CAL_YEAR}-{key}-custody-calendar.pdf"
+
+
+def picture_name(key):
+    return f"{guides.CAL_YEAR}-{key}-custody-calendar.png"
+
+
+MAKER_PICTURE = "custody-calendar-maker-month.png"
+
+
+def printable_cards():
+    """The printable calendars as pictures of the page you get, the maker first."""
+    out = [f'<li><a class="pcard" href="{maker.PATH}"><img src="/assets/img/{MAKER_PICTURE}" alt="A custody calendar page for November {guides.CAL_YEAR} with both parents\' names and Thanksgiving marked" width="600" height="776" loading="lazy" decoding="async">'
+           '<span class="pcard-t">Make your own</span><span class="pcard-d">Your names, start date and holidays</span></a></li>']
+    for k in list(guides.PATTERNS) + ["blank"]:
+        name = "Blank, to fill in" if k == "blank" else guides.PATTERNS[k]["name"]
+        what = f"blank {guides.CAL_YEAR} custody calendar" if k == "blank" else f"{guides.CAL_YEAR} {guides.lname(k)} custody calendar, color-coded for each parent"
+        out.append(f'<li><a class="pcard" href="{PRINT_PATH}{k}/"><img src="/assets/img/{picture_name(k)}" alt="Printable {html.escape(what)}" width="600" height="776" loading="lazy" decoding="async">'
+                   f'<span class="pcard-t">{html.escape(name)}</span></a></li>')
+    return f'<ul class="pcards">{"".join(out)}</ul>'
 
 
 def printable_page(key, names):
@@ -434,9 +463,11 @@ def printable_page(key, names):
         about = f'<p>New to this schedule? Read <a href="/custody-schedules/{key}/">how the {html.escape(guides.lname(key))} schedule works</a>, with its pros and cons.</p>'
     others = "".join(f'<li><a href="{PRINT_PATH}{k}/">{y} {html.escape(guides.lname(k) if k != "blank" else "blank")} calendar</a></li>'
                      for k in list(guides.PATTERNS) + ["blank"] if k != key)
+    own = maker.PATH + ("" if key == "blank" else f"#s={key}")
     inner = f"""<div class="doc noprint">
+<p class="cta"><a class="btn" href="/assets/pdf/{pdf_name(key)}" download>Download the PDF</a> <a class="btn ghost" href="{own}">Make it yours</a></p>
+<p class="meta">{"Two pages, one for each version" if grid.count('class="version"') > 1 else "One page"}, free, with no sign-up. "Make it yours" {"fills in your pattern, names and dates" if key == "blank" else "adds your names, start date and holidays"}. If the colors don't print, turn on "Background graphics".</p>
 <p>{how}</p>
-<p><strong>To print it or save it as a PDF:</strong> open your browser's Print (on a phone, it's in the Share or ⋮ menu), then pick a printer or "Save as PDF". If the colors don't show, turn on "Background graphics". The letters print either way.</p>
 {about}
 </div>
 {grid}
@@ -451,7 +482,7 @@ def printable_page(key, names):
     return path, h1, lede, inner
 
 
-def og_image(out, title, shape=None):
+def og_image(out, title, shape=None, says="Free guide"):
     """A 1200 × 630 link-preview picture: the app's icon, the page's title and, for a schedule, its two weeks."""
     from PIL import Image, ImageDraw, ImageFont
     fonts = ROOT / "tools" / "fonts"
@@ -483,7 +514,7 @@ def og_image(out, title, shape=None):
         for i, c in enumerate(shape):
             x0 = 72 + (i % 7) * (size + gap) + (i // 7) * (7 * (size + gap) + 26)
             d.rounded_rectangle((x0, 486, x0 + size, 486 + size), 12, fill="#2b2c55" if c == "A" else "#ee8c7e")
-    d.text((1128, 570), "Free guide · vauntzteam.github.io", font=small, fill="#5f6086", anchor="rs")
+    d.text((1128, 570), f"{says} · vauntzteam.github.io", font=small, fill="#5f6086", anchor="rs")
     im.quantize(64).save(out, optimize=True)
 
 
@@ -522,7 +553,31 @@ def build_guides():
     return done
 
 
-GUIDES_UPDATED = "16 December 2026"  # the printable calendars' "Updated" date
+GUIDES_UPDATED = "22 December 2026"  # the printable calendars' "Updated" date
+MAKER_UPDATED = "22 December 2026"
+
+
+def build_maker():
+    """The calendar maker: the one page with a script (its own, first-party; it sends nothing)."""
+    folder = OUT / maker.PATH.strip("/")
+    og_image(OUT / "assets" / "og" / "custody-calendar-maker.png", "Free custody calendar maker", guides.PATTERNS["2-2-3"]["shape"], "Free, no sign-up")
+    names = {maker.PATH: "Calendar maker"}
+    app = (f'<div hidden itemscope itemtype="https://schema.org/WebApplication"><meta itemprop="name" content="{maker.H1}, by Evenstep">'
+           f'<link itemprop="url" href="{SITE}{maker.PATH}"><meta itemprop="description" content="{html.escape(maker.DESC, quote=True)}">'
+           '<meta itemprop="applicationCategory" content="UtilitiesApplication"><meta itemprop="operatingSystem" content="Any">'
+           '<meta itemprop="browserRequirements" content="Requires JavaScript"><meta itemprop="isAccessibleForFree" content="true">'
+           '<div itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div></div>')
+    page = f"""<div class="printable maker">
+{crumbs(trail_for(maker.PATH, names))}
+<h1 class="noprint">{maker.H1}</h1>
+<p class="lede noprint">{maker.LEDE}</p>
+{maker.body(PLAY_CTA, DISCLAIMER, SITE + maker.PATH)}
+{app}
+</div>"""
+    folder.mkdir()
+    (folder / "index.html").write_text(shell(maker.PATH.strip("/"), maker.H1, maker.DESC, page, path=maker.PATH, full=maker.TITLE,
+                                             og="custody-calendar-maker", script="calendar-maker.js"))
+    return [(maker.PATH, iso(MAKER_UPDATED))]
 
 
 def sitemap(entries):
@@ -540,6 +595,9 @@ def main():
             p.unlink()
     (OUT / "assets").mkdir(parents=True)
     shutil.copy(ROOT / "assets" / "style.css", OUT / "assets" / "style.css")
+    for folder in ("js", "pdf", "img"):  # the calendar maker's script; the printables' PDFs and pictures (pictures.py)
+        if (ROOT / "assets" / folder).is_dir():
+            shutil.copytree(ROOT / "assets" / folder, OUT / "assets" / folder)
     (OUT / ".nojekyll").write_text("")
     (OUT / "favicon.svg").write_text(favicon())
     touch_icon(OUT / "apple-touch-icon.png")
@@ -552,7 +610,8 @@ def main():
         (OUT / k).mkdir()
         (OUT / k / "index.html").write_text(legal_page(k, cfg))
     entries = [("/", None), ("/calm/", None)] + [(f"/{k}/", iso(cfg["updated"]) if cfg.get("updated") else None) for k, cfg in PAGES.items()]
-    entries += build_guides()
+    guide_entries = build_guides()  # makes assets/og
+    entries += build_maker() + guide_entries
     og_image(OUT / "assets" / "og" / "evenstep.png", "One calm place for two homes.", "AABBAAABBAABBB")
     og_image(OUT / "assets" / "og" / "calm.png", "12 calm texts for co-parents")
     (OUT / "sitemap.xml").write_text(sitemap(entries))

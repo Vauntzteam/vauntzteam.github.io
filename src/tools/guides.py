@@ -33,6 +33,17 @@ PATTERNS = {
 VARIANTS = {
     "every-other-weekend-midweek": dict(name="Every other weekend plus a midweek night", shape="AABAAAAAABABBB", app="custom"),
 }
+# The calendar maker asks for one date and counts from it, so each pattern is written from the night
+# asked about. first: the weekday first offered (0 is Sunday). weekend: it asks for B's first Friday
+# (nights 12 to 14), because A is the main home. 3-4-4-3 starts with A's 3 nights, a day before the Monday.
+MAKER = {
+    "2-2-3": dict(shape=PATTERNS["2-2-3"]["shape"], first=1),
+    "2-2-5-5": dict(shape=PATTERNS["2-2-5-5"]["shape"], first=1),
+    "3-4-4-3": dict(shape=PATTERNS["3-4-4-3"]["shape"][-1:] + PATTERNS["3-4-4-3"]["shape"][:-1], first=0),
+    "week-on-week-off": dict(shape=PATTERNS["week-on-week-off"]["shape"], first=1),
+    "every-other-weekend": dict(shape=PATTERNS["every-other-weekend"]["shape"], first=5, weekend=True),
+    "every-other-weekend-midweek": dict(shape=VARIANTS["every-other-weekend-midweek"]["shape"], first=5, weekend=True),
+}
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 CROSS = {"A": "B", "B": "A"}
@@ -223,7 +234,9 @@ def printable_body(key):
                f"{version_label(shape, 0)}. In version 2, {version_label(shape, 7)}. Use the one that matches your family, "
                "and to print only one, choose its pages in the print window.")
     how += (" Handoffs here fall on the same weekdays as the example in the guide. If yours fall on other days, "
-            'the <a href="/custody-calendar-template/blank/">blank calendar</a> may suit you better.')
+            f'the <a href="/custody-calendar-maker/#s={key}">calendar maker</a> can start yours on any date.')
+    if MAKER[key].get("weekend"):
+        how += " Weekends here run from Friday to Monday morning. If the children go back on Sunday evening, the maker has that choice too."
     out = []
     for label, off in versions:
         h = f'<h2 class="vh">{label}</h2><p class="vnote">{version_label(shape, off)[0].upper() + version_label(shape, off)[1:]}.</p>' if label else ""

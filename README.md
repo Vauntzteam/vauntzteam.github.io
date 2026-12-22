@@ -6,6 +6,7 @@ The public pages for Evenstep, a co-parenting app by Wong Shou Hong. They live a
 - [Terms of Use](https://vauntzteam.github.io/terms/)
 - [Support](https://vauntzteam.github.io/support/): Apple's Support URL
 - [Delete your account](https://vauntzteam.github.io/delete-account/): Google Play's account-deletion URL
+- Free guides for co-parents, for search: the [custody calendar maker](https://vauntzteam.github.io/custody-calendar-maker/), [schedules](https://vauntzteam.github.io/custody-schedules/), [printable calendars](https://vauntzteam.github.io/custody-calendar-template/), [splitting expenses](https://vauntzteam.github.io/split-child-expenses/) and [calm texts](https://vauntzteam.github.io/calm/)
 
 ## How it's built
 
@@ -20,4 +21,4 @@ The public pages for Evenstep, a co-parenting app by Wong Shou Hong. They live a
   3. Run `python3 src/tools/build.py`, check the pages, and push.
   4. Copy the changed text back into `launch-handoff/03`–`06` in the claude.ai project.
 
-There are no cookies, no scripts and no outside requests. The handover is `launch-handoff/07 Website handover.md` in the claude.ai project "Co Parenting App".
+There are no cookies and no outside requests. The only script is the calendar maker's, which runs in the visitor's browser and sends nothing. The handover is `launch-handoff/07 Website handover.md` in the claude.ai project "Co Parenting App".
