@@ -190,3 +190,8 @@ test('the first two weeks are said in words, one stretch at a time', () => {
     ['B', '2027-01-11', '2027-01-12'], ['A', '2027-01-13', '2027-01-14'], ['B', '2027-01-15', '2027-01-17'],
   ]);
 });
+
+test('what the script hides stays hidden: no style may bring it back (22 Dec 2026: the weekend choice showed for every schedule)', () => {
+  const css = require('node:fs').readFileSync(path.join(__dirname, '../assets/style.css'), 'utf8');
+  assert.match(css, /\[hidden\]\{display:none!important\}/);
+});
