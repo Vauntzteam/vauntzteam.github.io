@@ -268,7 +268,7 @@ def split_table():
 def robots(site):
     """robots.txt: every page may be crawled, and here's the sitemap."""
     return (f"User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /CLAUDE.md\nDisallow: /README.md\n\n"
-            f"Sitemap: {site}/sitemap.xml\n")
+            f"Sitemap: {site}/sitemap.xml\nSitemap: {site}/sitemap-pages.xml\n")
 
 
 # ---------- guide pages from Markdown ----------
