@@ -7,6 +7,7 @@ Edit the Markdown in src/content/, update UPDATED and VERSION below, then run:
 """
 import datetime as dt, html, re, shutil
 from pathlib import Path
+from urllib.parse import quote
 import markdown
 import guides
 
@@ -30,6 +31,14 @@ EMAIL = "vauntz.team@gmail.com"
 # The public app on Google Play (founder, 14 Dec 2026: production access granted). Merge this at
 # go-live, once Google has published the app, so the link never opens an empty Play page.
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.evenstep.app"
+
+
+def play_url(page):
+    """The Play link for one page, with a fixed label naming the page it's on (founder, 22 Dec 2026), so
+    Play Console can count visits by page. The label is the same for every visitor and says nothing
+    about them; the site still has no analytics, cookies or scripts."""
+    label = "home" if page == "home" else page.strip("/").replace("/", "-")
+    return f"{PLAY_URL}&referrer=" + quote(f"utm_source=website&utm_medium=referral&utm_campaign={label}", safe="")
 
 # The "e" of the app icon (Evenstep repo, docs/icon-handoff/evenstep-e/mark-light.svg; founder,
 # 7 Nov 2026): navy on the left, coral on the right, each with a soft shade. One copy of its parts,
@@ -154,6 +163,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
     gfoot = "".join(f'<li><a href="/{k}/">{v}</a></li>' for k, v in GUIDES)
     full = full or (f"{title} – Evenstep" if page != "home" else HOME_TITLE)
     e = lambda x: html.escape(x, quote=True)
+    body = body.replace(f'href="{PLAY_URL}"', f'href="{e(play_url(page))}"')
     seo = ""
     if path:
         url = SITE + path
