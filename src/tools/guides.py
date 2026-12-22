@@ -234,7 +234,9 @@ def printable_body(key):
                f"{version_label(shape, 0)}. In version 2, {version_label(shape, 7)}. Use the one that matches your family, "
                "and to print only one, choose its pages in the print window.")
     how += (" Handoffs here fall on the same weekdays as the example in the guide. If yours fall on other days, "
-            'the <a href="/custody-calendar-template/blank/">blank calendar</a> may suit you better.')
+            f'the <a href="/custody-calendar-maker/#s={key}">calendar maker</a> can start yours on any date.')
+    if MAKER[key].get("weekend"):
+        how += " Weekends here run from Friday to Monday morning. If the children go back on Sunday evening, the maker has that choice too."
     out = []
     for label, off in versions:
         h = f'<h2 class="vh">{label}</h2><p class="vnote">{version_label(shape, off)[0].upper() + version_label(shape, off)[1:]}.</p>' if label else ""

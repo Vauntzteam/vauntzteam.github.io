@@ -110,7 +110,40 @@ test('the letters in the squares come from the names, and are always two differe
   assert.deepEqual(maker.letters('Sam', 'sam'), ['A', 'B']);
   assert.deepEqual(maker.letters('Ben', ''), ['A', 'B']); // one name only: the empty one is still Parent B
   assert.deepEqual(maker.letters('Zoë', 'Élodie'), ['Z', 'É']);
-  assert.deepEqual(maker.letters('Bea', 'Al'), ['B', 'A']); // their own letters
+  // "B" never marks Parent A's nights, nor "A" Parent B's (review, 22 Dec 2026: Becky and Adam read back to front).
+  assert.deepEqual(maker.letters('Becky', 'Adam'), ['Be', 'Ad']);
+  assert.deepEqual(maker.letters('Sam', 'Anna'), ['Sa', 'An']);
+  assert.deepEqual(maker.letters('Ben', 'Sam'), ['Be', 'Sa']);
+  assert.deepEqual(maker.letters('Bea', 'Beth'), ['A', 'B']);
+  assert.deepEqual(maker.letters('Alex', 'Ben'), ['A', 'B']);
+  assert.deepEqual(maker.letters('Sam', ''), ['S', 'B']);
+});
+
+test('a weekend can end on Sunday evening: two nights, not three', () => {
+  assert.equal(maker.weekendShape('AAAAAAAAAAABBB', false), 'AAAAAAAAAAABBB');
+  assert.equal(maker.weekendShape('AAAAAAAAAAABBB', true), 'AAAAAAAAAAABBA');
+  assert.equal(maker.weekendShape('AABAAAAAABABBB', true), 'AABAAAAAABABBA');
+  const friday = maker.dayOf('2027-01-08');
+  const nights = (sunday) => { const shape = maker.weekendShape('AAAAAAAAAAABBB', sunday); return maker.count(maker.months('2027-01'), maker.startFrom(friday, shape, true), shape, {}).B; };
+  assert.deepEqual([nights(true), nights(false)], [52, 78]);
+});
+
+test('other months never flip a pattern: the first date moves by whole pattern lengths', () => {
+  const base = maker.dayOf('2027-01-01');
+  for (const from of ['2026-08-01', '2026-12-01', '2027-01-01', '2027-08-01', '2028-01-01']) {
+    const day = maker.firstFrom(base, 14, maker.dayOf(from));
+    assert.equal(Math.abs(day - base) % 14, 0, from);
+    assert.ok(day >= maker.dayOf(from) && day < maker.dayOf(from) + 14, from);
+  }
+  assert.equal(iso(maker.firstFrom(base, 14, maker.dayOf('2026-08-01'))), '2026-08-14');
+});
+
+test('the date asked for says which turn it starts, so it can only mean one', () => {
+  const opening = (shape) => maker.opening(shape).map((r) => r.nights + r.who).join(' ');
+  assert.equal(opening('AABBAAABBAABBB'), '2A 2B 3A');
+  assert.equal(opening('AABBAAAAABBBBB'), '2A 2B 5A');
+  assert.equal(opening('AAABBBBAAAABBB'), '3A 4B 4A');
+  assert.equal(opening('AAAAAAABBBBBBB'), '7A 7B');
 });
 
 test('nights are counted for each parent, holidays included', () => {
@@ -130,7 +163,7 @@ test('nights are counted for each parent, holidays included', () => {
 });
 
 test('a link opens the same calendar again', () => {
-  const state = { s: '2-2-3', d: '2027-01-08', a: 'Zoë & co', b: 'Sam', m: '2027-08', w: 'sun', c: 'CA', v: 'months', q: '', x: { 'christmas-day-2027': 'B' } };
+  const state = { s: '2-2-3', d: '2027-01-08', a: 'Zoë & co', b: 'Sam', m: '2027-08', w: 'sun', c: 'CA', v: 'months', e: 'sun', q: '', x: { 'christmas-day-2027': 'B' } };
   const said = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v && (typeof v !== 'object' || Object.keys(v).length)));
   assert.deepEqual(maker.readLink(maker.writeLink(state), ['2-2-3', 'own']), said(state));
   const own = { ...state, s: 'own', q: 'AAABBBBAAAABBB', x: {} };
@@ -140,7 +173,7 @@ test('a link opens the same calendar again', () => {
 test('a broken or hostile link can only ever give safe values', () => {
   const read = (text) => maker.readLink(text, ['2-2-3', 'own']);
   assert.deepEqual(read(''), {});
-  assert.deepEqual(read('#s=nope&d=2027-02-31&m=2027-13&w=x&c=ZZ&v=big&q=AXB&x=bad'), {});
+  assert.deepEqual(read('#s=nope&d=2027-02-31&m=2027-13&w=x&c=ZZ&v=big&e=mon&q=AXB&x=bad'), {});
   assert.equal(read(`#a=${encodeURIComponent('<img src=x onerror=alert(1)>')}`).a, '<img src=x onerror=alert');  // 24 characters at most, and shown as text
   assert.equal(read(`#a=${encodeURIComponent('  Al\u0000ex\n ')}`).a, 'Alex');
   assert.deepEqual(read('#q=AAAAAAB&s=own').q, 'AAAAAAB');

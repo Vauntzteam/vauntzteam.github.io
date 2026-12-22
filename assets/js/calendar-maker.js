@@ -36,6 +36,14 @@
   function other(who) { return who === 'A' ? 'B' : 'A'; }
   /** The pattern's first night, from the date asked for: that night itself, or, where A is the main home, B's first Friday (night 12 of 14). */
   function startFrom(day, shape, weekend) { return weekend ? day - 11 : day; }
+  /** Every other weekend, with the children back on Sunday evening: B has Friday and Saturday night only. */
+  function weekendShape(shape, sunday) { return sunday ? shape.slice(0, 13) + 'A' : shape; }
+  /** The first day from `from` on that is whole pattern lengths away from `base`, so other months never flip a pattern. */
+  function firstFrom(base, length, from) { return base + length * Math.ceil((from - base) / length); }
+  /** The pattern's first turns (three, or both when there are only two): "2 nights with A, 2 with B, then 3 with A". */
+  function opening(shape) {
+    return (shape.match(/A+|B+/g) || []).slice(0, 3).map(function (run) { return { who: run.charAt(0), nights: run.length }; });
+  }
   function whoOn(day, start, shape, moved) { return moved[day] || parentOn(day, start, shape); }
   /** Twelve months from "2027-01". */
   function months(from) {
@@ -130,13 +138,15 @@
     var t = String(text || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
     return Array.from(t).slice(0, 24).join('').trim();
   }
-  /** Two letters for the squares, always different: the names' first letters, or two of each, or A and B. */
+  /** Two letters for the squares, always different: the names' first letters, or two of each, or A and B.
+      "B" never stands for Parent A, nor "A" for Parent B (Becky and Adam would read back to front). */
   function letters(a, b) {
     var one = function (name, blank) { return name ? Array.from(name)[0].toUpperCase() : blank; };
     var two = function (name) { var c = Array.from(name); return c.length > 1 ? c[0].toUpperCase() + c[1].toLowerCase() : c[0].toUpperCase(); };
     var x = one(a, 'A'), y = one(b, 'B');
-    if (x !== y) return [x, y];
-    if (a && b) { x = two(a); y = two(b); if (x !== y) return [x, y]; }
+    var clear = function () { return x !== y && x !== 'B' && y !== 'A'; };
+    if (clear()) return [x, y];
+    if (a && b) { x = two(a); y = two(b); if (clear()) return [x, y]; }
     return ['A', 'B'];
   }
 
@@ -144,7 +154,7 @@
   function goodShape(q) { return /^[AB]+$/.test(q || '') && q.length % 7 === 0 && q.length <= 28; }
   function writeLink(state) {
     var out = [], put = function (k, v) { if (v) out.push(k + '=' + encodeURIComponent(v)); };
-    ['s', 'd', 'a', 'b', 'm', 'w', 'c', 'v'].forEach(function (k) { put(k, state[k]); });
+    ['s', 'd', 'a', 'b', 'm', 'w', 'c', 'v', 'e'].forEach(function (k) { put(k, state[k]); });
     if (state.s === 'own') put('q', state.q);
     put('x', Object.keys(state.x || {}).map(function (id) { return id + ':' + state.x[id]; }).join('.'));
     return '#' + out.join('&');
@@ -165,6 +175,7 @@
     if (raw.w === 'sun' || raw.w === 'mon') out.w = raw.w;
     if (raw.c === 'none' || Object.prototype.hasOwnProperty.call(SETS, raw.c || '')) out.c = raw.c;
     if (raw.v === 'year' || raw.v === 'months') out.v = raw.v;
+    if (raw.e === 'sun') out.e = raw.e;
     if (goodShape(raw.q)) out.q = raw.q;
     var x = {}, any = false;
     (raw.x || '').split('.').forEach(function (one) {
@@ -175,7 +186,7 @@
     return out;
   }
 
-  var api = { dayOf: dayOf, isoOf: isoOf, weekday: weekday, parentOn: parentOn, startFrom: startFrom, months: months, count: count, stretches: stretches,
+  var api = { dayOf: dayOf, isoOf: isoOf, weekday: weekday, parentOn: parentOn, startFrom: startFrom, weekendShape: weekendShape, firstFrom: firstFrom, opening: opening, months: months, count: count, stretches: stretches,
     holidays: holidays, holidaysIn: holidaysIn, letters: letters, writeLink: writeLink, readLink: readLink };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
@@ -213,22 +224,25 @@
   var year = thisMonth >= 10 ? thisYear + 1 : thisYear;
   var two = function (n) { return (n < 10 ? '0' : '') + n; };
 
-  var state = { s: '2-2-3', d: '', a: '', b: '', m: year + '-01', w: weekStart(), c: SETS[region] ? region : 'US', v: 'year', q: 'AABBAAABBAABBB', x: {} };
-  var picked = readLink(location.hash, schedules);
-  Object.keys(picked).forEach(function (k) { state[k] = picked[k]; });
+  /** The choices a link holds, on top of the usual ones: names, holidays and all, so nothing stays from the last calendar. */
+  function opened() {
+    return Object.assign({ s: '2-2-3', d: '', a: '', b: '', m: year + '-01', w: weekStart(), c: SETS[region] ? region : 'none', v: 'year', e: '', q: 'AABBAAABBAABBB', x: {} }, readLink(location.hash, schedules));
+  }
+  var state = opened();
 
   var radioOf = function (s) { return radios.filter(function (r) { return r.value === s; })[0]; };
   var isWeekend = function () { return weekendKinds.indexOf(state.s) >= 0; };
-  /** The date first offered: the first of the pattern's usual weekday in the months shown (a Monday, or B's Friday). */
+  /** The date first offered: the year's first usual weekday (a Monday, or B's Friday), then on by whole pattern
+      lengths into the months shown, so choosing other months never swaps the parents. */
   function firstDate() {
-    var d = dayOf(state.m + '-01'), want = +radioOf(state.s).getAttribute('data-first');
-    return isoOf(d + ((want - weekday(d) + 7) % 7));
+    var jan = dayOf(year + '-01-01'), want = +radioOf(state.s).getAttribute('data-first');
+    return isoOf(firstFrom(jan + ((want - weekday(jan) + 7) % 7), shapeNow().length, dayOf(state.m + '-01')));
   }
-  var dateTouched = !!picked.d;
+  var dateTouched = !!state.d;
   if (!state.d) state.d = firstDate();
 
   // The choices of months: this and next year, from this month, and school years.
-  (function () {
+  function offerMonths() {
     var select = form.elements.m, add = function (value, text) { select.appendChild(new Option(text, value)); };
     fill(select, []);
     add(year + '-01', 'January to December ' + year);
@@ -240,13 +254,21 @@
       var r = months(state.m);
       add(state.m, said(firstDay(r), { month: 'long', year: 'numeric' }) + ' to ' + said(lastDay(r), { month: 'long', year: 'numeric' }));
     }
-  })();
+  }
+  offerMonths();
 
   function shapeNow() {
     if (state.s === 'own') return state.q;
-    return radioOf(state.s).getAttribute('data-shape');
+    return weekendShape(radioOf(state.s).getAttribute('data-shape'), isWeekend() && state.e === 'sun');
   }
   var nameOf = function (who) { return who === 'A' ? state.a || 'Parent A' : state.b || 'Parent B'; };
+  /** "Start of 2 nights with Alex, 2 with Sam, then 3 with Alex": A has more than one turn, so the question says which. */
+  function dateQuestion(shape) {
+    if (isWeekend()) return 'First Friday with ' + nameOf('B');
+    if (state.s === 'own') return 'The first square is the night of';
+    var turns = opening(shape).map(function (t, i) { return t.nights + (i ? ' with ' : ' nights with ') + nameOf(t.who); });
+    return 'Start of ' + (turns.length > 2 ? turns[0] + ', ' + turns[1] + ', then ' + turns[2] : turns.join(', then '));
+  }
 
   function chip(who, letter) { var s = el('span', 'sw ' + who.toLowerCase(), letter); s.setAttribute('aria-hidden', 'true'); return s; }
 
@@ -329,11 +351,19 @@
     $('own').hidden = state.s !== 'own';
     if (state.s === 'own') ownGrid();
     $('la').textContent = isWeekend() ? 'Parent A (main home)' : 'Parent A';
-    $('ld').textContent = isWeekend() ? 'First Friday with ' + nameOf('B') : state.s === 'own' ? 'Night 1 is on' : 'First night with ' + nameOf('A');
-    ['a', 'b', 'd', 'm', 'w', 'c', 'v'].forEach(function (k) { if (form.elements[k] !== document.activeElement || k !== 'a' && k !== 'b') form.elements[k].value = state[k]; });
+    $('ld').textContent = dateQuestion(shape);
+    $('ends').hidden = !isWeekend();
+    var tips = [];
+    if (!isWeekend() && state.s !== 'own') tips.push("If these aren't your weeks, move the date by a week.");
+    if (asked - firstDay(range) > shape.length) tips.push('Nights before this date follow the same pattern.');
+    $('tip').textContent = tips.join(' ');
+    // An old link or message must not outlive a change.
+    $('sent').textContent = '';
+    $('link').hidden = true;
+    ['a', 'b', 'd', 'm', 'w', 'c', 'v', 'e'].forEach(function (k) { if (form.elements[k] !== document.activeElement || k !== 'a' && k !== 'b') form.elements[k].value = state[k]; });
 
     // The first three stretches, in words, so a wrong date shows at once. Two whole cycles, so none is cut short.
-    var runs = stretches(isWeekend() ? asked - 4 : start, shape.length * 2, start, shape, {});
+    var runs = stretches(asked, shape.length * 2, start, shape, moved);
     var said3 = runs.slice(0, 3).map(function (r) { return nameOf(r.who) + ' has ' + days(r); });
     $('check').textContent = (said3.length > 1 ? said3.slice(0, -1).join(', ') + ', then ' + said3[said3.length - 1] : said3[0]) + '.';
 
@@ -345,14 +375,14 @@
     $('ptitle').textContent = title;
     ['pk1', 'pk2'].forEach(function (id) {
       if (!$(id)) return;
-      fill($(id), ['A', 'B'].map(function (who) { return el('p', '', [chip(who, calc.letter[who]), nameOf(who)]); }).concat(feasts.length ? [el('p', '', [el('span', 'sw o', ''), 'Holiday'])] : []));
+      fill($(id), ['A', 'B'].map(function (who) { return el('p', '', [chip(who, calc.letter[who]), nameOf(who)]); }).concat(feasts.length ? [el('p', '', [el('span', 'sw o', ''), 'Holiday'])] : [], [el('p', 'pkey-n', 'Each square is a night.')]));
     });
     fill($('year'), range.map(function (m) { return monthTable(m, calc, false); }));
     fill($('pages'), state.v === 'months' ? range.map(function (m) { return el('div', 'page', [monthTable(m, calc, true), el('p', 'printurl', $('madeat').textContent)]); }) : []);
     document.documentElement.classList.toggle('by-month', state.v === 'months');
     $('paper').textContent = state.v === 'months' ? 'Prints as 12 pages, a month on each, with room to write.' : 'Prints on one page.';
 
-    $('feast-box').hidden = !feasts.length;
+    $('feast-tip').hidden = !feasts.length;
     fill($('feasts'), feasts.map(function (h) {
       var who = whoOn(h.day, start, shape, moved);
       var pair = el('span', 'mk-pair', ['A', 'B'].map(function (p) {
@@ -383,7 +413,7 @@
     else if (k === 'k') { var len = 7 * +t.value; var q = state.q; while (q.length < len) q += q.slice(0, 14); state.q = q.slice(0, len); }
     else if (k === 's') { var was = isWeekend(); state.s = t.value; if (!dateTouched || was !== isWeekend()) { state.d = firstDate(); dateTouched = false; } }
     else if (k === 'm') { state.m = t.value; if (!dateTouched) state.d = firstDate(); }
-    else if (k === 'w' || k === 'c' || k === 'v') state[k] = t.value;
+    else if (k === 'w' || k === 'c' || k === 'v' || k === 'e') state[k] = t.value;
     else return;
     render();
   });
@@ -398,10 +428,19 @@
     var b = e.target.closest('button');
     if (!b) return;
     var id = b.getAttribute('data-id'), who = b.getAttribute('data-who');
-    state.x[id] = who;
+    // Back to how the pattern has it: nothing to keep, so a later date change moves it like any other day.
+    var shape = shapeNow(), day = holidaysIn(state.c, months(state.m)).filter(function (h) { return h.id === id; })[0].day;
+    if (parentOn(day, startFrom(dayOf(state.d), shape, isWeekend()), shape) === who) delete state.x[id];
+    else state.x[id] = who;
     render();
     var again = $('feasts').querySelector('button[data-id="' + id + '"][data-who="' + who + '"]');
     if (again) again.focus({ preventScroll: true });
+  });
+
+  $('dates').addEventListener('click', function () {
+    var on = $('sheet').classList.toggle('dates');
+    $('dates').setAttribute('aria-pressed', String(on));
+    $('dates').textContent = on ? 'Show the whole year' : 'Show it with dates';
   });
 
   var status = $('sent');
@@ -420,13 +459,13 @@
     else copy();
   });
   window.addEventListener('hashchange', function () {
-    var next = readLink(location.hash, schedules);
-    if (!Object.keys(next).length) return;
-    Object.keys(next).forEach(function (k) { state[k] = next[k]; });
-    state.x = next.x || {};
-    if (next.d) dateTouched = true;
+    if (!Object.keys(readLink(location.hash, schedules)).length) return;
+    state = opened();
+    dateTouched = !!state.d;
+    if (!state.d) state.d = firstDate();
+    offerMonths();
+    document.activeElement.blur();
     render();
   });
   render();
-  form.classList.add('ready');
 })();

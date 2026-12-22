@@ -154,7 +154,9 @@ table.month{width:100%;border-collapse:separate;border-spacing:3px;table-layout:
   .version+.version{break-before:page}
   .months{grid-template-columns:repeat(3,1fr);gap:8pt 12pt}
   table.month{break-inside:avoid;font-size:8.5pt}
-  .month td{height:1.55rem;padding:1px 3px}
+  .month td{height:18.6pt;padding:1px 3px}
+  .pkey .sw{font-size:9pt}
+  .printurl{font-size:9pt!important}
   .month td.a{background:#d3d3ea}.month td.b{background:#f7c9bf}
   .printurl{margin:8pt 0 0}
   body:has(.printable) main{padding:0}
@@ -205,13 +207,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media (max-width:24rem){.mk-more .mk-two{grid-template-columns:1fr}}
 .mk-f{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:700;font-size:.92rem;line-height:1.35}
 .mk-f input,.mk-f select,.mk-link input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);font:600 1rem/1.3 var(--f)}
-.mk-f input::placeholder{color:var(--mut);opacity:.8}
+.mk-f input[type=date]{-webkit-appearance:none;appearance:none}
+.mk-f input::-webkit-date-and-time-value{text-align:left}
+.mk-f input::placeholder{color:var(--mut);opacity:1}
 .dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--navy)}
 .dot.b{border-radius:.22em;background:var(--coral)}
 .mk-check{margin:10px 0 0;font-size:.95rem}
 .mk-own{margin-top:14px}
 .mk-hint{margin:10px 0 8px;font-size:.92rem;color:var(--mut)}
-.mk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:32rem}
+.mk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:32rem}
+#ends{margin-top:12px}
+.mk-all{grid-column:1/-1}
 .mk-grid button{min-height:52px;padding:4px 0;border:0;border-radius:10px;font:800 1rem/1.1 var(--f);cursor:pointer}
 .mk-grid .d{display:block;font-size:.68rem;font-weight:700;margin-bottom:3px}
 .mk-grid .a{background:var(--navy);color:#fff}.mk-grid .b{background:var(--coral);color:var(--navy)}
@@ -237,11 +243,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sheet .month td{height:1.7rem;padding:2px;border-radius:5px;white-space:nowrap}
 .sheet .month th{font-size:.58rem}
 .sheet .month td .d{font-size:.54rem}
+.month td.a .d,.month td.b .d{color:var(--ink)}
+.pkey .pkey-n{font-weight:500;font-size:.92rem;color:var(--mut)}
+.mk-dates{display:none;margin:0 0 20px}
 .feast-print,.pages{display:none}
 .mk-nights{font-size:1.02rem}
 .mk-feasts{padding:4px 0 12px}
-.mk-feast{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}
-.mk-h{flex:1 1 7rem;font-size:.95rem;line-height:1.35}
+.mk-feast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.mk-h{flex:1 1 7rem;font-size:.95rem;line-height:1.35;overflow-wrap:break-word}
 .mk-h strong{display:block;font-weight:800}
 .mk-h span{color:var(--mut)}
 .mk-pair{display:inline-flex;gap:4px;flex:none;max-width:100%}
@@ -254,24 +263,32 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* on a phone the year is a picture of the page: colors only, checked against the four weeks above it */
 @media screen and (max-width:40rem){
   .sheet{padding:14px 12px 8px}
-  .sheet .months{gap:12px 12px}
-  .sheet .month{font-size:0;border-spacing:1.5px}
-  .sheet .month caption{font-size:.7rem;padding:0 0 3px 1px}
-  .sheet .month thead{display:none}
-  .sheet .month td{height:3.35vw;padding:0;border-radius:3px}
-  .sheet .month td .d{display:none}
-  .sheet .month td.a{background:var(--navy)}.sheet .month td.b{background:var(--coral)}
-  .sheet .month td.h{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px var(--navy)}
+  .mk-dates{display:block}
+  .sheet:not(.dates) .months{gap:12px 12px}
+  .sheet:not(.dates) .month{font-size:0;border-spacing:1.5px}
+  .sheet:not(.dates) .month caption{font-size:.7rem;padding:0 0 3px 1px}
+  .sheet:not(.dates) .month thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sheet:not(.dates) .month td{height:3.35vw;padding:0;border-radius:3px}
+  .sheet:not(.dates) .month td .d{font-size:0}
+  .sheet:not(.dates) .month td.a{background:var(--navy);color:#fff}.sheet:not(.dates) .month td.b{background:var(--coral)}
+  .sheet:not(.dates) .month td.h{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px var(--navy)}
+  .sheet.dates .months{grid-template-columns:1fr;gap:20px}
+  .sheet.dates .month{font-size:.95rem;border-spacing:3px}
+  .sheet.dates .month caption{font-size:1.05rem}
+  .sheet.dates .month th{font-size:.75rem}
+  .sheet.dates .month td{height:2.6rem;padding:4px 5px;border-radius:7px}
+  .sheet.dates .month td .d{font-size:.78rem}
 }
 @media print{
   .maker .sheet{background:none;box-shadow:none;border-radius:0;padding:0;margin:0}
   .maker .ptitle{font-size:18pt;margin:0 0 5pt}
-  .maker .pkey{margin:0 0 7pt;font-size:11pt}
+  .maker .pkey{margin:0 0 7pt;font-size:11pt;align-items:center}
+  .pkey .pkey-n{font-size:9pt}
   .sheet .months{gap:7pt 12pt}
   .sheet .month{font-size:8.5pt;border-spacing:2px}
   .sheet .month caption{font-size:10.5pt}
   .sheet .month th,.sheet .month td .d{font-size:7pt}
-  .sheet .month td{height:1.34rem;padding:1px 3px}
+  .sheet .month td{height:16pt;padding:1px 3px}
   .month td.h{box-shadow:inset 0 0 0 1.2pt var(--navy)}
   .feast-print{display:block;columns:3;column-gap:12pt;list-style:none;margin:8pt 0 0;padding:0;font-size:8.4pt;font-weight:600;line-height:1.2}
   .feast-print li{break-inside:avoid;padding:1.1pt 0;white-space:nowrap}
@@ -279,7 +296,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   .maker .printurl{margin:6pt 0 0}
   .by-month .sheet{display:none}
   .by-month .pages{display:block}
-  .pages .page{break-after:page}
+  .pages .page{page-break-after:always;break-after:page}
   .pages .page:last-child{break-after:auto}
   .pages .big{break-inside:avoid;border-spacing:4px;font-size:12pt}
   .pages .big caption{font-size:24pt;padding:0 0 10pt}
