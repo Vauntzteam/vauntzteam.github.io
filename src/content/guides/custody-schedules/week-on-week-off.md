@@ -3,7 +3,7 @@ desc: How week-on, week-off (alternating weeks, 7-7) custody works: an example c
 h1: The week-on, week-off custody schedule (alternating weeks)
 crumb: Week-on, week-off
 lede: In a week-on, week-off schedule, your child lives with one parent for a week, then with the other parent for the next. It's also called alternating weeks or a 7-7 schedule. It's 50/50, with one handoff a week.
-updated: 16 December 2026
+updated: 23 December 2026
 ---
 {{facts:week-on-week-off}}
 
@@ -65,7 +65,7 @@ Pick the day that suits school, work and how handoffs go between you.
 
 ## Holidays
 
-Keep the weeks running and put holidays on top, for example alternating Christmas Eve and Christmas Day each year, or splitting the summer break. Some families switch to two-week blocks over the summer. Holiday days replace the regular schedule, which then carries on as before.
+Keep the weeks running and put holidays on top, for example alternating Christmas Eve and Christmas Day each year, or splitting the summer break. Some families switch to two-week blocks over the [summer](/holiday-custody-schedule/summer/). Holiday days replace the regular schedule, which then carries on as before. Our [2027 holiday schedule](/holiday-custody-schedule/) has the dates and a planner to print.
 
 ## Keep alternating weeks in one place
 
@@ -87,4 +87,4 @@ Yes. Week-on, week-off, alternating weeks and 7-7 all mean a full week in each h
 
 It's most often used for school-age children and teens. For younger children, many families start with shorter stretches, such as a 2-2-3, and move to alternating weeks later.
 
-See all the [custody schedule examples](/custody-schedules/) side by side, or read [how to split child expenses](/split-child-expenses/) with a co-parent.
+Compare [week on, week off with a 3-4-4-3](/custody-schedules/week-on-week-off-vs-3-4-4-3/), read about [schedules for a teenager](/custody-schedules/teenager/), or see all the [custody schedules side by side](/custody-schedules/).

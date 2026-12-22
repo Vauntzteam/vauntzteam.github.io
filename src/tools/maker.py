@@ -118,6 +118,7 @@ def body(play_cta, disclaimer, link):
 <li><a href="/custody-schedules/every-other-weekend/">Every other weekend</a> gives the children one main home and regular weekends at the other.</li>
 </ul>
 <p>Still deciding? <a href="/custody-schedules/">Compare the schedules side by side</a>.</p>
+<p>Planning the holidays? The <a href="/holiday-custody-schedule/">{year} holiday schedule</a> has ways to share each one, and a one-page planner to print.</p>
 <h2>Common questions</h2>
 <h3>Can I use a rotation that isn't on the list?</h3>
 <p>Yes. Choose "Your own", say how many weeks it takes to repeat (one to four), and tap each night. It also works for shift patterns that repeat every one to four full weeks.</p>

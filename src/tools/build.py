@@ -10,12 +10,13 @@ from pathlib import Path
 from urllib.parse import quote
 import markdown
 import guides
+import holidays
 import maker
 
 ROOT = Path(__file__).resolve().parent.parent          # src/
 OUT = ROOT.parent                                       # repo root (published)
 GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".nojekyll", "assets", "calm",
-             "custody-schedules", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "robots.txt", "sitemap.xml", "sitemap-pages.xml"]
+             "custody-schedules", "holiday-custody-schedule", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "robots.txt", "sitemap.xml", "sitemap-pages.xml"]
 # The site's address, for canonical links, the sitemap and link previews. If the site moves to its own
 # domain, change it here (GitHub Pages then redirects the old github.io addresses to the new domain).
 SITE = "https://vauntzteam.github.io"
@@ -117,7 +118,8 @@ PAGES = {
 # Privacy and Terms are in every page's footer (and linked straight from the app and Google Play).
 NAV = [("custody-calendar-maker", "Calendar maker"), ("custody-schedules", "Schedules"), ("support", "Support")]
 # The free guides (16 Dec 2026): in the footer of every page and on the home page.
-GUIDES = [("custody-calendar-maker", "Custody calendar maker"), ("custody-schedules", "Custody schedules"), ("custody-calendar-template", "Printable custody calendars"),
+GUIDES = [("custody-calendar-maker", "Custody calendar maker"), ("custody-schedules", "Custody schedules"),
+          ("holiday-custody-schedule", f"{guides.CAL_YEAR} holiday schedule"), ("custody-calendar-template", "Printable custody calendars"),
           ("split-child-expenses", "Splitting child expenses"), ("calm", "Calm texts for co-parents")]
 FOOT = [("support", "Support"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("delete-account", "Delete your account")]
 CHANGES = f"\n\n## Changes\n\n- **Version {VERSION}, {UPDATED}:** first published.\n"
@@ -160,6 +162,9 @@ def links(h, page):
     return h
 
 
+MONTHS = "|".join(dt.date(2000, m, 1).strftime("%B") for m in range(1, 13)) + "|" + "|".join(dt.date(2000, m, 1).strftime("%b") for m in range(1, 13))
+
+
 def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website", script=None):
     """One page. page: its nav key; path: its address ("/" for home, None for the 404 page, which has no canonical)."""
     cur = lambda k: ' aria-current="page"' if page == k else ' aria-current="true"' if page.startswith(k + "/") else ""
@@ -169,8 +174,13 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
     full = full or (f"{title} – Evenstep" if page != "home" else HOME_TITLE)
     e = lambda x: html.escape(x, quote=True)
     body = body.replace(f'href="{PLAY_URL}"', f'href="{e(play_url(page))}"')
-    # "3-4-4-3" stays on one line (outside tags only, so links and addresses aren't touched).
-    body = "".join(t if t.startswith("<") else re.sub(r"\b\d(?:-\d){2,3}\b", r'<span class="nb">\g<0></span>', t) for t in re.split(r"(<[^>]+>)", body))
+    # "3-4-4-3" stays on one line, and in the guides so do "6 pm" and "May 9" (outside tags only, so links and addresses aren't touched).
+    def tidy(t):
+        if kind == "article":
+            t = re.sub(r"(?<=\d) (?=[ap]m\b)", "\u00a0", t)
+            t = re.sub(rf"\b({MONTHS}) (?=\d{{1,2}}\b)", "\\1\u00a0", t)
+        return re.sub(r"\b\d(?:-\d){2,3}\b", r'<span class="nb">\g<0></span>', t)
+    body = "".join(t if t.startswith("<") else tidy(t) for t in re.split(r"(<[^>]+>)", body))
     seo = ""
     if path:
         url = SITE + path
@@ -275,6 +285,7 @@ HOME = f"""<section class="hero">
 <ul>
 <li><a href="/custody-calendar-maker/">Custody calendar maker</a>: your schedule, dates and names on one printed page.</li>
 <li><a href="/custody-schedules/">Custody schedules explained</a>: 2-2-3, 2-2-5-5, 3-4-4-3, week-on, week-off and every other weekend, each with an example calendar.</li>
+<li><a href="/holiday-custody-schedule/">2027 holiday custody schedule</a>: Christmas, Thanksgiving, Mother's Day, Father's Day and summer, with a one-page planner to print.</li>
 <li><a href="/custody-calendar-template/">Free printable 2027 custody calendars</a>, with your pattern filled in, or blank.</li>
 <li><a href="/split-child-expenses/">How to split child expenses</a>, with a split table and a simple agreement to copy.</li>
 <li><a href="/calm/">12 calm texts to copy-paste</a> for pickups, swaps, costs and check-ins.</li>
@@ -320,7 +331,7 @@ def calm_page():
 <h2>Want all this in one place?</h2>
 <p>Evenstep is now on Google Play for Android (outside the EU, EEA and UK): one shared custody calendar, expenses you both approve, and calm messages that stay as sent. iPhone coming soon.</p>
 <p><a href="{html.escape(PLAY_URL, quote=True)}"><strong>Get Evenstep on Google Play</strong></a></p>
-<p>More free guides: <a href="/custody-schedules/">custody schedule examples</a>, <a href="/custody-calendar-template/">printable 2027 custody calendars</a> and <a href="/split-child-expenses/">how to split child expenses</a>.</p>
+<p>More free guides: <a href="/custody-schedules/">custody schedule examples</a>, the <a href="/holiday-custody-schedule/">2027 holiday schedule</a>, <a href="/custody-calendar-template/">printable 2027 custody calendars</a> and <a href="/split-child-expenses/">how to split child expenses</a>.</p>
 <p class="meta">Made for cooperative co-parenting, and not legal advice. If you don't feel safe with the other parent, please contact local support. In danger? Call 911 or your local emergency number.</p>
 </div>"""
 
@@ -397,7 +408,7 @@ def placeholder(m):
     if name == "facts":
         return guides.facts(args[0])
     if name == "calendar":
-        return guides.example_calendar(args[0], int(args[1]) if len(args) > 1 else 4)
+        return guides.example_calendar(args[0], int(args[1]) if len(args) > 1 else 4, args[2] if len(args) > 2 else None)
     if name == "compare":
         return guides.compare_table()
     if name == "play":
@@ -408,6 +419,15 @@ def placeholder(m):
         return printable_cards()
     if name == "splits":
         return guides.split_table()
+    if name == "planner":
+        return (f'<p class="plink"><a href="{holidays.PLANNER_PATH}">Free printable {guides.CAL_YEAR} holiday planner</a> '
+                f'<a href="{maker.PATH}">Or see your year on a calendar</a></p>')
+    if name == "versus":
+        return holidays.versus_table(*args)
+    tables_ = dict(weekends=holidays.weekend_lists, dates=holidays.dates_table, plan=holidays.plan_table, pairing=holidays.pairing_table,
+                   mothers=holidays.mothers_table, summer=holidays.summer_table, gaps=holidays.gaps_table)
+    if name in tables_:
+        return tables_[name]()
     raise ValueError(f"unknown placeholder {m.group(0)}")
 
 
@@ -432,6 +452,7 @@ def picture_name(key):
 
 
 MAKER_PICTURE = "custody-calendar-maker-month.png"
+PLANNER_FILE = f"{guides.CAL_YEAR}-holiday-custody-planner"  # .pdf and .png, made by pictures.py
 
 
 def printable_cards():
@@ -443,6 +464,8 @@ def printable_cards():
         what = f"blank {guides.CAL_YEAR} custody calendar" if k == "blank" else f"{guides.CAL_YEAR} {guides.lname(k)} custody calendar, color-coded for each parent"
         out.append(f'<li><a class="pcard" href="{PRINT_PATH}{k}/"><img src="/assets/img/{picture_name(k)}" alt="Printable {html.escape(what)}" width="600" height="776" loading="lazy" decoding="async">'
                    f'<span class="pcard-t">{html.escape(name)}</span></a></li>')
+    out.append(f'<li><a class="pcard" href="{holidays.PLANNER_PATH}"><img src="/assets/img/{PLANNER_FILE}.png" alt="Printable {guides.CAL_YEAR} holiday planner: each holiday with its date, and room for who has it and when it starts and ends" width="600" height="776" loading="lazy" decoding="async">'
+               f'<span class="pcard-t">Holiday planner</span><span class="pcard-d">Who has each {guides.CAL_YEAR} holiday</span></a></li>')
     return f'<ul class="pcards">{"".join(out)}</ul>'
 
 
@@ -483,6 +506,39 @@ def printable_page(key, names):
 {DISCLAIMER}
 </div>"""
     return path, h1, lede, inner
+
+
+def planner_page():
+    """The one-page holiday planner: the year's holidays with dates, and room to write who has each one."""
+    y = guides.CAL_YEAR
+    h1 = f"{y} holiday custody planner"
+    lede = (f"Free to print: one page with the main US holidays of {y} and their dates, and room to write who has each one, "
+            "when it starts and when it ends.")
+    inner = f"""<div class="doc noprint">
+<p class="cta"><a class="btn" href="/assets/pdf/{PLANNER_FILE}.pdf" download>Download the PDF</a> <a class="btn ghost" href="{maker.PATH}">See your year on a calendar</a></p>
+<p class="meta">One page, free, with no sign-up.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Write your names next to A and B.</li>
+<li>Do the big ones first: Thanksgiving, winter break, Mother's Day, Father's Day and summer.</li>
+<li>Circle A or B for each day, and fill in the times under From and To.</li>
+<li>Add your children's birthdays and any other days that matter to you, such as Eid, Passover, Diwali or Lunar New Year.</li>
+<li>Take a photo each, so you both have the same copy.</li>
+</ol>
+</div>
+{holidays.planner_sheet()}
+<div class="doc noprint">
+<h2>Not sure how to share them?</h2>
+<p>The <a href="/holiday-custody-schedule/">{y} holiday schedule</a> has a sample plan, and shows which holidays land on the same parent's weekends. There's more on <a href="/holiday-custody-schedule/christmas/">Christmas</a>, <a href="/holiday-custody-schedule/thanksgiving/">Thanksgiving</a>, <a href="/holiday-custody-schedule/mothers-day-fathers-day/">Mother's Day and Father's Day</a> and <a href="/holiday-custody-schedule/summer/">summer</a>.</p>
+</div>
+<p class="printurl">Free from {SITE.split("//")[1]}{holidays.PLANNER_PATH} · Evenstep, the co-parenting app</p>
+<div class="doc noprint">
+<h2>Rather not keep a printout?</h2>
+<p>In Evenstep, a co-parenting app, you put in each holiday with its dates and who the children are with. Your co-parent approves or declines it, and the calendar changes for you both.</p>
+{PLAY_CTA}
+{DISCLAIMER}
+</div>"""
+    return holidays.PLANNER_PATH, h1, lede, inner
 
 
 def og_image(out, title, shape=None, says="Free guide"):
@@ -528,6 +584,7 @@ def build_guides():
     for k, p in guides.PATTERNS.items():
         names[f"{PRINT_PATH}{k}/"] = f"{guides.CAL_YEAR} {p['name']}"
     names[f"{PRINT_PATH}blank/"] = f"{guides.CAL_YEAR} blank"
+    names[holidays.PLANNER_PATH] = "Printable planner"
     (OUT / "assets" / "og").mkdir()
     done = []
     for path, meta, body in files:
@@ -553,11 +610,20 @@ def build_guides():
         (OUT / path.strip("/") / "index.html").write_text(
             shell(path.strip("/"), h1, desc, article(path, names, h1, lede, GUIDES_UPDATED, inner, cls="printable"), path=path, full=full, og=slug_, kind="article"))
         done.append((path, iso(GUIDES_UPDATED)))
+    path, h1, lede, inner = planner_page()
+    slug_ = path.strip("/").replace("/", "-")
+    og_image(OUT / "assets" / "og" / f"{slug_}.png", f"Free printable {h1}", None, "Free, one page")
+    (OUT / path.strip("/")).mkdir(parents=True, exist_ok=True)
+    (OUT / path.strip("/") / "index.html").write_text(
+        shell(path.strip("/"), h1, f"Print a free one-page {guides.CAL_YEAR} holiday custody planner: the main US holidays with their dates, and room for who has each one and the times. No sign-up.",
+              article(path, names, h1, lede, PLANNER_UPDATED, inner, cls="printable"), path=path, full=f"Holiday Custody Planner {guides.CAL_YEAR}: Free One-Page Printable", og=slug_, kind="article"))
+    done.append((path, iso(PLANNER_UPDATED)))
     return done
 
 
 GUIDES_UPDATED = "22 December 2026"  # the printable calendars' "Updated" date
-MAKER_UPDATED = "22 December 2026"
+MAKER_UPDATED = "23 December 2026"
+PLANNER_UPDATED = "23 December 2026"
 
 
 def build_maker():

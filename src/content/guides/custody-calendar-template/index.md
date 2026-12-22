@@ -3,7 +3,7 @@ desc: Free printable 2027 custody calendars with your schedule filled in: 2-2-3,
 h1: Free custody calendar templates for 2027
 crumb: Printable calendars
 lede: Print a whole year with your custody schedule already filled in, color-coded for each parent, or a blank calendar to fill in yourself. Free, with no sign-up and no email.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 ## Pick your schedule
 
@@ -16,6 +16,7 @@ updated: 22 December 2026
 - Weeks start on Monday. Use the corner of a square for handoff times, school holidays and special days.
 - Some schedules come in two versions, depending on which week your family is in. Each calendar's page tells you how to pick.
 - Each calendar's page has a PDF to download. If the colors don't print, turn on "Background graphics". The letters print either way.
+- The [holiday planner](/holiday-custody-schedule/planner/) is a page of its own: the main US holidays of 2027, with room for who has each one and the times.
 - Want your own start date, names and holidays? The [custody calendar maker](/custody-calendar-maker/) prints them on one page.
 
 ## Not sure which schedule?

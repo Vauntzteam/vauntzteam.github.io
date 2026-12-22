@@ -3,7 +3,7 @@ desc: Compare 2-2-3, 2-2-5-5, 3-4-4-3, week-on, week-off and every other weekend
 h1: Custody schedule examples: 50/50 and more
 crumb: Custody schedules
 lede: A custody schedule, or parenting time schedule, sets which home your child sleeps at each night. Most repeat every two weeks. Here are the common ones side by side, each with an example calendar and a free printable for 2027.
-updated: 16 December 2026
+updated: 23 December 2026
 ---
 ## The common schedules compared
 
@@ -22,6 +22,16 @@ updated: 16 December 2026
 
 - **[Every other weekend](/custody-schedules/every-other-weekend/):** your child lives mostly with one parent and spends every other weekend with the other. Many families add a midweek dinner or overnight, so the gap between visits is shorter.
 
+## By your child's age
+
+- **[Toddlers, 1 to 3](/custody-schedules/toddler/):** which schedules keep the gaps short, and how to build up to overnights.
+- **[Teenagers, 13 to 17](/custody-schedules/teenager/):** four schedules that leave room for practice, jobs and friends.
+
+## Two schedules side by side
+
+- **[2-2-3 vs 2-2-5-5](/custody-schedules/2-2-3-vs-2-2-5-5/):** they differ on only four nights in every two weeks.
+- **[Week on, week off vs 3-4-4-3](/custody-schedules/week-on-week-off-vs-3-4-4-3/):** one takes turns with weekends and the other doesn't.
+
 ## How to choose a schedule
 
 There's no best schedule, only the one that fits your child and your two homes. These questions help:
@@ -36,7 +46,7 @@ There's no best schedule, only the one that fits your child and your two homes. 
 
 Most families keep the regular schedule running and put holidays on top. For example, one parent has Christmas Eve and the other Christmas Day, swapping each year, or each parent has half of the summer break. The same works for Eid, Diwali, Lunar New Year or any day that matters to your family. Holiday days replace the regular schedule, which then carries on as before.
 
-Write down which holidays you share, when each one starts and ends, and who has it in which years. Put it somewhere you can both see.
+Write down which holidays you share, when each one starts and ends, and who has it in which years. Put it somewhere you can both see. Our [2027 holiday schedule](/holiday-custody-schedule/) has the dates, a sample plan and a one-page planner to print, with pages for [Christmas](/holiday-custody-schedule/christmas/), [Thanksgiving](/holiday-custody-schedule/thanksgiving/), [Mother's Day and Father's Day](/holiday-custody-schedule/mothers-day-fathers-day/) and [summer](/holiday-custody-schedule/summer/).
 
 ## Making any schedule work
 
@@ -65,7 +75,7 @@ It varies by country, state and family. Many separated parents now share time 50
 
 ### What is a good 50/50 schedule for a toddler?
 
-Short gaps are usually easier for toddlers, so 2-2-3 is a common choice: your child is never more than 3 nights away from either parent. Some families start with 2-2-3 and move to 2-2-5-5 or week-on, week-off as their child grows. If you're unsure, a family mediator or your child's doctor can help you think it through.
+Short gaps are usually easier for toddlers, so 2-2-3 is a common choice: your child is never more than 3 nights away from either parent. Some families start with 2-2-3 and move to 2-2-5-5 or week-on, week-off as their child grows. Our [toddler schedule guide](/custody-schedules/toddler/) shows how long a gap two US court guides suggest by age. If you're unsure, a family mediator or your child's doctor can help you think it through.
 
 ### Can we change our schedule later?
 

@@ -18,6 +18,7 @@ from PIL import Image
 
 import build
 import guides
+import holidays
 import maker
 
 CHROME = next((c for c in map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome")) if c), None)
@@ -69,6 +70,12 @@ def main():
             n = next(line.split()[-1] for line in pages.splitlines() if line.startswith("Pages:"))
             as_picture(pdf, 1, pictures / build.picture_name(key), tmp)
             print(f"{pdf.name}: {n} page(s), {pdf.stat().st_size // 1024} KB; picture {(pictures / build.picture_name(key)).stat().st_size // 1024} KB")
+        pdf = pdfs / f"{build.PLANNER_FILE}.pdf"
+        to_pdf(f"http://127.0.0.1:{server.server_port}{holidays.PLANNER_PATH}", pdf, tmp)
+        if shutil.which("qpdf"):
+            subprocess.run(["qpdf", "--replace-input", "--object-streams=generate", "--recompress-flate", "--compression-level=9", str(pdf)], check=True)
+        as_picture(pdf, 1, pictures / f"{build.PLANNER_FILE}.png", tmp)
+        print(f"{pdf.name}: {pdf.stat().st_size // 1024} KB")
         # The maker's own card: its November page, with two made-up names.
         link = f"#s=2-2-3&d={guides.CAL_START}&a=Alex&b=Sam&m={guides.CAL_YEAR}-01&w=sun&c=US&v=months"
         to_pdf(f"http://127.0.0.1:{server.server_port}{maker.PATH}{link}", f"{tmp}/maker.pdf", tmp)

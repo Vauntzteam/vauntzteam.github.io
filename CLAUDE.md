@@ -12,6 +12,11 @@ This repo is the public legal and support website for Evenstep, a co-parenting a
 - Keep it free of cookies, analytics, outside requests and web fonts. The privacy policy promises no cookies, analytics or ads.
 - One page has a script: the custody calendar maker (founder's go, 22 Dec 2026), `src/assets/js/calendar-maker.js`. It's our own, runs only in the visitor's browser, stores nothing and sends nothing; the choices sit after the "#" in the address. Any other script needs the founder's OK. After changing it, run `node --test src/tools/maker.test.cjs`, and check that the year still prints on one page for every country and start month, on Letter and A4.
 - The printables' PDFs and pictures (`src/assets/pdf/`, `src/assets/img/`) are made from the built pages: after a new year, a pattern or a print style change, run `python3 src/tools/build.py && python3 src/tools/pictures.py && python3 src/tools/build.py`.
+- The holiday pages (`src/content/guides/holiday-custody-schedule/`) and the printable calendars are for one year. Each December:
+  - move `CAL_YEAR` on in `src/tools/guides.py`; the tables, the weekend lists, the planner and the calendars follow (`src/tools/holidays.py`);
+  - rewrite the sentences that name the old year or its dates by hand (`grep -rn 2027 src/content/guides src/tools`). Which parent has which holidays together changes every year, so check each one against the new weekend lists;
+  - read the Texas, Utah and Indiana sources again, because odd and even years swap;
+  - remake the PDFs and pictures as above, and update the dates in `src/tools/maker.test.cjs`.
 - The logo, favicon and home-screen icon are the app's "e" (7 Nov 2026). `src/assets/app-icon-1024.png` is a copy of the Evenstep repo's `assets/images/ios-icon.png`; copy it again if the app icon changes.
 - Read `launch-handoff/07 Website handover.md` in the claude.ai project for decisions, open items and what to change at the first tester release.
 - Founder preferences: ask before decisions you're unsure about; have independent agents review legal or visible changes; take a git snapshot before big changes.
