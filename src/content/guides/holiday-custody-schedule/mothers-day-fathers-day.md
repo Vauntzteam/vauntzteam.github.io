@@ -3,7 +3,7 @@ desc: Mother's Day is May 9 and Father's Day is June 20 in 2027. If you alternat
 h1: Mother's Day and Father's Day custody in 2027
 crumb: Mother's and Father's Day
 lede: In 2027, Mother's Day is Sunday, May 9, and Father's Day is Sunday, June 20. They're exactly six weeks apart, so if you take turns with weekends, the same parent has both. Here's how to check whose they are, and four ways to share them.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 {{planner}}
 
@@ -36,17 +36,17 @@ For Father's Day, the same swap is June 18 to 20 for June 25 to 27.
 | Utah (ages 5 to 18) | 5:30 pm Saturday to 8:30 pm Sunday | 5:30 pm Saturday to 8:30 pm Sunday |
 | Indiana | 6 pm Friday to 6 pm Sunday | 6 pm Friday to 6 pm Sunday |
 
-In all three, the day goes to that parent every year, whoever's weekend it is. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81-9-302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+In all three, the day goes to that parent every year, whoever's weekend it is. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## Two moms, two dads, and other families
 
 If you're two moms or two dads, you can each take one of the two Sundays every year, or take turns with the one your children celebrate. Utah's plan leaves room for this: the order can name which parent has each day.
 
-Grandparents, step-parents and others who help raise your children may like to be part of the day too. A call or a card doesn't need anyone's weekend.
+Grandparents, stepparents and others who help raise your children may like to be part of the day too. A call or a card doesn't need anyone's weekend.
 
 ## Help your children celebrate the other parent
 
-Small children can't get to a shop or remember the date. Ten minutes helping them make a card for their other parent means a lot to them, and it usually gets noticed in the other home as well.
+Small children can't get to a store or remember the date. Ten minutes helping them make a card for their other parent means a lot to them, and it usually gets noticed in the other home as well.
 
 If their school makes cards or holds a breakfast, pass the note on, so the right parent knows about it.
 
@@ -68,7 +68,7 @@ In most plans it does, for the hours the plan names. If yours says nothing about
 
 ### What time does Mother's Day start and end?
 
-It depends on the plan. Indiana's runs from 6 pm Friday to 6 pm Sunday, and Utah's from 5:30 pm Saturday to 8:30 pm Sunday. If yours only says "Mother's Day", agree the times in writing.
+It depends on the plan. Indiana's runs from 6 pm Friday to 6 pm Sunday, and Utah's from 5:30 pm Saturday to 8:30 pm Sunday. If yours only says "Mother's Day", agree on the times in writing.
 
 ### What if Father's Day falls in summer break?
 
@@ -76,6 +76,6 @@ June 20, 2027, is already summer break in many schools. Mark Father's Day on the
 
 ### Is the Mother's Day date the same in every country?
 
-Not everywhere. In 2027 it's May 9 in the US, Canada, Australia, New Zealand and South Africa. If one of you celebrates a different date, add that one to your plan too.
+No. In 2027 it's May 9 in the US, Canada, Australia, New Zealand and South Africa, but March 7 in the UK, for example. If one of you celebrates a different date, add that one to your plan too.
 
 See the whole year on the [2027 holiday schedule](/holiday-custody-schedule/).

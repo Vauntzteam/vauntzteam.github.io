@@ -3,7 +3,7 @@ desc: The 2027 holidays with dates, four ways to share them between two homes, w
 h1: Holiday custody schedule for 2027
 crumb: Holiday schedule
 lede: A holiday schedule says who your children are with on the days that matter most, and it takes over from the regular schedule on those days. Here are the 2027 dates, the usual ways to share them, and a one-page planner to fill in together.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 {{planner}}
 
@@ -14,6 +14,8 @@ Looking for one holiday? Go to [Christmas](/holiday-custody-schedule/christmas/)
 If you take turns with weekends all year, 2027's big days fall into two lists. It works out the same for a 2-2-3, a 2-2-5-5, week on, week off and every other weekend.
 
 {{weekends}}
+
+These are Friday to Sunday nights. A Monday holiday itself goes by your weekday pattern, unless your plan adds it to the weekend.
 
 So one home has both Mother's Day and Father's Day, while the other has Thanksgiving weekend and Christmas. Nobody planned it that way, and a trade is much easier to agree in January than in November.
 
@@ -34,7 +36,7 @@ A and B are the two parents. Ten of these take turns, five to each of you, and s
 
 {{plan}}
 
-Change anything you like. The one trade worth keeping is the big one: the parent with Thanksgiving doesn't also have Christmas Day.
+Change anything you like. One trade is worth keeping: the parent with Thanksgiving doesn't also have Christmas Day.
 
 ## What three states' standard plans do in 2027
 
@@ -47,14 +49,14 @@ Some states publish a standard holiday plan that courts can put into an order. T
 | Winter break, second part | Noncustodial parent | Custodial parent | Custodial parent |
 | Mother's Day and Father's Day | With that parent, every year | With that parent, every year | With that parent, every year |
 
-In 2028 the Thanksgiving and winter break turns swap. These plans only count if your order uses them, so read your own first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81-9-302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+In 2028 the Thanksgiving and winter break turns swap. These plans only count if your order uses them, so read your own first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## What to write down
 
 For each holiday:
 
 - **The start and the end, as times.** "Thanksgiving" can mean Thursday, or everything from Wednesday to Sunday.
-- **Who drives, and where you meet.** There's no school run on these days to do the handoff for you.
+- **Who drives, and where you meet.** School is out, so it can't do the handoff for you.
 - **What happens to the regular schedule afterwards.** In most plans it carries on as if the holiday hadn't happened. That can give one parent three weekends in a row, so check the dates around each one.
 - **Which day wins if two clash,** such as a birthday on Thanksgiving weekend.
 
@@ -66,7 +68,7 @@ If either of you travels, add how much notice a trip needs and who holds the pas
 
 ## A text to start with
 
-> "Can we sort out the 2027 holidays this month? I'll send a first draft, and you tell me what doesn't work for you."
+> "Can we figure out the 2027 holidays this month? I'll send a first draft, and you tell me what doesn't work for you."
 
 There are more like it in our [12 calm texts](/calm/).
 
@@ -80,7 +82,7 @@ In Evenstep, a co-parenting app, you plan a holiday by giving it a name, its dat
 
 ### Does a holiday schedule override the regular one?
 
-In most plans, yes. The holiday comes first, and the regular schedule carries on after it. If your order doesn't say, agree it in writing before the first holiday comes up.
+In most plans, yes. The holiday comes first, and the regular schedule carries on after it. If your order doesn't say, agree on it in writing before the first holiday comes up.
 
 ### Who has the children in odd years?
 

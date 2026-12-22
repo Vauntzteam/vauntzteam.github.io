@@ -3,7 +3,7 @@ desc: Thanksgiving 2027 is Thursday, November 25. Four ways to share the day and
 h1: Thanksgiving custody schedule for 2027
 crumb: Thanksgiving
 lede: Thanksgiving is Thursday, November 25, in 2027. Here are four ways to share the day and the long weekend, with example times, and how to pair it with Christmas so you each have one.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 {{planner}}
 
@@ -40,7 +40,7 @@ In Canada, Thanksgiving is Monday, October 11, in 2027. You can take turns with 
 | Utah (ages 5 to 18) | Custodial parent | When school lets out for the holiday | 8:30 pm the day before school starts again |
 | Indiana | Custodial parent | 6 pm Wednesday | 6 pm Sunday |
 
-The turns swap in 2028. In all three, the parent with Thanksgiving in 2027 doesn't have the part of winter break with Christmas Day. Your own order comes first, and some Texas orders start at 6 pm instead of when school lets out. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81-9-302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+The turns swap in 2028. In all three, the parent with Thanksgiving in 2027 doesn't have the part of winter break with Christmas Day. Your own order comes first, and some Texas orders start at 6 pm instead of when school lets out. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## Details worth agreeing
 
@@ -68,7 +68,7 @@ Whoever your order or plan names. In odd years such as 2027, Texas's standard or
 
 ### Does Thanksgiving include the whole weekend?
 
-In the standard plans for Texas, Utah and Indiana, yes: it runs to Sunday, or to the evening before school starts again. If yours only says "Thanksgiving", agree an end time in writing.
+In the standard plans for Texas, Utah and Indiana, yes: it runs to Sunday, or to the evening before school starts again. If yours only says "Thanksgiving", agree on an end time in writing.
 
 ### Can we both see the children on Thanksgiving Day?
 

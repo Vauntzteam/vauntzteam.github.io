@@ -123,7 +123,7 @@ h1,.doc h2,.doc h3{text-wrap:balance}
 .cal abbr,.month abbr{text-decoration:none}
 .plink a,.cta .btn{font-weight:800}
 .plink{background:var(--card);border:1.5px dashed var(--line2);border-radius:16px;padding:10px 16px}
-.plink a{display:inline-flex;align-items:center;min-height:44px}
+.plink a{display:inline-block;padding:9px 0}  /* not flex: that drops the spaces around a schedule's name */
 .cta{margin:14px 0 4px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none}
 .btn:hover{background:#3a3c70;color:#fff}
@@ -178,7 +178,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .hero .cta{margin:16px 0 24px}
 .nb{white-space:nowrap}
-.plink a+a{margin-left:14px}
+.plink{display:flex;flex-wrap:wrap;gap:0 18px}
 .doc .pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;margin:16px 0}
 @media (min-width:36rem){.doc .pcards{grid-template-columns:repeat(4,1fr)}}
 .doc .pcards>li{padding:0;margin:0}
@@ -306,4 +306,61 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   .pages .big td .d{float:none;display:block;font-size:14pt;color:var(--navy)}
   .pages .big td .w{display:block;font-size:9.5pt;margin-top:2pt;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pages .big td .f{display:block;font-size:8pt;font-weight:600;margin-top:2pt;line-height:1.2}
+}
+
+/* 23 Dec 2026: the holiday pages (two weekend lists, the ten-week summer, the one-page planner) */
+.pairs{display:grid;gap:14px;margin:16px 0 20px}
+@media (min-width:40rem){.pairs{grid-template-columns:1fr 1fr}}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px}
+.doc .pair h3{margin:0 0 .5em;font-size:1.02rem}
+.doc .pair ul{margin:0}
+.doc .pair.a ul>li::before{border-radius:50%;background:var(--navy)}
+.doc .pair.b ul>li::before{border-radius:.13em;background:var(--coral)}
+.pkey .sw.b{margin-left:0}
+/* tables with short cells: they stay tables on a phone */
+.keep{margin:1em 0 1.3em}
+.keep caption{caption-side:top;text-align:left;font-size:.88rem;line-height:1.45;color:var(--mut);padding:0 0 8px}
+.keep small{font-size:.8rem;color:var(--mut);font-weight:600}
+.keep .sw,.keep .sw.b{margin:0 .5em 0 0;vertical-align:middle}
+.keep.pairing td{white-space:nowrap}
+@media (max-width:40rem){
+  .doc .keep table{font-size:.86rem}
+  .doc .keep th,.doc .keep td{padding:8px 7px 8px 0}
+  .doc .keep thead th{font-size:.78rem;line-height:1.3;vertical-align:bottom}
+  .keep.pairing td{white-space:normal}
+  .keep.dates td{white-space:nowrap;font-size:.82rem}
+  .keep.plan td{white-space:nowrap}
+  .keep.pairing .sw{display:flex;margin:0 0 4px}
+}
+.cal.weeks small{font-size:.72rem;font-weight:700}
+.doc .cal.weeks thead th{line-height:1.25;padding-bottom:6px;vertical-align:bottom}
+.doc blockquote{margin:.8em 0 1em;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px}
+.doc blockquote p{margin:0}
+.planner table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem;line-height:1.25}
+.planner th,.planner td{text-align:left;vertical-align:middle;padding:6px 8px 6px 0;border-bottom:1px solid var(--line2)}
+.planner thead th{font-size:.8rem;font-weight:700;color:var(--mut);border-bottom:2px solid var(--navy)}
+.planner tbody th{font-weight:800}
+.planner tbody th span{font-weight:600;color:var(--mut)}
+.planner tbody tr{height:2.5rem}
+.planner th:nth-child(1){width:33%}.planner th:nth-child(2){width:25%}.planner th:nth-child(3){width:14%}
+.planner td:nth-child(n+4),.planner thead th:nth-child(n+4){border-left:1px dashed var(--line2);padding-left:8px}
+.pick{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border:1.5px solid var(--navy);border-radius:50%;font-weight:800;font-size:.8rem}
+.pick.b{margin-left:5px;border-color:var(--coral);border-radius:.4em}
+@media screen and (max-width:40rem){
+  .planner table{font-size:.76rem}
+  .planner thead th{font-size:.7rem}
+  .planner th:nth-child(1){width:32%}.planner th:nth-child(2){width:25%}.planner th:nth-child(3){width:18%}
+  .planner td:nth-child(n+4),.planner thead th:nth-child(n+4){padding-left:4px}
+  .pick{font-size:.68rem;width:1.75em;height:1.75em}
+  .pick.b{margin-left:3px}
+}
+@media print{
+  .planner.sheet{background:none;box-shadow:none;border-radius:0;padding:0;margin:0}
+  .planner .ptitle{display:none}
+  .planner .pkey{margin:0 0 6pt}
+  .planner table{font-size:11pt}
+  .planner thead th{font-size:9.5pt;padding:0 0 3pt}
+  .planner tbody th,.planner tbody td{padding:0 6pt 0 0}
+  .planner tbody tr{height:25pt;break-inside:avoid}
+  .pick{font-size:9pt}
 }

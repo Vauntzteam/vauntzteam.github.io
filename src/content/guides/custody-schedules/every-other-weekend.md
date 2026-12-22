@@ -3,7 +3,7 @@ desc: How every other weekend custody works: example calendars with and without 
 h1: The every-other-weekend custody schedule
 crumb: Every other weekend
 lede: In an every-other-weekend schedule, your child lives mostly with one parent and spends every other weekend with the other. With weekends from Friday after school to Monday morning, that's 11 nights and 3 nights every two weeks, about 79/21.
-updated: 16 December 2026
+updated: 23 December 2026
 ---
 {{facts:every-other-weekend}}
 
@@ -60,7 +60,7 @@ A midweek dinner instead of an overnight works too: it keeps the nights the same
 
 ## Holidays
 
-Holidays often balance an every-other-weekend schedule. For example, the weekend parent may have a longer block in the summer break, and you alternate Christmas Eve and Christmas Day each year. Holiday days replace the regular schedule, which then carries on as before.
+Holidays often balance an every-other-weekend schedule. For example, the weekend parent may have a longer block in the summer break, and you alternate Christmas Eve and Christmas Day each year. Holiday days replace the regular schedule, which then carries on as before. Our [2027 holiday schedule](/holiday-custody-schedule/) shows which holidays land on the same parent's weekends.
 
 ## Keep the weekends in one place
 

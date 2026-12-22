@@ -3,7 +3,7 @@ desc: Five ways to split summer break between two homes, a worked 10-week exampl
 h1: Summer custody schedule for 2027
 crumb: Summer break
 lede: Summer is the longest break and the one to settle first, because camps, time off and flights get booked months ahead. Here are five ways to split it, a worked 10-week example for 2027, and the spring notice dates some states set.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 {{planner}}
 
@@ -15,9 +15,9 @@ The numbers are for a 10-week break.
 | --- | --- | --- | --- |
 | Keep your regular schedule, with a vacation week or two each | As now, plus the trips | The length of the trip | Younger children, and parents who already share time 50/50 |
 | Week on, week off | 9 | 1 week | School-age children, homes close to camp |
-| Two weeks at a time | 5 | 2 weeks | Longer trips, homes further apart |
+| Two weeks at a time | 5 | 2 weeks | Longer trips, homes farther apart |
 | Half each | 1 | 5 weeks | Older children, parents who live far apart |
-| Most of the break with one parent | 1 or 2 | Most of the summer | Children who live far from that parent in term time |
+| Most of the break with one parent | 1 or 2 | Most of the summer | Children who live far from that parent during the school year |
 
 ## Ten weeks, three ways
 
@@ -39,9 +39,9 @@ Some states' standard plans set a date for telling the other parent which summer
 | April 1 | Indiana | The noncustodial parent's choice of their half of the summer, for children 5 and up. Without it, the custodial parent chooses. |
 | April 15 | Texas | The custodial parent's written notice of the one weekend they'd like during those 30 days. |
 | May 1 | Utah | The noncustodial parent's summer plans. In even years, the custodial parent goes first. |
-| May 15 | Utah | The custodial parent's summer plans. |
+| May 15 | Utah | The custodial parent's summer plans. If one of you misses your date, the other can set the schedule. |
 
-These belong to the standard plans, and your order may set other dates, so check it now. If you don't have an order, pick a date together. March 1 leaves time to book. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81-9-302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+These belong to the standard plans, and your order may set other dates, so check it now. If you don't have an order, pick a date together. March 1 leaves time to book. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## What to agree before anyone books
 
@@ -50,7 +50,7 @@ These belong to the standard plans, and your order may set other dates, so check
 - **Camps.** Who books them, for which weeks, and [how you'll split the cost](/split-child-expenses/).
 - **Trips abroad.** Who holds the passports, and whether the country asks for a letter of consent from the other parent. Check before you pay for tickets.
 - **Calls.** When a stretch is longer than usual, set regular times to talk.
-- **Your usual weekends.** Decide whether they carry on inside the longer blocks or stop until school starts.
+- **Your usual weekends.** Decide whether they carry on inside the longer blocks. In Indiana's guidelines they do once a block passes two weeks, unless distance rules it out.
 
 ## If your summer is in December
 

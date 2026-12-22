@@ -3,7 +3,7 @@ desc: Four custody schedules that suit a teenager, how to give them a say withou
 h1: Custody schedules for a teenager
 crumb: Teenager
 lede: Teenagers have practice, jobs, exams and friends to fit in, so a schedule that worked at 7 can stop working at 14. Here are four that suit ages 13 to 17, and how to give your teen a say without asking them to pick a parent.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 ## Four schedules that suit teens
 
@@ -14,15 +14,15 @@ updated: 22 December 2026
 | One main home, with [every other weekend](/custody-schedules/every-other-weekend/) and a midweek evening | 2 every 2 weeks, plus the evening | 11 nights, with the evening in between | Suits a teen whose school and friends are all near one home. |
 | A flexible plan | You decide | You decide | A regular schedule to fall back on, with changes agreed week by week. |
 
-Arizona's court guide lists equal weeks, a 5-2-2-5 and a home base among the plans for teenagers, and says that having no set plan can also work if you both agree.
+Arizona's court guide offers [alternating weeks](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-14), [a 2-2-5-5](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-13) and plans with one main home for this age. It adds that having no set plan can be an acceptable choice for a teenager.
 
 ## Week on, week off
 
-{{calendar:week-on-week-off}}
+{{calendar:week-on-week-off:4:Week on, week off}}
 
 {{printable:week-on-week-off}}
 
-Friday after school is a popular handoff day with teens, because each week then starts with a weekend. Whichever day you choose, check it against practice and work shifts first.
+The example changes over on Mondays. Arizona's guide likes a Friday start, because your teen then has a weekend to settle in. Whichever day you choose, check it against practice and work shifts first.
 
 ## Giving your teen a say
 
@@ -39,13 +39,13 @@ Then the two of you decide, and tell them together if you can.
 ## What to plan for at this age
 
 - **Driving.** Who pays for insurance and gas, whose car it is, and whether it moves between homes.
-- **Work shifts.** Ask your teen to put them on the calendar as soon as the rota comes out.
+- **Work shifts.** Ask your teen to put them on the calendar as soon as the schedule comes out.
 - **Two of the boring things.** A charger, a toothbrush and a desk in each home save a lot of late-night drives.
 - **House rules.** Curfew and screen time don't have to match, but you should each know what the other's are.
-- **Exams and college visits.** Mark them early, and agree who goes.
+- **Exams and college visits.** Mark them early, and agree on who goes.
 - **Costs.** Phones, sports and trips add up. Here's [how to split child expenses](/split-child-expenses/).
 
-Indiana's guidelines ask parents to make reasonable efforts to fit around a teen's school, activities and social life. In practice, that means some of your weekends will be spent driving to someone's birthday.
+Indiana's guidelines tell the parent with less time to make reasonable efforts to fit around a teen's school, activities and social life. It's good advice for you both, even when it means spending your Saturday driving to someone's birthday.
 
 ## When they want more time in one home
 
@@ -75,6 +75,6 @@ Listen first, without taking sides. Tell your co-parent what was said, calmly an
 
 ### Should siblings of different ages have the same schedule?
 
-Not always. Some families keep everyone together at weekends and let the older one have different weekdays. If you do, check that brothers and sisters still get regular time together.
+Not always. Some families keep everyone together on weekends and let the older one have different weekdays. If you do, check that brothers and sisters still get regular time together.
 
 See all the [custody schedules side by side](/custody-schedules/), or read about [schedules for a toddler](/custody-schedules/toddler/).

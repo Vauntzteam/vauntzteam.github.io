@@ -1,15 +1,19 @@
 title: Week On, Week Off vs 3-4-4-3: 50/50 Schedules Compared
 desc: Week on, week off has one handoff a week and 7-night gaps. A 3-4-4-3 has two and never passes 4 nights, but its weekends don't take turns. See both.
-h1: Week on, week off vs 3-4-4-3
+h1: Week on, week off vs 3-4-4-3
 crumb: Week on, week off vs 3-4-4-3
 lede: Both are 50/50. Week on, week off has one handoff a week and seven nights apart. A 3-4-4-3 has two handoffs and never more than four nights apart. Check the weekends before you choose, because only one of them takes turns.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 {{versus:week-on-week-off:3-4-4-3}}
 
 ## The two calendars
 
-{{calendar:week-on-week-off:2}}
+### Week on, week off
+
+{{calendar:week-on-week-off:2:Week on, week off}}
+
+### 3-4-4-3
 
 {{calendar:3-4-4-3:2}}
 
@@ -26,7 +30,7 @@ One of you then always has Friday night, the other always has Sunday night, and 
 ## Choose week on, week off if
 
 - your child is older and likes to settle in one place;
-- your homes are further apart, or handoffs are hard for you both;
+- your homes are farther apart, or handoffs are hard for you both;
 - you each want whole weekends;
 - seven nights apart is fine for your child, perhaps with a dinner in the middle.
 
@@ -54,7 +58,7 @@ Week on, week off, with one a week. A 3-4-4-3 has two.
 
 ### Which is better for a 5-year-old?
 
-Often the 3-4-4-3. Arizona's [court guide for parents living apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF) says three or four days away from a parent suits many children aged 3 to 5, and first offers alternating weeks from age 6.
+Often the 3-4-4-3. For ages 3 to 5, Arizona's [court guide for parents living apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF) works on three to four days away from either parent. Its plan with [alternating weeks](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-14) is for ages 6 to 18.
 
 ### Which is better for a teenager?
 

@@ -3,7 +3,7 @@ desc: Christmas 2027 is a Saturday. Five ways to share Christmas Eve, Christmas 
 h1: Christmas custody schedule for 2027
 crumb: Christmas
 lede: In 2027, Christmas Eve is a Friday and Christmas Day is a Saturday. Here are five ways to share them between two homes, with example times, and what happens if you don't plan it.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 {{planner}}
 
@@ -23,7 +23,7 @@ That's true for a 2-2-3, a 2-2-5-5, week on, week off and every other weekend. A
 | Split the day | Until 2 pm on Christmas Day | From 2 pm | You live in the same town |
 | Two Christmases | December 24 and 25 | A day you choose, such as Saturday, December 18 | One of you works that day, or the drive is long |
 
-Whichever you choose, swap it the next year, so neither of you has the quiet house twice running.
+Whichever you choose, swap it the next year, so neither of you has the quiet house two years in a row.
 
 If you split Eve and Day, set the handoff for after the presents are open and before lunch at the other home. If you split the break, look at the school calendar first: "halfway" depends on the day school lets out.
 
@@ -43,12 +43,12 @@ You can [open that 2027 in the calendar maker](/custody-calendar-maker/#s=2-2-3&
 | Utah (ages 5 to 18) | Noncustodial parent | Custodial parent | 8:30 pm on December 27 |
 | Indiana | Noncustodial parent | Custodial parent | Halfway through the break |
 
-All three swap in 2028. Under Indiana's guidelines, the parent whose half doesn't include Christmas Day has the children from noon to 9 pm that day, unless you agree something else. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81-9-302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+All three swap in 2028. Under Indiana's guidelines, the parent whose half doesn't include Christmas Day has the children from noon to 9 pm that day, unless you agree on something else. Your own order comes first. Sources: [Texas Attorney General](https://www.texasattorneygeneral.gov/child-support/families-and-parenting/parenting-time-overview/parenting-time-schedule/50-miles-apart-or-less), [Utah Code 81‑9‑302](https://le.utah.gov/xcode/Title81/Chapter9/C81-9-S302_2026050620270101.html) and the [Indiana Parenting Time Guidelines](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## Details to settle by October
 
 - **The handoff.** Name a time, a place and who drives, since there's no school to do it for you.
-- **Presents.** Agree a rough budget, who gives the big one, and whether presents can move between homes.
+- **Presents.** Agree on a rough budget, who gives the big one, and whether presents can move between homes.
 - **Santa.** If your children believe, tell the same story in both homes.
 - **A call.** Set a time for a short video call with the parent who isn't there, so nobody spends the morning waiting for it.
 - **Travel.** Share dates, flights and an address before either of you books something you can't change.
@@ -77,7 +77,7 @@ Whoever your order or plan names. In 2027, an odd year, Texas's standard order g
 
 ### What time should a Christmas handoff be?
 
-Pick a natural gap: mid-morning once the presents are open, or noon on December 26. Agree it well ahead, and avoid mealtimes in either home.
+Pick a natural gap: mid-morning once the presents are open, or noon on December 26. Settle it well ahead, and avoid mealtimes in either home.
 
 ### Can we spend Christmas together for the children?
 

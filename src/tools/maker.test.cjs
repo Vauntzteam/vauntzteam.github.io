@@ -195,3 +195,23 @@ test('what the script hides stays hidden: no style may bring it back (22 Dec 202
   const css = require('node:fs').readFileSync(path.join(__dirname, '../assets/style.css'), 'utf8');
   assert.match(css, /\[hidden\]\{display:none!important\}/);
 });
+
+test('the holiday pages have the same dates as the maker, and the weekend lists are true for every schedule that takes turns', () => {
+  const pages = python(`
+import holidays
+print(json.dumps(dict(
+  dates={y: {k: holidays.day(k, y).isoformat() for k in holidays.DAYS} for y in range(2027, 2032)},
+  groups=[[[n, f.isoformat()] for n, f in g] for g in holidays.weekend_groups(2027)])))`);
+  for (const [year, days] of Object.entries(pages.dates)) {
+    const mine = Object.fromEntries(maker.holidays('US', +year).map((h) => [h.id, iso(h.day)]));
+    for (const [id, date] of Object.entries(days)) assert.equal(mine[id] ?? mine[`${id}-${year}`], date, `${id} ${year}`);
+  }
+  const start = maker.dayOf('2027-01-04');
+  for (const shape of ['AABBAAABBAABBB', 'AABBAAAAABBBBB', 'AAAAAAABBBBBBB', 'AAAAAAAAAAABBB']) {
+    for (const turn of [0, 7]) {
+      const has = pages.groups.map((group) => new Set(group.flatMap(([, friday]) => [0, 1, 2].map((n) => maker.parentOn(maker.dayOf(friday) + n, start + turn, shape)))));
+      assert.deepEqual(has.map((s) => s.size), [1, 1], `${shape} ${turn}`);
+      assert.notDeepEqual([...has[0]], [...has[1]], `${shape} ${turn}`);
+    }
+  }
+});

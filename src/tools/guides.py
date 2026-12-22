@@ -32,6 +32,7 @@ PATTERNS = {
 # Shown on pages but not in the comparison or the printables.
 VARIANTS = {
     "every-other-weekend-midweek": dict(name="Every other weekend plus a midweek night", shape="AABAAAAAABABBB", app="custom"),
+    "3-4-4-3-saturday": dict(name="3-4-4-3 with Saturdays that take turns", shape="AABBBAAAABBBBA", app="custom"),
 }
 # The calendar maker asks for one date and counts from it, so each pattern is written from the night
 # asked about. first: the weekday first offered (0 is Sunday). weekend: it asks for B's first Friday
@@ -114,7 +115,7 @@ def legend(a="Parent A", b="Parent B"):
             f'<span class="sw b" aria-hidden="true">B</span> {b}</p>')
 
 
-def example_calendar(key, weeks=4):
+def example_calendar(key, weeks=4, name=None):
     p = PATTERNS.get(key) or VARIANTS[key]
     shape = p["shape"]
     head = "".join(f'<th scope="col"><abbr title="{DAY_NAMES[i]}">{DAYS[i]}</abbr></th>' for i in range(7))
@@ -122,7 +123,7 @@ def example_calendar(key, weeks=4):
     for w in range(weeks):
         cells = "".join(f'<td class="{shape[(w * 7 + d) % 14].lower()}">{shape[(w * 7 + d) % 14]}</td>' for d in range(7))
         rows += f'<tr><th scope="row">Week {w + 1}</th>{cells}</tr>'
-    cap = (f"{html.escape(p['name'])}: {weeks} weeks. Each square is a night, A or B is the parent your child sleeps at. "
+    cap = (f"{html.escape(name or p['name'])}: {weeks} weeks. Each square is a night, A or B is the parent your child sleeps at. "
            f"It repeats every 2 weeks.")
     return (f'<div class="calwrap">{legend()}<table class="cal"><caption>{cap}</caption>'
             f'<thead><tr><td></td>{head}</tr></thead><tbody>{rows}</tbody></table></div>')

@@ -3,7 +3,7 @@ desc: Which custody schedules suit a toddler, how long a gap two US court guides
 h1: Custody schedules for a toddler
 crumb: Toddler
 lede: For a toddler, look first at the longest stretch away from either parent. A 2-2-3 keeps it to three nights, which is why it's the 50/50 schedule many parents start with. Here's what two US court guides say by age, and how to build up to it if it's too much for now.
-updated: 22 December 2026
+updated: 23 December 2026
 ---
 ## How long a gap is right?
 
@@ -11,11 +11,13 @@ Arizona's and Indiana's courts both publish guides for parents, and both set out
 
 | Age | Arizona's guide | Indiana's guidelines |
 | --- | --- | --- |
-| Under 2 | From two or three short visits a week up to equal time, if you've both cared for your child about equally. Even then, no more than two days in a row away from either parent. | Several short visits a week. An overnight, once a week at most, only with a parent who has already been doing regular care. |
-| 2 to 3 | Ideally no more than three days away from either parent on a regular schedule. Up to a week is fine for something like a vacation. | Longer days at alternate weekends and a midweek visit, with overnights added as the child gets used to them. |
-| 3 to 5 | Three or four days suits many children. Five can be hard for some. | From age 3, the standard schedule with alternate weekends. |
+| Under 2 | From a few short visits a week up to equal time. Its equal-time plan keeps to two days in a row away from either parent, and needs the two of you to talk easily. | To 18 months: three short visits a week, plus one overnight at most, and only with a parent who has already been doing regular care. |
+| 2 to 3 | Ideally no more than three days away from either parent on a regular schedule. Now and then it can be longer, up to a week. | From 19 months: Saturday and Sunday for 10 hours each, every other weekend, and three hours midweek. Overnights where they suit the child. |
+| 3 to 5 | Three to four days. It has a plan with five days too, and warns that five may be too long for some. | Friday evening to Sunday evening, every other weekend, and one evening a week. |
 
-Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF) and the [Indiana Parenting Time Guidelines, section II](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+Indiana's guidelines add that, where you can manage it, a very young child shouldn't go more than two days without seeing the parent they don't live with.
+
+Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF), [Arizona's sample plans](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans) and the [Indiana Parenting Time Guidelines, section II](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
 ## Which schedules keep the gap short
 
@@ -44,7 +46,7 @@ Stay on each step until your child settles easily, and write down when you'll lo
 
 ## Making it work for a toddler
 
-- **Keep the day the same.** Agree nap time, bedtime and what happens in between, and use the same words for things in both homes.
+- **Keep the day the same.** Agree on nap time, bedtime and what happens in between, and use the same words for things in both homes.
 - **Let one comfort toy travel,** and buy a spare before you need it.
 - **Hand off at daycare when you can.** One of you drops off and the other picks up, so your child doesn't have a goodbye on the doorstep.
 - **Keep goodbyes short and cheerful.** Tears at a handoff are common at this age and usually pass soon after.
@@ -79,6 +81,6 @@ The guides differ. Indiana's keeps overnights before age 3 mainly for a parent w
 
 ### What schedule suits a 4- or 5-year-old?
 
-A 2-2-3 or 3-4-4-3 keeps gaps to three or four nights, which Arizona's guide says suits many children this age. A 2-2-5-5 has gaps of five nights, which it says can be hard for some.
+A 2-2-3 or 3-4-4-3 keeps gaps to three or four nights, in line with what Arizona's guide suggests between 3 and 5. A 2-2-5-5 has gaps of five nights, which it says may be too long for some children.
 
 See all the [custody schedules side by side](/custody-schedules/), or read about [schedules for a teenager](/custody-schedules/teenager/).
