@@ -123,7 +123,7 @@ h1,.doc h2,.doc h3{text-wrap:balance}
 .cal abbr,.month abbr{text-decoration:none}
 .plink a,.cta .btn{font-weight:800}
 .plink{background:var(--card);border:1.5px dashed var(--line2);border-radius:16px;padding:10px 16px}
-.plink a{display:inline-flex;align-items:center;min-height:44px}
+.plink a{display:inline-block;padding:9px 0}  /* not flex: that drops the spaces around a schedule's name */
 .cta{margin:14px 0 4px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none}
 .btn:hover{background:#3a3c70;color:#fff}
