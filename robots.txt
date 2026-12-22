@@ -5,3 +5,4 @@ Disallow: /CLAUDE.md
 Disallow: /README.md
 
 Sitemap: https://vauntzteam.github.io/sitemap.xml
+Sitemap: https://vauntzteam.github.io/sitemap-pages.xml

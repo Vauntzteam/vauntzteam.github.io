@@ -15,7 +15,7 @@ import maker
 ROOT = Path(__file__).resolve().parent.parent          # src/
 OUT = ROOT.parent                                       # repo root (published)
 GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".nojekyll", "assets", "calm",
-             "custody-schedules", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "robots.txt", "sitemap.xml"]
+             "custody-schedules", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "robots.txt", "sitemap.xml", "sitemap-pages.xml"]
 # The site's address, for canonical links, the sitemap and link previews. If the site moves to its own
 # domain, change it here (GitHub Pages then redirects the old github.io addresses to the new domain).
 SITE = "https://vauntzteam.github.io"
@@ -32,6 +32,9 @@ EMAIL = "vauntz.team@gmail.com"
 # The public app on Google Play (founder, 14 Dec 2026: production access granted). Merge this at
 # go-live, once Google has published the app, so the link never opens an empty Play page.
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.evenstep.app"
+# Proves to Pinterest that the site is ours (claimed 22 Dec 2026 from the Evenstep Pinterest account). It's a
+# public code, not a secret: it loads nothing and tracks no one. Pinterest checks it again, so it stays.
+PINTEREST_CLAIM = "3b8e79f9e5a03e42d73f91dd5a3579f9"
 
 
 def play_url(page):
@@ -178,7 +181,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
                f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                f'<meta property="og:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n'
                f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image:alt" content="{e(title if page != "home" else full)}, from Evenstep">\n')
-    verify = "".join(f'<meta name="google-site-verification" content="{code}">\n' for code in GOOGLE_SITE_VERIFICATION) if page == "home" else ""
+    verify = "".join(f'<meta name="google-site-verification" content="{code}">\n' for code in GOOGLE_SITE_VERIFICATION) + f'<meta name="p:domain_verify" content="{PINTEREST_CLAIM}">\n' if page == "home" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -614,7 +617,10 @@ def main():
     entries += build_maker() + guide_entries
     og_image(OUT / "assets" / "og" / "evenstep.png", "One calm place for two homes.", "AABBAAABBAABBB")
     og_image(OUT / "assets" / "og" / "calm.png", "12 calm texts for co-parents")
-    (OUT / "sitemap.xml").write_text(sitemap(entries))
+    # The same list under two names: Search Console can stay stuck on "Couldn't fetch" for a github.io sitemap
+    # that is fine, and a new name is the usual way past it (22 Dec 2026).
+    for name in ("sitemap.xml", "sitemap-pages.xml"):
+        (OUT / name).write_text(sitemap(entries))
     (OUT / "robots.txt").write_text(guides.robots(SITE))
     built = [p for n in GENERATED + list(PAGES) for p in ([OUT / n] if (OUT / n).is_file() else (OUT / n).rglob("*")) if p.is_file()]
     left = [str(p.relative_to(OUT)) for p in built if p.suffix == ".html" if re.search(r"\[(?!Name\])[^\]]*\]", re.sub(r"<[^>]+>", "", p.read_text()))]  # "[Name]" on /calm/ is intentional
