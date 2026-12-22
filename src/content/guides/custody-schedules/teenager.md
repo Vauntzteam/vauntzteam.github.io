@@ -1,0 +1,80 @@
+title: Custody Schedule for a Teenager: 4 That Suit Ages 13 to 17
+desc: Four custody schedules that suit a teenager, how to give them a say without making them choose, and what two US court guides advise.
+h1: Custody schedules for a teenager
+crumb: Teenager
+lede: Teenagers have practice, jobs, exams and friends to fit in, so a schedule that worked at 7 can stop working at 14. Here are four that suit ages 13 to 17, and how to give your teen a say without asking them to pick a parent.
+updated: 22 December 2026
+---
+## Four schedules that suit teens
+
+| Schedule | Handoffs | Longest time away from a parent | Good to know |
+| --- | --- | --- | --- |
+| [Week on, week off](/custody-schedules/week-on-week-off/) | 1 a week | 7 nights | Time to settle in. Add a midweek dinner if a week feels long. |
+| [2-2-5-5](/custody-schedules/2-2-5-5/) | 4 every 2 weeks | 5 nights | The same weekdays in the same home, which helps with practice and work shifts. |
+| One main home, with [every other weekend](/custody-schedules/every-other-weekend/) and a midweek evening | 2 every 2 weeks, plus the evening | 11 nights, with the evening in between | Suits a teen whose school and friends are all near one home. |
+| A flexible plan | You decide | You decide | A regular schedule to fall back on, with changes agreed week by week. |
+
+Arizona's court guide lists equal weeks, a 5-2-2-5 and a home base among the plans for teenagers, and says that having no set plan can also work if you both agree.
+
+## Week on, week off
+
+{{calendar:week-on-week-off}}
+
+{{printable:week-on-week-off}}
+
+Friday after school is a popular handoff day with teens, because each week then starts with a weekend. Whichever day you choose, check it against practice and work shifts first.
+
+## Giving your teen a say
+
+Arizona's guide says to let teens tell you what they think, and that the final decision is still yours as parents. Indiana's guidelines warn against making a teen the tie-breaker when the two of you disagree.
+
+So ask about their week, and leave the two of you out of the question:
+
+- "Which nights do you need to be close to school?"
+- "What gets left at the wrong house most often?"
+- "Is there a day you'd like to keep the same every week?"
+
+Then the two of you decide, and tell them together if you can.
+
+## What to plan for at this age
+
+- **Driving.** Who pays for insurance and gas, whose car it is, and whether it moves between homes.
+- **Work shifts.** Ask your teen to put them on the calendar as soon as the rota comes out.
+- **Two of the boring things.** A charger, a toothbrush and a desk in each home save a lot of late-night drives.
+- **House rules.** Curfew and screen time don't have to match, but you should each know what the other's are.
+- **Exams and college visits.** Mark them early, and agree who goes.
+- **Costs.** Phones, sports and trips add up. Here's [how to split child expenses](/split-child-expenses/).
+
+Indiana's guidelines ask parents to make reasonable efforts to fit around a teen's school, activities and social life. In practice, that means some of your weekends will be spent driving to someone's birthday.
+
+## When they want more time in one home
+
+It happens, and it often has more to do with a commute or a friend group than with either of you. Ask what would make the difference, try it for a month, and set a date to talk again. If your schedule is in a court order, a lasting change may need the court's approval, depending on where you live.
+
+Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF) and the [Indiana Parenting Time Guidelines, section II](https://rules.incourts.gov/Content/parenting/section2/current.htm).
+
+## Keep the plan where you can both see it
+
+Evenstep, a co-parenting app, has alternate weeks and the 2-2-5-5 built in, or you can set your own rotation. When practice moves, ask to swap the day and your co-parent approves or declines in the app, so your teen doesn't end up carrying messages between you.
+
+{{play}}
+
+## Questions
+
+### What is the best custody schedule for a 14-year-old?
+
+Many families choose week on, week off, because it has the fewest moves of the 50/50 schedules. If your teen has fixed practice days, a 2-2-5-5 keeps the weekdays the same.
+
+### At what age can a child decide which parent to live with?
+
+It depends on where you live. In many places a court may listen to what an older teen wants, and the decision still rests with the parents or the court. A local family lawyer can tell you the rule for your state or country.
+
+### What if my teenager doesn't want to go?
+
+Listen first, without taking sides. Tell your co-parent what was said, calmly and in writing, and keep to your order while you work on it. If it carries on, get help early from a family mediator, a counselor or a lawyer.
+
+### Should siblings of different ages have the same schedule?
+
+Not always. Some families keep everyone together at weekends and let the older one have different weekdays. If you do, check that brothers and sisters still get regular time together.
+
+See all the [custody schedules side by side](/custody-schedules/), or read about [schedules for a toddler](/custody-schedules/toddler/).
