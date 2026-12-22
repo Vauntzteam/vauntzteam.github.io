@@ -8,6 +8,7 @@
   --f:"Nunito",ui-rounded,"SF Pro Rounded","SF Pro Text",-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--f);overflow-wrap:anywhere}
 .wrap{max-width:44rem;margin:0 auto;padding:0 16px}
