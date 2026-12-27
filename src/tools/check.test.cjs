@@ -195,6 +195,35 @@ test('a calendar record or an expense report is called what it is: those aren’
   await is(pdf('(Expense report March)'), 'not-a-record');
 });
 
+test('packed details open whatever byte they end with (founder’s own record, 27 Dec 2026)', async () => {
+  // Squeezed data can end in the same byte as a line break. Taking that byte off as if it were one broke about
+  // one file in a hundred: a real record was answered with "We don’t know this file".
+  const ends = new Set(), missed = [];
+  for (let i = 0; i < 1500; i++) {
+    const z = zlib.deflateSync(Buffer.from(`1 0 << /Title (Message record 2026-09-27 to 2026-12-27) /Pad (${i.toString(36)}) >>`));
+    ends.add(z[z.length - 1]);
+    for (const length of [`/Length ${z.length}`, '/Length 9 0 R', '']) for (const eol of ['\n', '\r\n', '\r', '']) {
+      const file = join(Buffer.from(`%PDF-1.7\n2 0 obj\n<<\n/Filter /FlateDecode\n/Type /ObjStm\n/N 1\n/First 4\n${length}\n>>\nstream\n`), z, Buffer.from(`${eol}endstream\nendobj\n\nstartxref\n9\n%%EOF`));
+      const { result } = await page.check(file, keys);
+      if (result !== 'no-seal') missed.push([i, z[z.length - 1], length, JSON.stringify(eol)].join(' '));
+    }
+  }
+  assert.ok(ends.has(10) && ends.has(13), 'both line-break bytes came up');
+  assert.deepEqual(missed.slice(0, 5), [], `${missed.length} missed`);
+});
+
+test('a PDF with no title is named by its file name, as the app writes it; a seal’s trace still decides first', async () => {
+  const blank = bytes('%PDF-1.7\n1 0 obj << /Producer (iOS Quartz PDFContext) >> endobj\n%%EOF');
+  const named = async (name, file = blank) => (await page.check(file, keys, name)).result;
+  assert.equal(await named('Message record 2026-09-27 to 2026-12-27.pdf'), 'no-seal');
+  assert.equal(await named('Message_record_2026-09-27_to_2026-12-27 (1).pdf'), 'no-seal');
+  assert.equal(await named('Calendar record 2026-09-27 to 2026-12-27.pdf'), 'calendar-record');
+  assert.equal(await named('holiday photos.pdf'), 'not-a-record');
+  assert.equal(await named('Message record 2026-09-27 to 2026-12-27.pdf', bytes('PK\u0003\u0004 a zip')), 'not-a-record', 'not a PDF at all');
+  assert.equal(await named('Calendar record 2026-09-27 to 2026-12-27.pdf', read('older-no-seal.pdf')), 'no-seal', 'the title inside goes before the name');
+  assert.equal(await named('Calendar record 2026-09-27 to 2026-12-27.pdf', join(sealed, bytes('x'))), 'changed');
+});
+
 test('a packed list that opens into far too much is refused, not opened', async () => {
   const known = { mykey123: { x, y } };
   await is(forge({ list: JSON.stringify({ messages: [], pad: 'a'.repeat(70 * 1024 * 1024) }), signer: mine, id: 'mykey123' }), 'changed', 'over the limit', known);
