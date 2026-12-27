@@ -191,6 +191,8 @@ test('a calendar record or an expense report is called what it is: those aren’
   assert.match(script, /'calendar-record': \['This looks like an Evenstep calendar record', \[/);
   assert.match(script, /'expense-report': \['This looks like an Evenstep expense report', \[/);
   assert.doesNotMatch(script, /aren’t sealed/);
+  assert.match(script, /'no-seal': \['This looks like an Evenstep message record', \[\n\s+'It has no seal, so this page can’t tell you if it’s been changed\. That’s normal for records saved before version 0\.5\.2\./);
+  assert.match(script, /A seal can also go missing if the file is edited/, 'whoever checks a newer record must still read this');
   await is(pdf('(Calendar record keeping for beginners)'), 'not-a-record', 'somebody else’s title');
   await is(pdf('(Expense report March)'), 'not-a-record');
 });
