@@ -39,6 +39,7 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
 | Blocks | That you blocked your co-parent's messages, and when. Their new messages are kept but hidden from you until you unblock (or you choose to include them in a message record you save), and while you block, the app doesn't mark their messages as viewed. | You | Only you (your co-parent isn't told) |
 | Subscription | Plan, status, renewal dates, store transaction ID (never card numbers) | Apple or Google, through RevenueCat | Both parents see whether the family has Plus |
+| Country and phone details, for subscriptions | The country one of your family's phones last connected from (RevenueCat works it out from the IP address, then drops the address), that phone's system (Android or iPhone) and its version, the app version, and when your family's app first and last connected to RevenueCat | The app's connection to RevenueCat, which runs our subscriptions | Not shown |
 | Device | Notification token, which alerts the phone gets (Calendar, Money, Messages, Event reminders and, on Android, Offers) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
 | Offer to come back | Whether your family came back to Plus after its plan had been over for 30 days or more (which uses its one-time offer), when, and when the plan had ended; which parents were sent the offer alert, and when | Our server, from your family's subscription status | The record isn't shown. While your family can have the offer, the app shows it to both parents on Android phones |
 | Support emails | What you send us. Bug-report drafts include the app version, screen, theme and mode. A message report includes who sent the message, its text, when it was sent and its ID. | You | Not shown |
@@ -49,7 +50,7 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 
 Receipt photos may show names, addresses or the last digits of a card, so crop them if you wish. We delete them about 3 months after they're added (section 11).
 
-**We don't collect:** your location, your contacts, advertising IDs, payment card numbers, call audio or message attachments. The app contains no analytics or advertising tools, and we don't use crash reporting. Our website has no cookies, analytics or ads. A record you check on our website's [Check a message record](/check/) page is read in your browser and never sent to us.
+**We don't collect:** your location (apart from the country in the table above), your contacts, advertising IDs, payment card numbers, call audio or message attachments. The app contains no analytics or advertising tools, and we don't use crash reporting. Our website has no cookies, analytics or ads. A record you check on our website's [Check a message record](/check/) page is read in your browser and never sent to us.
 
 **Kept only on your phone (we never receive it):**
 
@@ -121,7 +122,7 @@ If a message you send may mean you're thinking of harming yourself, the same che
 | Supabase | Database, sign-in and file storage | European Union (Frankfurt, Germany) |
 | Expo | Relays push notifications | United States |
 | Google (Firebase Cloud Messaging) and Apple (Push Notification service) | Deliver notifications to phones | United States |
-| RevenueCat | Tracks subscription status | United States |
+| RevenueCat | Tracks subscription status, and keeps the country and phone details in section 4 | United States |
 | Google (Gmail) | Our support inbox; sends sign-in emails and early-access invites | United States |
 | Google (Forms and Sheets) | Holds early-access sign-ups | United States |
 | Apple (TestFlight) and Google (Play testing) | Receive testers' email addresses to send test invites | United States |
