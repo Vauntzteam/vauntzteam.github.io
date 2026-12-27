@@ -18,6 +18,8 @@ const sealed = read('sealed.pdf');
 const latin = (b) => Buffer.from(b).toString('latin1');
 const bytes = (s) => new Uint8Array(Buffer.from(s, 'latin1'));
 const join = (...parts) => new Uint8Array(Buffer.concat(parts.map((p) => Buffer.from(p))));
+/** Without the marks that only keep words on a line, or a name to its own direction. */
+const plain = (s) => s.replace(/\u00a0/g, ' ').replace(/[\u2068\u2069]/g, '');
 const is = async (file, result, why, known = keys) => assert.equal((await page.check(file, known)).result, result, why);
 /** The parts of a sealed file. */
 const text = latin(sealed);
@@ -30,19 +32,18 @@ test('the original passes, and gives the server’s own copy of the messages', a
   assert.equal(got.timeZone, 'Asia/Singapore');
   assert.deepEqual({ ...got.statement, data: 0, file: 0 }, { v: 1, kind: 'messages', data: 0, file: 0, count: 9, sealed: '2026-12-27T08:00:09.000Z', key: key.id });
   const when = page.clock(got.timeZone);
-  assert.deepEqual(page.factsOf(got.data, when).map((s) => s.replace(/\u00a0/g, ' ')), [
-    'Parents: Ana and Ben',
-    'All messages up to 27 December 2026',
+  assert.deepEqual(page.factsOf(got.data, when).map(plain), [
+    'Parents: Ana (Parent A) and Ben (Parent B)',
+    'All messages up to 27 December 2026, 4:00 pm',
     'Saved by Ana, as our server had it on Sun, 27 Dec 2026, 4:00 pm',
-    'Times are Singapore time (Asia/Singapore): when our server received each message.',
-    'Ben’s messages sent after Sun, 20 Dec 2026, 11:00 am were hidden in the app by Ana’s block. They’re included here, marked “Hidden by the block”.',
+    'Times are Singapore time (Asia/Singapore, UTC+8): when our server received each message.',
+    'Ben’s written messages sent after Sun, 20 Dec 2026, 11:00 am were hidden in the app by Ana’s block. They’re included here, marked “Hidden by the block”.',
   ]);
-  const plain = (s) => s.replace(/\u00a0/g, ' ');
   const line = (n) => { const m = got.data.messages[n - 1]; return [page.metaOf(got.data, m, when), page.wordsOf(got.data, m), page.questionOf(got.data, m, when)].map(plain); };
   assert.deepEqual(line(1), ['Ana · Sent 9:12 am · Viewed by Ben 9:17 am', 'Can we swap Saturday?', '']);
   assert.equal(line(3)[1], 'Übergabe um 17 Uhr, 明天三点见, مرحبا، هل يمكننا التبديل؟');
   assert.equal(line(4)[1], 'Proposed a recurring expense: Piano lessons, SGD 80.00 every month, 1 Dec 2026 to 1 Nov 2027.');
-  assert.equal(line(5)[1], 'Approved a recurring expense: Piano lessons, SGD 80.00 every month, 1 Dec 2026 to 1 Nov 2027.');
+  assert.equal(line(5)[1], 'Approved the recurring expense: Piano lessons, SGD 80.00 every month.');
   assert.equal(line(6)[2], 'Needs an answer by Fri, 4 Dec 2026, 9:00 am · Answered by Ben Thu, 3 Dec 2026, 10:30 am (message 7)');
   assert.equal(line(7)[2], 'Answer to message 6');
   assert.deepEqual(line(9), ['Ben · Sent 10:00 am · Hidden by the block', 'Sent while blocked', '']);
@@ -52,7 +53,7 @@ test('a record that left blocked messages out says so, so a gap can’t hide beh
   const got = await page.check(read('sealed-without-hidden.pdf'), keys);
   assert.equal(got.result, 'unchanged');
   assert.equal(got.data.count, 8);
-  assert.match(page.factsOf(got.data, page.clock(got.timeZone)).at(-1), /^Not everything is here: Ben’s messages sent after .* were left out, because Ana blocked them in the app\.$/);
+  assert.match(plain(page.factsOf(got.data, page.clock(got.timeZone)).at(-1)), /^Not everything is here: Ben’s written messages sent after .* were left out, because Ana blocked them in the app\.$/);
 });
 
 test('one changed byte, anywhere in the file, and it doesn’t pass', async () => {
@@ -111,9 +112,10 @@ const LIST = JSON.stringify({ v: 1, kind: 'messages', asOf: '2027-01-02T00:00:00
 
 test('a forged list or the wrong key: nothing signed by anyone else passes, whatever key it names', async () => {
   await is(forge({ list: LIST, signer: mine, id: 'mykey123' }), 'unchanged', 'the forger’s own check would pass', { mykey123: { x, y } });
-  await is(forge({ list: LIST, signer: mine, id: 'mykey123' }), 'changed', 'a key that isn’t ours');
+  await is(forge({ list: LIST, signer: mine, id: 'mykey123' }), 'unknown-seal', 'a key that isn’t ours, or one this page doesn’t have yet');
+  await is(sealed, 'unknown-seal', 'a genuine file on a page without its key isn’t called edited', {});
   await is(forge({ list: LIST, signer: mine, id: key.id }), 'changed', 'our key’s name on someone else’s seal');
-  for (const id of ['__proto__', 'constructor', 'toString', '', null, 7]) await is(forge({ list: LIST, signer: mine, id }), 'changed', String(id));
+  for (const id of ['__proto__', 'constructor', 'toString', '', null, 7]) await is(forge({ list: LIST, signer: mine, id }), 'unknown-seal', String(id));
   // The real seal and file, with the list inside swapped for another packed one.
   const swapped = join(sealed.subarray(0, dataFrom), zlib.deflateSync(Buffer.from(LIST)), sealed.subarray(dataFrom + dataLength));
   await is(swapped, 'changed');
@@ -123,14 +125,38 @@ test('even a file signed with our key passes only when its list is whole and of 
   const known = { mykey123: { x, y } };
   const file = (statement, list = LIST) => forge({ list, signer: mine, id: 'mykey123', statement });
   await is(file({ count: 2 }), 'changed', 'a wrong count', known);
-  await is(file({ v: 2 }), 'changed', 'a later version', known);
-  await is(file({ kind: 'calendar' }), 'changed', 'another kind', known);
+  await is(file({ v: 2 }), 'unknown-seal', 'a later version', known);
+  await is(file({ kind: 'calendar' }), 'unknown-seal', 'another kind', known);
   await is(file({ data: createHash('sha256').update('x').digest('base64url') }), 'changed', 'another list’s fingerprint', known);
   await is(file({}, LIST.replace('"kind":"messages"', '"kind":"calendar"')), 'changed', 'a list of another kind', known);
 });
 
+test('nothing in the list can mislead about whose, when or how much', () => {
+  const data = (more) => ({ ...JSON.parse(LIST), parents: [{ side: 'A', name: 'Ana', left: null }, { side: 'B', name: 'Ben', left: null }], ...more });
+  const facts = (d, zone = 'Asia/Singapore') => page.factsOf(d, page.clock(zone)).map(plain);
+  // A record cut in the middle of a day says so, to the second.
+  assert.equal(facts(data({ from: '2026-12-03T01:00:00.124Z', to: '2026-12-05T11:59:00.000Z', asOf: '2027-01-02T00:00:00.000Z' }))[1], 'Only messages from 3 December 2026, 9:00:00 am up to 5 December 2026, 7:59 pm');
+  assert.equal(facts(data({ from: '2026-12-02T16:00:00.000Z', to: '2026-12-05T16:00:00.000Z' }))[1], 'Only messages from 3 December 2026, 12:00 am up to 6 December 2026, 12:00 am');
+  // A zone whose name says the opposite of what it is ("Etc/GMT+8" is 8 hours behind), a half-hour one, and one that isn't.
+  assert.match(facts(data(), 'Etc/GMT+8')[3], /^Times are UTC−8: /);
+  assert.match(facts(data(), 'Asia/Kolkata')[3], /^Times are Kolkata time \(Asia\/Kolkata, UTC\+5:30\): /);
+  for (const zone of ['UTC', 'Not/AZone']) assert.match(facts(data(), zone)[3], /^Times are UTC: /);
+  // Two parents with one name, however it's typed.
+  for (const name of ['Ana', ' ANA', 'Ａｎａ', 'A.n.a']) {
+    const twins = data({ parents: [{ side: 'A', name: 'Ana', left: null }, { side: 'B', name, left: null }] });
+    assert.equal(plain(page.nameOf(twins, 'A')), 'Ana (Parent A)');
+    assert.match(plain(page.nameOf(twins, 'B')), / \(Parent B\)$/);
+  }
+  // A name can't turn the rest of its line around, or start a new one.
+  const tricky = page.nameOf(data({ parents: [{ side: 'A', name: 'Ana\u202e\u2069\nBen', left: null }] }), 'A');
+  assert.doesNotMatch(tricky.slice(1, -1), /[\u202a-\u202e\u2066-\u2069\n]/);
+  // A block on an earlier co-parent isn't pinned on the one who joined since.
+  assert.match(facts(data({ block: { by: 'A', of: 'former', since: '2026-12-01T00:00:00.000Z', included: false } }))[4], /^Not everything is here: Former member’s written messages/);
+});
+
 test('without a seal: an older record is told from a file that isn’t one', async () => {
   await is(read('older-no-seal.pdf'), 'no-seal');
+  await is(bytes('%PDF-1.4\n1 0 obj << /F (message-record.json) >> endobj\n%%EOF'), 'no-seal', 'a sealed file saved again by another app, with no title');
   await is(bytes('%PDF-1.4\n1 0 obj << /Title (Expense report 2026-12-01) >> endobj\n%%EOF'), 'not-a-record');
   await is(new Uint8Array(readFileSync(path.join(__dirname, '../assets/pdf/2027-blank-custody-calendar.pdf'))), 'not-a-record');
   await is(bytes('hello'), 'not-a-record');

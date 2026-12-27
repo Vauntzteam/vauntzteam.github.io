@@ -60,7 +60,7 @@ It was saved with an older version of the app, or our server couldn't be reached
 
 ### What does Evenstep see when I save a message record?
 
-For a moment, our server sees that you're saving one: it gets two short codes that stand for the file, the dates you chose and whether you included messages your block hides, but never the PDF. It keeps nothing about it. Our hosting provider's security logs may show that the request was made, for 7 days. Your co-parent isn't told. Section 16 of our [Privacy Policy](/privacy/) says more.
+For a moment, our server sees that you're saving one: it gets two short codes that stand for the file, the dates you chose and whether you included messages your block hides, but never the PDF. It keeps nothing about it. Our hosting provider's security logs may show that the request was made, and the dates it covered, for 7 days. Your co-parent isn't told. Section 16 of our [Privacy Policy](/privacy/) says more.
 
 ### Can I avoid reading heated messages straight away?
 

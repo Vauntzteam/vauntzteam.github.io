@@ -60,10 +60,13 @@
   }
   function parse(bytes) { try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch (e) { return null; } }
 
-  /** A record's own title, in a PDF without a seal. Phones write it in the file's details, which may be packed. */
+  /**
+   * Whether a PDF without a seal is a record all the same: by its title, or by the data file only a sealed one has
+   * (another app saved it again, and the seal went). Both sit in the file's details, which may be packed.
+   */
   function titled(bytes) {
     var text = latin(bytes), wide = 'Message record '.split('').map(function (c) { return '00' + c.charCodeAt(0).toString(16); }).join('');
-    function has(t) { return /Message record \d{4}-\d\d-\d\d to /.test(t) || t.toLowerCase().indexOf(wide) >= 0 || /M\0e\0s\0s\0a\0g\0e\0 \0r\0e\0c\0o\0r\0d\0 /.test(t); }
+    function has(t) { return t.indexOf('message-record.json') >= 0 || /Message record \d{4}-\d\d-\d\d to /.test(t) || t.toLowerCase().indexOf(wide) >= 0 || /M\0e\0s\0s\0a\0g\0e\0 \0r\0e\0c\0o\0r\0d\0 /.test(t); }
     if (has(text)) return Promise.resolve(true);
     var packed = [], find = /\/ObjStm\b/g, m;
     while ((m = find.exec(text)) && packed.length < 400) {
@@ -81,7 +84,8 @@
 
   /**
    * What a file is: { result: 'unchanged', statement, data, timeZone }, or { result } of 'changed' (a seal, but
-   * not this file's, or not ours), 'no-seal' (a record without one) or 'not-a-record'.
+   * not this file's), 'unknown-seal' (made with a key this page doesn't have, or in a later way), 'no-seal' (a
+   * record without one) or 'not-a-record'.
    * `keys`: { id: { x, y } }, every public key we've ever signed with.
    */
   function check(bytes, keys) {
@@ -98,7 +102,7 @@
     var text = fromBase64url(m[4]), signature = fromBase64url(m[5]), statement = text && parse(text);
     if (!statement || !signature || signature.length !== 64 || !smallS(signature)) return Promise.resolve(changed);
     var key = Object.prototype.hasOwnProperty.call(keys, statement.key) ? keys[statement.key] : null;
-    if (!key || statement.v !== 1 || statement.kind !== 'messages') return Promise.resolve(changed);
+    if (!key || statement.v !== 1 || statement.kind !== 'messages') return Promise.resolve({ result: 'unknown-seal' });
     var sealed = bytes.subarray(0, bytes.length - (SEAL.length + m[4].length + 1 + m[5].length + 1));
     var from = +m[1], length = +m[2];
     var signing = { name: 'ECDSA', namedCurve: 'P-256' };
@@ -117,10 +121,17 @@
   }
 
   // ---------- words ----------
-  /** "Ana", "Parent B", or "Former member" for a parent who left (and for an earlier co-parent). */
-  function nameOf(data, side) {
+  /** A name or a title inside a sentence: kept to its own direction, with nothing in it that could turn the rest around. */
+  function inline(text) { return '\u2068' + String(text).replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, ' ') + '\u2069'; }
+  function alike(a, b) { function plain(t) { return t.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); } return plain(a) === plain(b); }
+  /** "Ana", "Parent B", or "Former member" for a parent who left (and for an earlier co-parent). Two parents with one name are told apart. */
+  function nameOf(data, side, always) {
     var p = data.parents.filter(function (x) { return x.side === side; })[0];
-    return !p || p.left ? 'Former member' : p.name || 'Parent ' + side;
+    if (!p || p.left) return 'Former member';
+    if (!p.name) return 'Parent ' + side;
+    var names = data.parents.filter(function (x) { return x.name && !x.left; });
+    var same = names.length === 2 && alike(names[0].name, names[1].name);
+    return inline(p.name) + (always || same ? ' (Parent ' + side + ')' : '');
   }
   /** How moments read, in the time zone the PDF names (the browser's own if it doesn't know that one). */
   function clock(timeZone) {
@@ -132,21 +143,36 @@
     var plain = make({ hour: 'numeric', minute: '2-digit', hour12: true });
     // "9:12 am" stays on one line.
     var time = function (at) { return plain(at).replace(/\s(?=[ap]m$)/, '\u00a0'); };
-    var place = zone.indexOf('/') > 0 && !/^Etc\//.test(zone) ? zone.split('/').pop().replace(/_/g, ' ') + ' time (' + zone + ')' : zone.replace(/^Etc\//, '');
-    return { day: day, date: date, time: time, stamp: function (at) { return day(at) + ', ' + time(at); }, zone: place };
+    var seconds = make({ hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    /** The zone with how far it is from UTC at that moment: a name alone can mislead ("Etc/GMT+8" is 8 hours behind). */
+    function zoneAt(at) {
+      var moment = Math.floor(Date.parse(at) / 60000) * 60000, there = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date(moment)).forEach(function (x) { there[x.type] = +x.value; });
+      var ahead = Math.round((Date.UTC(there.year, there.month - 1, there.day, there.hour, there.minute) - moment) / 60000), size = Math.abs(ahead);
+      var off = 'UTC' + (ahead ? (ahead < 0 ? '\u2212' : '+') + Math.floor(size / 60) + (size % 60 ? ':' + (size % 60 < 10 ? '0' : '') + size % 60 : '') : '');
+      return zone.indexOf('/') > 0 && !/^Etc\//.test(zone) ? zone.split('/').pop().replace(/_/g, ' ') + ' time (' + zone + ', ' + off + ')' : off;
+    }
+    return {
+      day: day, date: date, time: time, zoneAt: zoneAt,
+      stamp: function (at) { return day(at) + ', ' + time(at); },
+      /** To the second when it isn't a whole minute, so a cut inside a day can't pass for a whole one. */
+      exact: function (at) { return date(at) + ', ' + (Date.parse(at) % 60000 ? seconds(at).replace(/\s(?=[ap]m$)/, '\u00a0') : time(at)); }
+    };
   }
   function money(data, cents) { return (data.currency ? data.currency + ' ' : '') + (cents / 100).toFixed(2); }
   /** A plain day such as 2026-12-01, which has no time zone. */
   function plainDay(day) { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(day + 'T00:00:00Z')); }
-  var DECIDED = { approved: 'Approved a recurring expense', declined: 'Declined a recurring expense', withdrawn: 'Withdrew a recurring expense', stopped: 'Stopped a recurring expense', skipped: 'Skipped a recurring payment', brought_back: 'Brought back a recurring payment' };
-  /** A message's words; for a line about a recurring expense, the facts it's made of. */
+  var DECIDED = { approved: 'Approved the recurring expense', declined: 'Declined the recurring expense', withdrawn: 'Withdrew the recurring expense', stopped: 'Stopped the recurring expense', skipped: 'Skipped the recurring payment', brought_back: 'Brought back the recurring payment' };
+  /** A message's words; for a line about a recurring expense, its facts in the words the PDF uses. */
   function wordsOf(data, m) {
     if (m.kind === 'text') return m.text || '';
-    var r = m.rule, what = r ? ': ' + r.what + ', ' + money(data, r.cents) + (r.every === 'weekly' ? ' every week' : ' every month') + ', ' + plainDay(r.first) + ' to ' + plainDay(r.until) : '';
-    if (m.kind === 'recurring_card') return 'Proposed a recurring expense' + what + '.';
+    var r = m.rule, every = r && (r.every === 'weekly' ? 'every ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' }).format(new Date(r.first + 'T00:00:00Z')) : 'every month');
+    var what = r ? ': ' + inline(r.what) + ', ' + money(data, r.cents) + ' ' + every : '';
+    if (m.kind === 'recurring_card') return 'Proposed a recurring expense' + what + (r ? ', ' + plainDay(r.first) + ' to ' + plainDay(r.until) : '') + '.';
     var text = (DECIDED[m.decision] || 'Changed a recurring expense');
-    if (m.decision === 'skipped' || m.decision === 'brought_back') return text + (/^\d{4}-\d\d-\d\d$/.test(m.text || '') ? ' due ' + plainDay(m.text) : '') + (r ? ': ' + r.what + ', ' + money(data, r.cents) : '') + '.';
-    return text + what + '.' + (m.decision === 'declined' && m.text ? ' Reason: ' + m.text : '');
+    if (m.decision === 'skipped' || m.decision === 'brought_back') return text + (/^\d{4}-\d\d-\d\d$/.test(m.text || '') ? ' due ' + plainDay(m.text) : '') + (r ? ': ' + inline(r.what) + ', ' + money(data, r.cents) : '') + '.';
+    return text + what + '.' + (m.decision === 'declined' && m.text ? ' Reason: ' + m.text : '') + (m.decision === 'stopped' ? ' No new payments will be added.' : '');
   }
   function metaOf(data, m, when) {
     var viewed = m.hidden ? 'Hidden by the block' : m.viewed ? 'Viewed by ' + nameOf(data, m.viewed.by) + ' ' + (when.day(m.viewed.at) === when.day(m.sent) ? when.time(m.viewed.at) : when.stamp(m.viewed.at)) : 'Not viewed';
@@ -163,18 +189,18 @@
   /** What the list covers, as short lines under its heading. */
   function factsOf(data, when) {
     var lines = [];
-    var parents = data.parents.map(function (p) { return nameOf(data, p.side) + (p.left ? ' (left ' + when.date(p.left) + ')' : ''); });
+    var parents = data.parents.map(function (p) { return nameOf(data, p.side, true) + (p.left ? ' (left ' + when.date(p.left) + ')' : ''); });
     lines.push((parents.length === 1 ? 'Parent: ' : 'Parents: ') + parents.join(' and '));
-    // `to` is the moment after the last day.
-    var last = data.to && Date.parse(data.to) < Date.parse(data.asOf) ? new Date(Date.parse(data.to) - 1).toISOString() : data.asOf;
-    lines.push(data.from ? 'Messages from ' + when.date(data.from) + ' to ' + when.date(last) : 'All messages up to ' + when.date(last));
+    // Both moments in full: the dates alone would hide a record cut in the middle of a day. `to` itself isn't in it.
+    var last = data.to && Date.parse(data.to) < Date.parse(data.asOf) ? data.to : data.asOf;
+    lines.push(data.from ? 'Only messages from ' + when.exact(data.from) + ' up to ' + when.exact(last) : 'All messages up to ' + when.exact(last));
     lines.push('Saved by ' + nameOf(data, data.savedBy) + ', as our server had it on ' + when.stamp(data.asOf));
-    lines.push('Times are ' + when.zone + ': when our server received each message.');
+    lines.push('Times are ' + when.zoneAt(data.asOf) + ': when our server received each message.');
     if (data.block) {
-      var other = data.block.by === 'A' ? 'B' : 'A';
+      var blocked = nameOf(data, data.block.of);
       lines.push(data.block.included
-        ? nameOf(data, other) + '’s messages sent after ' + when.stamp(data.block.since) + ' were hidden in the app by ' + nameOf(data, data.block.by) + '’s block. They’re included here, marked “Hidden by the block”.'
-        : 'Not everything is here: ' + nameOf(data, other) + '’s messages sent after ' + when.stamp(data.block.since) + ' were left out, because ' + nameOf(data, data.block.by) + ' blocked them in the app.');
+        ? blocked + '’s written messages sent after ' + when.stamp(data.block.since) + ' were hidden in the app by ' + nameOf(data, data.block.by) + '’s block. They’re included here, marked “Hidden by the block”.'
+        : 'Not everything is here: ' + blocked + '’s written messages sent after ' + when.stamp(data.block.since) + ' were left out, because ' + nameOf(data, data.block.by) + ' blocked them in the app.');
     }
     return lines;
   }
@@ -211,7 +237,7 @@
     h.id = 'ck-list';
     part.setAttribute('aria-labelledby', 'ck-list');
     part.appendChild(h);
-    part.appendChild(el('p', 'Go by this list. If a page of the PDF says something different, this is what our server had.'));
+    part.appendChild(el('p', 'Go by this list. If a page of the PDF says something different, this is what our server had. Dates, times and amounts may be written in a different style here.'));
     var facts = el('ul', '', 'ck-facts');
     factsOf(data, when).forEach(function (line) { facts.appendChild(el('li', line)); });
     part.appendChild(facts);
@@ -240,13 +266,16 @@
       'This isn’t the exact file our server sealed. Something in it is different.',
       'It may have been edited. Or another app may have saved it again, which changes a file even when it looks the same.',
       'Ask for the original PDF, sent as a file, and check that one.']],
+    'unknown-seal': ['We don’t know this seal', [
+      'It isn’t one this page recognises, so we can’t tell you anything about this file.',
+      'If this page has been open for a while, reload it and check again. If it says the same, the seal may not be ours. Ask for the original PDF, or email us.']],
     'no-seal': ['No seal in this record', [
       'It looks like an Evenstep message record, but it has no seal, so we can’t tell if it’s been changed.',
       'Records saved before sealing began don’t have one, and neither does a record saved when our server couldn’t be reached. A seal can also go missing if the file is edited, or if another app saves it again.',
       'A parent can save the record again in the app to get a sealed one.']],
     'not-a-record': ['Not an Evenstep message record', [
-      'We can’t find a seal in this file, or anything else that says it’s a message record from Evenstep. So we can’t tell you anything about it.',
-      'Only message records are sealed for now, not calendar records or expense reports. If this is meant to be a message record, ask for the original PDF.']],
+      'We can’t find a seal in this file, or a sign that it’s a message record from Evenstep. So we can’t tell you anything about it.',
+      'Only message records are sealed for now, not calendar records or expense reports. A message record without a seal, saved on an iPhone, can look like this too. If this is meant to be a message record, ask for the original PDF.']],
     unread: ['We couldn’t read that file', ['Please try again. If it’s in an online drive, download it to this device first.']]
   };
 
@@ -264,8 +293,8 @@
         if (got.result !== 'unchanged') { show('no', SAY[got.result][0], SAY[got.result][1]); return; }
         var when = clock(got.timeZone);
         show('yes', 'Unchanged since it was sealed', [
-          'Our server sealed it on ' + when.date(got.statement.sealed) + ' at ' + when.time(got.statement.sealed) + ', ' + when.zone + '.',
-          'This is exactly that file, and not one part of it is different.',
+          'Our server sealed it on ' + when.date(got.statement.sealed) + ' at ' + when.time(got.statement.sealed) + ', ' + when.zoneAt(got.statement.sealed) + '.',
+          'This is exactly that file, and not one part of it is different. Our server never sees a PDF’s pages, so go by the list of messages here.',
           'It doesn’t tell you who was holding the phone, or if what a message says is true.']);
         out.appendChild(list(got.data, when));
       })
