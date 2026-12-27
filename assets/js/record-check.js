@@ -31,8 +31,8 @@
     } catch (e) { return null; }
   }
   function fingerprint(bytes) { return crypto.subtle.digest('SHA-256', bytes).then(function (d) { return toBase64url(new Uint8Array(d)); }); }
-  /** Unpacks (zlib), up to a limit; null when it isn't packed data or holds more. */
-  function unpack(bytes, most) {
+  /** Unpacks (zlib), up to a limit; null when it isn't packed data or holds more. `spent` hears how much came out. */
+  function unpack(bytes, most, spent) {
     var reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader(), parts = [], size = 0;
     function next() {
       return reader.read().then(function (got) {
@@ -42,6 +42,7 @@
           return out;
         }
         size += got.value.length;
+        if (spent) spent(got.value.length);
         if (size > most) { reader.cancel().catch(function () {}); return null; }
         parts.push(got.value);
         return next();
@@ -89,32 +90,50 @@
     if (plain === 'no-seal') return Promise.resolve(plain);
     var packed = [], find = /\/ObjStm\b/g, m;
     while ((m = find.exec(text)) && packed.length < 400) {
-      var from = text.indexOf('stream', m.index), to = text.indexOf('endstream', from);
-      if (from < 0 || to < 0) break;
-      from += text.charAt(from + 6) === '\r' ? 8 : 7;
-      packed.push(bytes.subarray(from, to));
+      var word = text.indexOf('stream', m.index), to = text.indexOf('endstream', word);
+      if (word < 0 || to < 0) break;
+      var from = word + (text.charAt(word + 6) === '\r' ? 8 : 7);
+      packed.push(endsOf(text, m.index, word, from, to).map(function (end) { return bytes.subarray(from, end); }));
+    }
+    function spent(n) { left -= n; }
+    /** The first of a part's possible ends that opens. */
+    function open(ways) {
+      return ways.reduce(function (known, part) {
+        return known.then(function (out) { return out || left <= 0 ? out : unpack(part, Math.min(left, 4 * 1024 * 1024), spent); });
+      }, Promise.resolve(null));
     }
     // The details are among the last things written.
-    return packed.reverse().reduce(function (known, part) {
+    return packed.reverse().reduce(function (known, ways) {
       return known.then(function (kind) {
         if (kind === 'no-seal' || left <= 0) return kind;
-        return unpack(trimEnd(part), Math.min(left, 4 * 1024 * 1024)).then(function (out) {
-          left -= out ? out.length : 4 * 1024 * 1024;
+        return open(ways).then(function (out) {
           var here = out && kindOf(latin(out));
           return here === 'no-seal' ? here : kind || here;
         });
       });
     }, Promise.resolve(plain)).then(function (kind) { return kind || 'not-a-record'; });
   }
-  function trimEnd(part) { var n = part.length; while (n && (part[n - 1] === 10 || part[n - 1] === 13)) n--; return part.subarray(0, n); }
+  /**
+   * Where a packed part may end, the likeliest first. The file says how long it is. If it doesn't, one line break
+   * before "endstream" isn't part of it, but only one: packed data can itself end in the same byte as a line break,
+   * and taking that off too made about one real record in a hundred unreadable (founder, 27 Dec 2026).
+   */
+  function endsOf(text, at, word, from, to) {
+    var said = /\/Length\s+(\d+)(?!\d*\s+\d+\s+R)/.exec(text.slice(Math.max(text.lastIndexOf('obj', at), at - 2000), word));
+    var last = text.charAt(to - 1), two = text.slice(to - 2, to) === '\r\n';
+    return [said ? from + +said[1] : 0, last === '\n' || last === '\r' ? to - 1 : 0, two ? to - 2 : 0, to]
+      .filter(function (end, i, all) { return end > from && end <= text.length && all.indexOf(end) === i; });
+  }
 
   /**
    * What a file is: { result: 'unchanged', statement, data, timeZone }, or { result } of 'changed' (a seal, but
    * not this file's), 'unknown-seal' (made with a key this page doesn't have, or in a later way), 'no-seal' (a
    * message record without one), 'calendar-record' or 'expense-report' (never sealed so far), or 'not-a-record'.
    * `keys`: { id: { x, y } }, every public key we've ever signed with.
+   * `name`: the file's name, only for a PDF with no title in it (a record saved on an iPhone before 0.5.2): the
+   * app names its files the same way, and a name, like a title, only picks the words.
    */
-  function check(bytes, keys) {
+  function check(bytes, keys, name) {
     var changed = { result: 'changed' };
     if (latin(bytes.subarray(0, 1024)).indexOf('%PDF-') < 0) return Promise.resolve({ result: 'not-a-record' });
     var tail = latin(bytes.subarray(Math.max(0, bytes.length - 1100)));
@@ -123,7 +142,10 @@
       var all = latin(bytes);
       // Any trace of a seal: it was there, and the file has been changed or added to since.
       if (all.indexOf(SEAL) >= 0 || all.indexOf(DATA) >= 0) return Promise.resolve(changed);
-      return titled(bytes).then(function (kind) { return { result: kind }; });
+      return titled(bytes).then(function (kind) {
+        var called = String(name || '').replace(/_/g, ' ');
+        return { result: kind !== 'not-a-record' ? kind : TITLES.reduce(function (known, t) { return known || (t[1].test(called) ? t[0] : null); }, null) || kind };
+      });
     }
     var text = fromBase64url(m[4]), signature = fromBase64url(m[5]), statement = text && parse(text);
     if (!statement || !signature || signature.length !== 64 || !smallS(signature)) return Promise.resolve(changed);
@@ -318,7 +340,7 @@
     // Room for a slow phone to draw the line above before the work starts.
     new Promise(function (go) { setTimeout(go, 30); })
       .then(function () { return new Response(file).arrayBuffer(); })
-      .then(function (buffer) { return check(new Uint8Array(buffer), keys); })
+      .then(function (buffer) { return check(new Uint8Array(buffer), keys, file.name); })
       .then(function (got) {
         if (mine !== turn) return;
         said.textContent = 'Checked: ' + file.name;
