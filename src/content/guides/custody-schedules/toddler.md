@@ -21,6 +21,8 @@ A 2-2-3 ends every week with three nights away from one of you. For a child unde
 
 Sources: [Planning for Parenting Time, Arizona's Guide for Parents Living Apart](https://law.arizona.edu/sites/default/files/Parenting%20Time%20Plans.pdf) (PDF), [Arizona's sample plans](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans) and the [Indiana Parenting Time Guidelines, section II](https://rules.incourts.gov/Content/parenting/section2/current.htm).
 
+{{app:schedule}}
+
 ## Which schedules keep the gap short
 
 {{gaps}}

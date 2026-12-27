@@ -13,6 +13,8 @@ Thursday goes by your weekday pattern, and Friday to Sunday by your weekends, so
 
 If you take turns with weekends, whoever has January 8 to 10, 2027, also has Thanksgiving weekend, November 26 to 28. Four weeks later, that parent has the Christmas weekend too.
 
+{{app:holiday}}
+
 ## Four ways to share Thanksgiving
 
 | How | Example times | Works well when |

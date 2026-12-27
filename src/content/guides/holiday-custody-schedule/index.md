@@ -9,6 +9,8 @@ updated: 23 December 2026
 
 Looking for one holiday? Go to [Christmas](/holiday-custody-schedule/christmas/), [Thanksgiving](/holiday-custody-schedule/thanksgiving/), [Mother's Day and Father's Day](/holiday-custody-schedule/mothers-day-fathers-day/) or [summer break](/holiday-custody-schedule/summer/).
 
+{{app:holiday}}
+
 ## If nobody plans it, the weekends decide
 
 If you take turns with weekends all year, 2027's big days fall into two lists. It works out the same for a 2-2-3, a 2-2-5-5, week on, week off and every other weekend.

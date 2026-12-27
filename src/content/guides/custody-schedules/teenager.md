@@ -16,6 +16,8 @@ updated: 23 December 2026
 
 Arizona's court guide offers [alternating weeks](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-14), [a 2-2-5-5](https://azcourthelp.org/browse-by-topic/custody-information/parenting-plans/plan-13) and plans with one main home for this age. It adds that having no set plan can work for a teenager if you both agree, there's little conflict, and your teen still spends time with each of you.
 
+{{app:schedule}}
+
 ## Week on, week off
 
 {{calendar:week-on-week-off:4:Week on, week off}}

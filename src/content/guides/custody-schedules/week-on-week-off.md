@@ -7,6 +7,8 @@ updated: 23 December 2026
 ---
 {{facts:week-on-week-off}}
 
+{{app:schedule}}
+
 ## Example week-on, week-off calendar
 
 {{calendar:week-on-week-off}}
