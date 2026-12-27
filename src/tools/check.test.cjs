@@ -157,11 +157,40 @@ test('nothing in the list can mislead about whose, when or how much', () => {
 test('without a seal: an older record is told from a file that isn’t one', async () => {
   await is(read('older-no-seal.pdf'), 'no-seal');
   await is(bytes('%PDF-1.4\n1 0 obj << /F (message-record.json) >> endobj\n%%EOF'), 'no-seal', 'a sealed file saved again by another app, with no title');
-  await is(bytes('%PDF-1.4\n1 0 obj << /Title (Expense report 2026-12-01) >> endobj\n%%EOF'), 'not-a-record');
   await is(new Uint8Array(readFileSync(path.join(__dirname, '../assets/pdf/2027-blank-custody-calendar.pdf'))), 'not-a-record');
   await is(bytes('hello'), 'not-a-record');
   await is(new Uint8Array(0), 'not-a-record');
   await is(bytes('PK\u0003\u0004 a zip, or an Excel file'), 'not-a-record');
+});
+
+test('a calendar record or an expense report is called what it is: those aren’t sealed (founder, 27 Dec 2026)', async () => {
+  const pdf = (title) => bytes(`%PDF-1.7\n1 0 obj << /Title ${title} >> endobj\n%%EOF`);
+  const wide = (t) => `<FEFF${[...t].map((c) => c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')).join('')}>`;
+  // As the app saves one on Android: the title is packed away with the file's other details.
+  const packed = (t) => packedAs(wide(t));
+  const packedAs = (title) => {
+    const z = zlib.deflateSync(Buffer.from(`1 0 << /Title ${title} >>`, 'latin1'));
+    return join(Buffer.from(`%PDF-1.7\n2 0 obj << /Type /ObjStm /N 1 /First 4 /Filter /FlateDecode /Length ${z.length} >>\nstream\n`), z, Buffer.from('\nendstream\nendobj\n%%EOF'));
+  };
+  await is(pdf('(Calendar record 2026-09-27 to 2026-12-27)'), 'calendar-record');
+  await is(pdf(wide('Calendar record 2026-09-27 to 2026-12-27')), 'calendar-record');
+  await is(packed('Calendar record 2026-09-27 to 2026-12-27'), 'calendar-record');
+  await is(pdf('(Expense report 2026-12-01)'), 'expense-report');
+  await is(packed('Expense report 2026-12-01'), 'expense-report');
+  await is(packed('Message record 2026-09-27 to 2026-12-27'), 'no-seal');
+  // A title as raw two-byte letters, plain and packed.
+  const raw = (t) => `(\u00fe\u00ff${[...t].map((c) => `\0${c}`).join('')})`;
+  await is(pdf(raw('Calendar record 2026-09-27 to 2026-12-27')), 'calendar-record');
+  await is(packedAs(raw('Expense report 2026-12-01')), 'expense-report');
+  // A message record whose seal was cut off can't pass for one of these by its title (review, 27 Dec 2026).
+  const cut = sealed.subarray(0, text.lastIndexOf('\n%SealedRecordData'));
+  await is(join(cut, bytes('\n9 0 obj << /Title (Calendar record 2026-09-27 to 2026-12-27) >> endobj\n%%EOF')), 'no-seal');
+  await is(join(cut, packedAs(wide('Calendar record 2026-09-27 to 2026-12-27'))), 'no-seal');
+  const script = readFileSync(path.join(__dirname, '../assets/js/record-check.js'), 'utf8');
+  assert.match(script, /'This looks like a calendar record from Evenstep\./, 'anyone can type a title');
+  assert.match(script, /'This looks like an expense report from Evenstep\./);
+  await is(pdf('(Calendar record keeping for beginners)'), 'not-a-record', 'somebody else’s title');
+  await is(pdf('(Expense report March)'), 'not-a-record');
 });
 
 test('a packed list that opens into far too much is refused, not opened', async () => {
