@@ -187,8 +187,10 @@ test('a calendar record or an expense report is called what it is: those aren’
   await is(join(cut, bytes('\n9 0 obj << /Title (Calendar record 2026-09-27 to 2026-12-27) >> endobj\n%%EOF')), 'no-seal');
   await is(join(cut, packedAs(wide('Calendar record 2026-09-27 to 2026-12-27'))), 'no-seal');
   const script = readFileSync(path.join(__dirname, '../assets/js/record-check.js'), 'utf8');
-  assert.match(script, /'This looks like a calendar record from Evenstep\./, 'anyone can type a title');
-  assert.match(script, /'This looks like an expense report from Evenstep\./);
+  // Said by what it is, never as a fault (founder, 27 Dec 2026); "looks like", because anyone can type a title.
+  assert.match(script, /'calendar-record': \['This looks like an Evenstep calendar record', \[/);
+  assert.match(script, /'expense-report': \['This looks like an Evenstep expense report', \[/);
+  assert.doesNotMatch(script, /aren’t sealed/);
   await is(pdf('(Calendar record keeping for beginners)'), 'not-a-record', 'somebody else’s title');
   await is(pdf('(Expense report March)'), 'not-a-record');
 });

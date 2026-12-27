@@ -299,12 +299,12 @@
       'It looks like an Evenstep message record, but it has no seal, so we can’t tell if it’s been changed.',
       'Records saved before sealing began don’t have one, and neither does a record saved when our server couldn’t be reached. A seal can also go missing if the file is edited, or if another app saves it again.',
       'A parent can save the record again in the app to get a sealed one.']],
-    'calendar-record': ['Calendar records aren’t sealed', [
-      'This looks like a calendar record from Evenstep. Only message records are sealed for now, so this page can’t tell if a calendar record has been changed.',
-      'That doesn’t mean anything is wrong with it. Either parent can save the same calendar record from the app to compare.']],
-    'expense-report': ['Expense reports aren’t sealed', [
-      'This looks like an expense report from Evenstep. Only message records are sealed for now, so this page can’t tell if an expense report has been changed.',
-      'That doesn’t mean anything is wrong with it. Either parent can save an expense report from the app to compare. It can differ if expenses have changed since.']],
+    'calendar-record': ['This looks like an Evenstep calendar record', [
+      'This page only checks message records for now, so it can’t tell you if this file has been changed since it was saved. That’s the same for every calendar record, and it doesn’t mean anything is wrong with yours.',
+      'To compare, either parent can save the same calendar record from the app.']],
+    'expense-report': ['This looks like an Evenstep expense report', [
+      'This page only checks message records for now, so it can’t tell you if this file has been changed since it was saved. That’s the same for every expense report, and it doesn’t mean anything is wrong with yours.',
+      'To compare, either parent can save an expense report from the app. It can differ if expenses have changed since.']],
     'not-a-record': ['We don’t know this file', [
       'We can’t find a seal in it, or a sign that it’s a message record from Evenstep. So we can’t tell you anything about it.',
       'Only message records are sealed for now, not calendar records or expense reports. An Evenstep record without a seal, saved on an iPhone, can look like this too. If it’s meant to be a message record, ask for the original PDF, sent as a file.']],
