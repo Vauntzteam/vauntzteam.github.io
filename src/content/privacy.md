@@ -2,7 +2,7 @@
 
 - **Who we are:** Evenstep is made by Wong Shou Hong, an individual developer in Singapore ("we", "us").
 - **What we do with your data:** we store what you and your co-parent add, so you both see the same calendar, expenses, messages and to-dos.
-- **What we never do:** no ads, no analytics, no tracking across other apps, and we never sell your data. The tone check runs only on your phone.
+- **What we never do:** no ads, no tracking across other apps, and we never sell your data. To see how the app is doing, we look only at basic counts, such as how many families use it. The tone check runs only on your phone.
 - **Children's profiles** hold a first name, a colour and, if you choose, a birthday, a photo and school notes. The app has no fields for health information.
 - **Your rights:** you can ask for a copy of your data, or ask us to correct or delete it. Sent messages can't be changed, and shared records stay for the other parent (section 13). Email vauntz.team@gmail.com.
 
@@ -39,7 +39,7 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Private notes ("My notes") | Text, the date it's about, a child, when it was written and edited | You | Only you in the app (stored on our servers; see section 9) |
 | Blocks | That you blocked your co-parent's messages, and when. Their new messages are kept but hidden from you until you unblock (or you choose to include them in a message record you save), and while you block, the app doesn't mark their messages as viewed. | You | Only you (your co-parent isn't told) |
 | Subscription | Plan, status, renewal dates, store transaction ID (never card numbers) | Apple or Google, through RevenueCat | Both parents see whether the family has Plus |
-| Country and phone details, for subscriptions | The country one of your family's phones last connected from (RevenueCat works it out from the IP address, then drops the address), that phone's system (Android or iPhone) and its version, the app version, and when your family's app first and last connected to RevenueCat | The app's connection to RevenueCat, which runs our subscriptions | Not shown |
+| Country and phone details, for subscriptions | The country one of your family's phones last connected from (RevenueCat works it out from the IP address, then drops the address), that phone's system (Android or iPhone) and its version, the app version, and when your family's app first and last connected to RevenueCat. When you sign out, RevenueCat starts a separate record with these details about that phone, without your name or your family's ID. If someone signs in again on that phone, RevenueCat may join it to their family's record | The app's connection to RevenueCat, which runs our subscriptions | Not shown |
 | Device | Notification token, which alerts the phone gets (Calendar, Money, Messages, Event reminders and, on Android, Offers) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
 | Offer to come back | Whether your family came back to Plus after its plan had been over for 30 days or more (which uses its one-time offer), when, and when the plan had ended; which parents were sent the offer alert, and when | Our server, from your family's subscription status | The record isn't shown. While your family can have the offer, the app shows it to both parents on Android phones |
 | Support emails | What you send us. Bug-report drafts include the app version, screen, theme and mode. A message report includes who sent the message, its text, when it was sent and its ID. | You | Not shown |
@@ -50,7 +50,7 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 
 Receipt photos may show names, addresses or the last digits of a card, so crop them if you wish. We delete them about 3 months after they're added (section 11).
 
-**We don't collect:** your location (apart from the country in the table above), your contacts, advertising IDs, payment card numbers, call audio or message attachments. The app contains no analytics or advertising tools, and we don't use crash reporting. Our website has no cookies, analytics or ads. A record you check on our website's [Check a message record](/check/) page is read in your browser and never sent to us.
+**We don't collect:** your location (apart from the country in the table above), your contacts, advertising IDs, payment card numbers, call audio or message attachments. The app contains no advertising tools, and we don't use crash reporting. To see how the app is doing, we look only at basic counts from RevenueCat, the app stores and our own database, such as how many families are new or active, how many have Plus, and in which countries. RevenueCat never gets what you write, such as messages, notes or expenses. Our website has no cookies, analytics or ads. A record you check on our website's [Check a message record](/check/) page is read in your browser and never sent to us.
 
 **Kept only on your phone (we never receive it):**
 
@@ -74,6 +74,7 @@ The app reads your phone's language, time zone and 12- or 24-hour clock setting 
 | Store your private notes | Contract |
 | Keep entries that mention you, including ones made before you joined | Our legitimate interest in letting both parents keep one shared record |
 | Manage subscriptions | Contract |
+| See basic counts, such as how many families use the app or have Plus, and in which countries | Our legitimate interest in knowing how the app is doing |
 | Keep billing and tax records | Legal obligation |
 | Send notifications, including one reminder before an answer is due and a reminder the evening before calendar events (you can turn them off) | Contract |
 | Show a family that had Plus a one-time discount to come back, once its plan has been over for 30 days, and note when it's used | Our legitimate interest in offering families who had Plus a way back |
@@ -122,7 +123,7 @@ If a message you send may mean you're thinking of harming yourself, the same che
 | Supabase | Database, sign-in and file storage | European Union (Frankfurt, Germany) |
 | Expo | Relays push notifications | United States |
 | Google (Firebase Cloud Messaging) and Apple (Push Notification service) | Deliver notifications to phones | United States |
-| RevenueCat | Tracks subscription status, and keeps the country and phone details in section 4 | United States |
+| RevenueCat | Tracks subscription status, keeps the country and phone details in section 4, and shows us basic counts | United States |
 | Google (Gmail) | Our support inbox; sends sign-in emails and early-access invites | United States |
 | Google (Forms and Sheets) | Holds early-access sign-ups | United States |
 | Apple (TestFlight) and Google (Play testing) | Receive testers' email addresses to send test invites | United States |
@@ -163,6 +164,7 @@ If a message you send may mean you're thinking of harming yourself, the same che
 | Whether your family came back to Plus after its plan had been over for 30 days or more (which uses up its one-time offer), and when its plan had ended | As long as the family's shared records |
 | Which parents were sent the offer alert, and when | Until that parent deletes their account, or the family's shared records are deleted |
 | What we receive to seal a message record | Not kept. Security logs may show that a sealing request was made, and the dates it covered |
+| RevenueCat's record for your family (subscription status, and the country and phone details in section 4) | As long as the family's shared records. Then we delete it there too. A record started at sign-out stays with RevenueCat. Unless it's joined to a family's record (section 4), we can't tell whose it is |
 | Support emails | 24 months |
 | Billing records | As long as tax law requires (5 years) |
 | App security logs | 7 days |
@@ -188,7 +190,7 @@ We may keep data longer if the law requires it, or to deal with a legal claim. W
     - Shared records (messages with their sent and viewed times and whether and how they were answered, calendar entries and requests, expenses with their payment marks, recurring expense rules, to-dos, the activity log and children's profiles) stay for the other parent (section 11). Your name on them is replaced with "Former member". If no other parent is linked, we delete them within 30 days. Receipt photos are still deleted on their usual date (section 11).
     - Whether your family came back to Plus after a break, and when its plan had ended, stays with the shared records.
     - Billing records are kept for as long as tax law requires (5 years).
-    - We also ask RevenueCat, which tracks subscription status for us, to delete your subscription record.
+    - RevenueCat, which tracks subscription status for us, keeps one record for the whole family, so it stays with the shared records. Once those are deleted, we delete it there too.
 - **Subscriptions:** deleting your account doesn't cancel a subscription. We can't cancel it for you, so cancel it in the App Store or Google Play first.
 - **Export first:** save an expense report, a message record or a calendar record before you delete.
 
