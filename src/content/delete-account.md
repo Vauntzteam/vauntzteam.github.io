@@ -34,7 +34,7 @@ Open Evenstep > Settings > Account > **Delete account**, type DELETE and confirm
 - **Legal holds:** we keep data longer only if the law requires it, for example a court order.
 - **Backups:** server backups are overwritten within 7 days.
 - **Support emails** you sent us: 24 months. **Security logs** kept by Supabase, our app's hosting provider: 7 days.
-- We also ask RevenueCat, which tracks subscription status for us, to delete your subscription record.
+- **RevenueCat**, which tracks subscription status for us, keeps one record for the whole family, so it stays with the shared records. Once those are deleted, we delete it there too.
 
 Before you delete, you may want to save an expense report, a message record or a calendar record in the app.
 
