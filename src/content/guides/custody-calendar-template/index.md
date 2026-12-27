@@ -9,6 +9,8 @@ updated: 23 December 2026
 
 {{printables}}
 
+{{app:schedule}}
+
 ## How to use them
 
 - Each square is a night. A or B is the parent your child sleeps at.

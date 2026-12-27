@@ -21,6 +21,8 @@ Agree whether you mean income before or after tax, and how often you'll update t
 
 Some families split some costs differently, for example medical costs 70/30 and activities 50/50, often because a court order says so.
 
+{{app:costs}}
+
 ## Split table
 
 What each parent pays at common splits. The first amount is the share of the parent paying more.

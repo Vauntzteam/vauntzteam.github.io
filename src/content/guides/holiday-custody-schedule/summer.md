@@ -19,6 +19,8 @@ The numbers are for a 10-week break.
 | Half each | 1 | 5 weeks | Older children, parents who live far apart |
 | Most of the break with one parent | 1 or 2 | Most of the summer | Children who live far from that parent during the school year |
 
+{{app:summer}}
+
 ## Ten weeks, three ways
 
 School dates vary, so this example runs from Saturday, June 5, to Saturday, August 14, 2027.

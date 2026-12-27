@@ -17,6 +17,8 @@ It won't happen again until 2032. In the years between, the two days are five we
 
 In Australia and New Zealand, Father's Day is Sunday, September 5, in 2027. That's 17 weeks after Mother's Day, so there each parent has one.
 
+{{app:holiday}}
+
 ## Four ways to share them
 
 | How | Example times | Good to know |
