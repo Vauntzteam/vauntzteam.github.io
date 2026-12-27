@@ -18,7 +18,9 @@ LEDE = "Choose the PDF you were given to see if it's been changed since it was s
 # Every public key our server has ever sealed with, the newest first. The private halves live only in
 # Supabase's Edge Function secrets. NEVER take one out: the records it sealed would stop passing.
 # `id` is worked out from x and y (the function does the same); check.test.cjs checks that it fits.
-KEYS = []
+KEYS = [
+    {"id": "iwzkR1s7", "x": "BnohbRq_S9axbNko9mvI3T5MMqMdrhDLDr64DJhiB08", "y": "eODayDM0Osk9t7ALJRfVPC40n1XwTWrM_Wz2qtbuSNI", "from": "27 December 2026"},
+]
 
 # A page rule the browser itself keeps: only our own script and styles, and no requests anywhere, so a
 # file chosen here has no way out.
