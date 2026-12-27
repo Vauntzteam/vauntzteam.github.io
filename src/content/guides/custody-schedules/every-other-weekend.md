@@ -7,6 +7,8 @@ updated: 23 December 2026
 ---
 {{facts:every-other-weekend}}
 
+{{app:schedule}}
+
 ## Example every-other-weekend calendar
 
 {{calendar:every-other-weekend}}

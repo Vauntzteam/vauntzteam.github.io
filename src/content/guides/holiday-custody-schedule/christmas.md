@@ -13,6 +13,8 @@ If you take turns with weekends, Christmas goes to whoever has the weekend of De
 
 That's true for a 2-2-3, a 2-2-5-5, week on, week off and every other weekend. A [3-4-4-3](/custody-schedules/3-4-4-3/) goes by the day of the week, so Christmas is with whoever has Friday and Saturday nights.
 
+{{app:holiday}}
+
 ## Five ways to share Christmas
 
 | How | One parent has | The other parent has | Works well when |

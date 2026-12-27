@@ -15,6 +15,7 @@ This repo is the public legal and support website for Evenstep, a co-parenting a
   - `/check/` keeps working at this address (it's printed under every page of every sealed PDF), also after a move to another domain;
   - no public key is ever taken out of `check.KEYS`, only new ones added at the top;
   - version 1 records, such as those in `src/tools/samples/`, keep passing.
+- The short app note near the top of the pages the Pinterest pins open (27 Dec 2026) is `app_note()` in `build.py`, placed by hand with `{{app:schedule}}`, `{{app:holiday}}`, `{{app:summer}}` or `{{app:costs}}`. It goes after the page's own button or first answer, never before, and the calendar maker has none (its app card follows the finished calendar). iPhones and iPads don't see it: one `@supports` line in `style.css` hides it. When the iPhone app is out, remove that line, add the App Store link, and reword "You'd both need Android" and every "iPhone coming soon" (`grep -n "iPhone coming soon" src -r`).
 - The printables' PDFs and pictures (`src/assets/pdf/`, `src/assets/img/`) are made from the built pages: after a new year, a pattern or a print style change, run `python3 src/tools/build.py && python3 src/tools/pictures.py && python3 src/tools/build.py`.
 - The holiday pages (`src/content/guides/holiday-custody-schedule/`) and the printable calendars are for one year. Each December:
   - move `CAL_YEAR` on in `src/tools/guides.py`; the tables, the weekend lists, the planner and the calendars follow (`src/tools/holidays.py`);

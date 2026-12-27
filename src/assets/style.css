@@ -393,3 +393,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ck-tech{margin-top:26px}
 .ck-tech ul{columns:auto}
 .ck-tech p,.ck-tech li{font-size:.92rem}
+
+/* 27 Dec 2026: the short note about the app, near the top of the free pages */
+.appnote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:18px 0 22px}
+.facts+.appnote,.tbl+.appnote,.keep+.appnote{margin-top:28px}
+.doc .appnote p{margin:0;font-size:.98rem;line-height:1.45}
+.doc .appnote .an-go{margin:10px 0 8px}
+.appnote .btn{min-height:44px;padding:8px 18px;font-size:.95rem}
+.doc .appnote .an-s{font-size:.85rem;line-height:1.4;color:var(--mut)}
+/* iPhones and iPads: Evenstep isn't there yet, so no note. Remove this line when the App Store version is out. */
+@supports (-webkit-touch-callout:none){.appnote{display:none}}

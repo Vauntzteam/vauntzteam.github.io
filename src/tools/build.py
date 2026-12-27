@@ -39,12 +39,15 @@ PLAY_URL = "https://play.google.com/store/apps/details?id=com.evenstep.app"
 PINTEREST_CLAIM = "3b8e79f9e5a03e42d73f91dd5a3579f9"
 
 
-def play_url(page):
+def play_url(page, spot="website"):
     """The Play link for one page, with a fixed label naming the page it's on (founder, 22 Dec 2026), so
     Play Console can count visits by page. The label is the same for every visitor and says nothing
-    about them; the site still has no analytics or cookies."""
+    about them; the site still has no analytics or cookies. spot says which link on the page it is: "website-top"
+    for the note near the top (27 Dec 2026), "website" for every other one, so Play Console can compare them."""
     label = "home" if page == "home" else page.strip("/").replace("/", "-")
-    return f"{PLAY_URL}&referrer=" + quote(f"utm_source=website&utm_medium=referral&utm_campaign={label}", safe="")
+    return f"{PLAY_URL}&referrer=" + quote(f"utm_source={spot}&utm_medium=referral&utm_campaign={label}", safe="")
+
+PLAY_TOP = "{play-top}"  # the note's link; shell() swaps it for play_url(page, "website-top")
 
 # The "e" of the app icon (Evenstep repo, docs/icon-handoff/evenstep-e/mark-light.svg; founder,
 # 7 Nov 2026): navy on the left, coral on the right, each with a soft shade. One copy of its parts,
@@ -175,7 +178,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
     gfoot = "".join(f'<li><a href="/{k}/">{v}</a></li>' for k, v in GUIDES)
     full = full or (f"{title} – Evenstep" if page != "home" else HOME_TITLE)
     e = lambda x: html.escape(x, quote=True)
-    body = body.replace(f'href="{PLAY_URL}"', f'href="{e(play_url(page))}"')
+    body = body.replace(f'href="{PLAY_URL}"', f'href="{e(play_url(page))}"').replace(PLAY_TOP, e(play_url(page, "website-top")))
     # "3-4-4-3" stays on one line, and in the guides so do "6 pm" and "May 9" (outside tags only, so links and addresses aren't touched).
     def tidy(t):
         if kind == "article":
@@ -364,6 +367,24 @@ DISCLAIMER = ('<p class="meta disclaimer">General information, not legal advice.
 PRINT_PATH = "/custody-calendar-template/"
 
 
+APP_NOTES = {
+    "schedule": ("Want your schedule on a shared calendar?", "Set it up once in the Evenstep app, and you both see whose day it is."),
+    "summer": ("Want your summer weeks on a shared calendar?", "Add each stretch in the Evenstep app, and your co-parent approves or declines it."),
+    "holiday": ("Want your holidays on a shared calendar?", "Add each one in the Evenstep app, and your co-parent approves or declines it."),
+    "costs": ("Want one shared list of costs?", "In the Evenstep app, one of you logs a cost and the other approves or declines it."),
+}
+
+
+def app_note(kind):
+    """The short note about the app near the top of the pages the Pinterest pins open (founder, 27 Dec 2026).
+    It always comes after the page's own button or first answer, never before. iPhones and iPads don't see it
+    until the App Store version is out (a CSS rule, no script): then drop that rule and reword the small line."""
+    ask, line = APP_NOTES[kind]
+    return (f'<section class="appnote noprint" aria-label="About the Evenstep app" data-nosnippet><p><strong>{ask}</strong> {line}</p>'
+            f'<p class="an-go"><a class="btn ghost" href="{PLAY_TOP}">Get Evenstep on Google Play</a></p>'
+            '<p class="an-s">You\'d both need Android for now. 7-day free trial, then paid. Not in the EU, EEA or UK.</p></section>')
+
+
 def iso(day):
     return dt.datetime.strptime(day, "%d %B %Y").date().isoformat()
 
@@ -415,6 +436,8 @@ def placeholder(m):
         return guides.compare_table()
     if name == "play":
         return PLAY_CTA
+    if name == "app":
+        return app_note(args[0])
     if name == "printable":
         return printable_link(args[0])
     if name == "printables":
@@ -495,6 +518,7 @@ def printable_page(key, names):
     inner = f"""<div class="doc noprint">
 <p class="cta"><a class="btn" href="/assets/pdf/{pdf_name(key)}" download>Download the PDF</a> <a class="btn ghost" href="{own}">Make it yours</a></p>
 <p class="meta">{"Two pages, one for each version" if grid.count('class="version"') > 1 else "One page"}, free, with no sign-up. "Make it yours" {"fills in your pattern, names and dates" if key == "blank" else "adds your names, start date and holidays"}. If the colors don't print, turn on "Background graphics".</p>
+{app_note("schedule")}
 <p>{how}</p>
 {about}
 </div>
@@ -519,6 +543,7 @@ def planner_page():
     inner = f"""<div class="doc noprint">
 <p class="cta"><a class="btn" href="/assets/pdf/{PLANNER_FILE}.pdf" download>Download the PDF</a> <a class="btn ghost" href="{maker.PATH}">See your year on a calendar</a></p>
 <p class="meta">One page, free, with no sign-up.</p>
+{app_note("holiday")}
 <h2>How to use it</h2>
 <ol>
 <li>Write your names next to A and B.</li>

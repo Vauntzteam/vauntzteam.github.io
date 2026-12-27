@@ -11,6 +11,8 @@ updated: 23 December 2026
 
 "Longest away from a parent" is the most nights in a row your child spends away from one parent's home. A handoff (or exchange) is each time your child moves from one home to the other.
 
+{{app:schedule}}
+
 ## 50/50 schedules
 
 - **[2-2-3](/custody-schedules/2-2-3/):** 2 nights, 2 nights, then 3 nights, flipping every week. Never more than 3 nights away from either parent, but 3 handoffs a week.
