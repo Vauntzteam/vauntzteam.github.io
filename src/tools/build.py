@@ -9,6 +9,7 @@ import datetime as dt, html, re, shutil
 from pathlib import Path
 from urllib.parse import quote
 import markdown
+import check
 import guides
 import holidays
 import maker
@@ -16,7 +17,7 @@ import maker
 ROOT = Path(__file__).resolve().parent.parent          # src/
 OUT = ROOT.parent                                       # repo root (published)
 GENERATED = ["index.html", "404.html", "favicon.svg", "apple-touch-icon.png", ".nojekyll", "assets", "calm",
-             "custody-schedules", "holiday-custody-schedule", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "robots.txt", "sitemap.xml", "sitemap-pages.xml"]
+             "custody-schedules", "holiday-custody-schedule", "custody-calendar-template", "custody-calendar-maker", "split-child-expenses", "check", "robots.txt", "sitemap.xml", "sitemap-pages.xml"]
 # The site's address, for canonical links, the sitemap and link previews. If the site moves to its own
 # domain, change it here (GitHub Pages then redirects the old github.io addresses to the new domain).
 SITE = "https://vauntzteam.github.io"
@@ -72,8 +73,9 @@ LAUNCH = "27 November 2026"
 PAGES = {
     "privacy": dict(
         title="Privacy Policy", h1="Privacy Policy", toc=True, legal=True,
-        version="1.16", updated="18 December 2026",
-        history=[("1.16", "18 December 2026", "Section 9's list is corrected: sign-in emails are sent through our Gmail (Google), not Resend, so Resend is no longer listed."),
+        version="1.17", updated="27 December 2026",
+        history=[("1.17", "27 December 2026", "message records can now be sealed (from app version 0.5.2): as you save one, our server receives two fingerprints of it, its dates and whether it includes messages your block hides, but never the PDF. It checks them against its own copy, seals the record and keeps nothing, though our security logs may show the request. The PDF also holds its messages as a small data file, and anyone you give it to can check it on our website, in their own browser (sections 4, 5, 11 and 16)."),
+                 ("1.16", "18 December 2026", "Section 9's list is corrected: sign-in emails are sent through our Gmail (Google), not Resend, so Resend is no longer listed."),
                  ("1.15", "18 December 2026", "Evenstep is now on Google Play for Android, outside the EU, EEA and UK, so the note at the top no longer says it's in testing. The app may ask you to rate it, and keeps on your phone only what it needs to decide when (sections 4 and 9); it reads your phone's 12- or 24-hour clock setting to show times (section 4); and if a message you send may mean you're thinking of harming yourself, it shows you a helpline, on your phone only (sections 4 and 8)."),
                  ("1.14 (pre-launch)", "14 December 2026", "a family whose plan has been over for 30 days or more can be offered, once, a discount to come back to Plus. We keep whether and when your family came back (which uses up the offer) and when its plan had ended, and which parents were sent the one alert about it. That alert has its own switch, Offers, on Android only and off until you turn it on; iPhones don't get it (sections 4, 5, 9, 11, 12 and 13)."),
                  ("1.13 (pre-launch)", "9 December 2026", "Settings → Records you saved now also lists the expense reports you save, and keeps each file's name, folder and location on your phone, on your phone only, so you can open, share or delete the file from the app. To open or share a file, the app makes a copy in its own temporary storage on your phone, deleted when you sign out (sections 4, 12 and 16)."),
@@ -121,7 +123,7 @@ NAV = [("custody-calendar-maker", "Calendar maker"), ("custody-schedules", "Sche
 GUIDES = [("custody-calendar-maker", "Custody calendar maker"), ("custody-schedules", "Custody schedules"),
           ("holiday-custody-schedule", f"{guides.CAL_YEAR} holiday schedule"), ("custody-calendar-template", "Printable custody calendars"),
           ("split-child-expenses", "Splitting child expenses"), ("calm", "Calm texts for co-parents")]
-FOOT = [("support", "Support"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("delete-account", "Delete your account")]
+FOOT = [("support", "Support"), ("check", "Check a record"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("delete-account", "Delete your account")]
 CHANGES = f"\n\n## Changes\n\n- **Version {VERSION}, {UPDATED}:** first published.\n"
 
 
@@ -165,7 +167,7 @@ def links(h, page):
 MONTHS = "|".join(dt.date(2000, m, 1).strftime("%B") for m in range(1, 13)) + "|" + "|".join(dt.date(2000, m, 1).strftime("%b") for m in range(1, 13))
 
 
-def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website", script=None):
+def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="website", script=None, csp=None):
     """One page. page: its nav key; path: its address ("/" for home, None for the 404 page, which has no canonical)."""
     cur = lambda k: ' aria-current="page"' if page == k else ' aria-current="true"' if page.startswith(k + "/") else ""
     nav = "".join(f'<li><a href="/{k}/"{cur(k)}>{v}</a></li>' for k, v in NAV)
@@ -196,7 +198,7 @@ def shell(page, title, desc, body, path=None, full=None, og="evenstep", kind="we
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+{f'<meta http-equiv="Content-Security-Policy" content="{csp}">' + chr(10) if csp else ""}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 {seo}{verify}<meta name="color-scheme" content="light">
@@ -649,6 +651,20 @@ def build_maker():
     return [(maker.PATH, iso(MAKER_UPDATED))]
 
 
+CHECK_UPDATED = "27 December 2026"
+
+
+def build_check():
+    """The page that checks a sealed message record: our own script, and no requests at all (check.CSP)."""
+    if not check.KEYS:
+        print("NOT READY: src/tools/check.py has no public key yet, so no record can pass on /check/")
+    og_image(OUT / "assets" / "og" / "check.png", check.H1, None, "Free, no sign-up")
+    (OUT / "check").mkdir()
+    (OUT / "check" / "index.html").write_text(shell("check", check.H1, check.DESC, check.body(EMAIL), path=check.PATH, full=check.TITLE,
+                                                    og="check", script="record-check.js", csp=check.CSP))
+    return [(check.PATH, iso(CHECK_UPDATED))]
+
+
 def sitemap(entries):
     rows = "".join(f"<url><loc>{SITE}{p}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>\n" for p, m in entries)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -680,7 +696,7 @@ def main():
         (OUT / k / "index.html").write_text(legal_page(k, cfg))
     entries = [("/", None), ("/calm/", None)] + [(f"/{k}/", iso(cfg["updated"]) if cfg.get("updated") else None) for k, cfg in PAGES.items()]
     guide_entries = build_guides()  # makes assets/og
-    entries += build_maker() + guide_entries
+    entries += build_check() + build_maker() + guide_entries
     og_image(OUT / "assets" / "og" / "evenstep.png", "One calm place for two homes.", "AABBAAABBAABBB")
     og_image(OUT / "assets" / "og" / "calm.png", "12 calm texts for co-parents")
     # The same list under two names: Search Console can stay stuck on "Couldn't fetch" for a github.io sitemap
