@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a Message Record from Evenstep</title>
+<meta name="description" content="Check that a sealed message record saved from Evenstep hasn&#x27;t been changed since. It&#x27;s free, with no sign-up, and the file never leaves your device.">
+<link rel="canonical" href="https://vauntzteam.github.io/check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Evenstep">
+<meta property="og:title" content="Check a Message Record from Evenstep">
+<meta property="og:description" content="Check that a sealed message record saved from Evenstep hasn&#x27;t been changed since. It&#x27;s free, with no sign-up, and the file never leaves your device.">
+<meta property="og:url" content="https://vauntzteam.github.io/check/">
+<meta property="og:image" content="https://vauntzteam.github.io/assets/og/check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Check a message record, from Evenstep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Check a message record, from Evenstep">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbeee6">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/js/record-check.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/" aria-label="Evenstep home"><svg viewBox="170 170 684 684" aria-hidden="true"><defs><clipPath id="ec"><circle cx="512" cy="512" r="330"/></clipPath><clipPath id="eL"><rect x="-300" y="-300" width="793.75" height="1624"/></clipPath><clipPath id="eR"><rect x="493.75" y="-300" width="830.25" height="1624"/></clipPath><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="182" x2="0" y2="842"><stop offset="0" stop-color="#45488c"/><stop offset=".55" stop-color="#2f315f"/><stop offset="1" stop-color="#242549"/></linearGradient><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" y1="182" x2="0" y2="842"><stop offset="0" stop-color="#e9787a"/><stop offset=".55" stop-color="#df6670"/><stop offset="1" stop-color="#cf5664"/></linearGradient></defs><g transform="translate(6.9 3.25)"><g clip-path="url(#eL)"><path d="M257 512A255 255 0 0 0 404.23 743.11A255 255 0 0 0 675.91 707.34" fill="none" stroke="url(#gl)" stroke-width="150" stroke-linecap="round"/><path d="M257 512A255 255 0 0 1 512 257A255 255 0 0 1 767 512" fill="none" stroke="url(#gl)" stroke-width="150"/><rect x="182" y="451" width="660" height="122" fill="url(#gl)" clip-path="url(#ec)"/></g><g clip-path="url(#eR)"><path d="M257 512A255 255 0 0 0 404.23 743.11A255 255 0 0 0 675.91 707.34" fill="none" stroke="url(#gr)" stroke-width="150" stroke-linecap="round"/><path d="M257 512A255 255 0 0 1 512 257A255 255 0 0 1 767 512" fill="none" stroke="url(#gr)" stroke-width="150"/><rect x="182" y="451" width="660" height="122" fill="url(#gr)" clip-path="url(#ec)"/></g></g></svg><span>Evenstep</span></a>
+<nav aria-label="Site"><ul class="nav"><li><a href="/custody-calendar-maker/">Calendar maker</a></li><li><a href="/custody-schedules/">Schedules</a></li><li><a href="/support/">Support</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Check a message record</h1>
+<p class="lede">Choose the PDF you were given to see if it's been changed since it was saved, and what our server's copy says.</p>
+<noscript><p class="notice">The check runs in your browser and needs JavaScript, which is off here.</p></noscript>
+<div id="ck-box" class="ck-box">
+<input type="file" id="ck-file" accept="application/pdf,.pdf" aria-describedby="ck-safe">
+<label for="ck-file" class="btn">Choose the PDF</label>
+<p class="ck-drop">or drop it here</p>
+<p id="ck-safe" class="meta">The file never leaves your device. It's checked in your browser, and nothing is sent to us.</p>
+</div>
+<p id="ck-old" class="notice" hidden>This browser is too old to run the check. Please update it, or open this page on another phone or computer.</p>
+<p id="ck-said" class="ck-said" role="status"></p>
+<div id="ck-out" class="doc"></div>
+<div class="doc">
+<h2>What the check tells you</h2>
+<ul>
+<li>If the file is exactly the one our server sealed when a parent saved it.</li>
+<li>What our server's own copy of the messages said at that moment: who sent each one, when it reached us, when it was viewed, and its words.</li>
+</ul>
+<h2>What it can't tell you</h2>
+<ul>
+<li>If the PDF's pages match our copy. Our server never sees the pages, so go by the list shown here, not by the pages.</li>
+<li>Who was holding the phone when a message was written or viewed.</li>
+<li>If what a message says is true.</li>
+<li>What was said anywhere else, such as in calls or other apps.</li>
+</ul>
+<h2>How a record is sealed</h2>
+<p>Messages in Evenstep, a co-parenting app, can't be edited or deleted. When a parent saves them as a PDF, the phone works out a fingerprint of the file: a short code that changes if anything in the file does. Our server reads the same messages in its own copy, and only if they match does it sign the fingerprint. That signature is the seal. We don't receive the PDF, and we keep nothing about the record.</p>
+<p>Either parent can save the same messages from the app to compare.</p>
+<h2>Common questions</h2>
+<h3>It says it's not the same file, but nobody edited it</h3>
+<p>Printing to PDF, signing, highlighting or "save a copy" in another app all change the file. So can sending it through an app that shrinks documents. Ask for the original, sent as a file.</p>
+<h3>Can I check a printout or a screenshot?</h3>
+<p>No, only the PDF itself. Ask the parent who saved it to send you the file.</p>
+<h3>Who can see that I checked it?</h3>
+<p>Nobody. Neither parent is told, and we aren't either. Our website host keeps ordinary visit logs, as our <a href="/privacy/">Privacy Policy</a> says, but they show only that the page was opened.</p>
+<details class="toc ck-tech"><summary>For technical readers</summary>
+<p>The last line of the file is a statement (base64url JSON) and its ECDSA P-256 signature over SHA-256. The statement holds the SHA-256 of every byte before that line, the SHA-256 of the messages attached inside the PDF (message-record.json), how many there are, when it was sealed, and the key's ID. Our public keys, for checking it yourself:</p>
+<ul><li><strong>iwzkR1s7</strong>, used from 27 December 2026. x: <span class="ck-key">BnohbRq_S9axbNko9mvI3T5MMqMdrhDLDr64DJhiB08</span>, y: <span class="ck-key">eODayDM0Osk9t7ALJRfVPC40n1XwTWrM_Wz2qtbuSNI</span></li></ul>
+</details>
+<h2>Questions</h2>
+<p>Read our <a href="/support/">support page</a>, or email <a href="mailto:vauntz.team@gmail.com">vauntz.team@gmail.com</a>.</p>
+</div>
+<script type="application/json" id="ck-keys">{"iwzkR1s7": {"x": "BnohbRq_S9axbNko9mvI3T5MMqMdrhDLDr64DJhiB08", "y": "eODayDM0Osk9t7ALJRfVPC40n1XwTWrM_Wz2qtbuSNI"}}</script>
+</main>
+<footer class="foot">
+<nav aria-label="Free guides"><p class="fh">Free guides</p><ul><li><a href="/custody-calendar-maker/">Custody calendar maker</a></li><li><a href="/custody-schedules/">Custody schedules</a></li><li><a href="/holiday-custody-schedule/">2027 holiday schedule</a></li><li><a href="/custody-calendar-template/">Printable custody calendars</a></li><li><a href="/split-child-expenses/">Splitting child expenses</a></li><li><a href="/calm/">Calm texts for co-parents</a></li></ul></nav>
+<nav aria-label="Help and policies"><p class="fh">Help and policies</p><ul><li><a href="/support/">Support</a></li><li><a href="/check/">Check a record</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/delete-account/">Delete your account</a></li></ul></nav>
+<p>Evenstep is made by Wong Shou Hong, an individual developer in Singapore.</p>
+<p>Email: <a href="mailto:vauntz.team@gmail.com">vauntz.team@gmail.com</a></p>
+</footer>
+</div>
+</body>
+</html>

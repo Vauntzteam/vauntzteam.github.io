@@ -42,21 +42,22 @@ Evenstep isn't currently offered to the public in the European Economic Area (th
 | Device | Notification token, which alerts the phone gets (Calendar, Money, Messages, Event reminders and, on Android, Offers) and when they were last saved | Your phone | Only you (Settings > Alerts on this phone) |
 | Offer to come back | Whether your family came back to Plus after its plan had been over for 30 days or more (which uses its one-time offer), when, and when the plan had ended; which parents were sent the offer alert, and when | Our server, from your family's subscription status | The record isn't shown. While your family can have the offer, the app shows it to both parents on Android phones |
 | Support emails | What you send us. Bug-report drafts include the app version, screen, theme and mode. A message report includes who sent the message, its text, when it was sent and its ID. | You | Not shown |
+| Sealing a message record you save | Two fingerprints (short codes worked out from the record and its PDF, which can't be turned back into either), the dates you chose, and whether you included messages your block hides. Never the PDF itself. Our server uses them for a moment to seal the record and doesn't keep them (section 16). | Your phone, when you save a message record | Not shown. Your co-parent isn't told |
 | Security logs | IP address, times, which requests were made, errors, kept by Supabase, our app's hosting provider | Automatically | Not shown |
 | Website visits | IP address, browser type and the pages requested, kept in our website host's logs | Your browser | Not shown |
 | Early-access sign-ups | Email address, phone type (iPhone or Android), country, and any optional answers you give | You, through our sign-up form or by email | Not shown |
 
 Receipt photos may show names, addresses or the last digits of a card, so crop them if you wish. We delete them about 3 months after they're added (section 11).
 
-**We don't collect:** your location, your contacts, advertising IDs, payment card numbers, call audio or message attachments. The app contains no analytics or advertising tools, and we don't use crash reporting. Our website has no cookies, analytics or ads.
+**We don't collect:** your location, your contacts, advertising IDs, payment card numbers, call audio or message attachments. The app contains no analytics or advertising tools, and we don't use crash reporting. Our website has no cookies, analytics or ads. A record you check on our website's [Check a message record](/check/) page is read in your browser and never sent to us.
 
 **Kept only on your phone (we never receive it):**
 
 - your Appearance setting (light, dark or the phone's) and your Calm view setting (section 8);
 - your public holidays choice (country and region);
 - the days you first and last opened the app, on how many different days you've used it, and when and how many times the app has asked you to rate it, used only to decide when it may ask (section 9). It stays on your phone until you remove the app;
-- report files you save (expense reports, message records and calendar records), unless you send them to us;
-- a list of the records and reports you saved: which kind each is (message record, calendar record or expense report), the dates it covers, how many messages, changes or expenses it holds, when you saved it, and the file's name, the folder you saved it in and where the file is on your phone. It's shown in Settings → Records you saved, where you can open, share or delete each one (section 16). Signing out or deleting your account deletes the list, and the copies the app made to open or share a file; the files themselves stay where you saved them.
+- report files you save (expense reports, message records and calendar records), unless you send them to us (section 16 says what we receive for a moment when a message record is sealed);
+- a list of the records and reports you saved: which kind each is (message record, calendar record or expense report), if it was sealed, the dates it covers, how many messages, changes or expenses it holds, when you saved it, and the file's name, the folder you saved it in and where the file is on your phone. It's shown in Settings → Records you saved, where you can open, share or delete each one (section 16). Signing out or deleting your account deletes the list, and the copies the app made to open or share a file; the files themselves stay where you saved them.
 
 **Kept on your phone until it's sent:** a message, expense or recurring expense (with its receipt photo) that you save when the app can't reach us, for example without signal. The app sends it by itself once you're back online with the app open, then deletes the phone's copy. A message shows the time it reaches us. If you choose not to send it, or it can't be sent and you remove it, it's deleted from your phone. Signing out or deleting your account deletes it too.
 
@@ -68,6 +69,7 @@ The app reads your phone's language, time zone and 12- or 24-hour clock setting 
 | --- | --- |
 | Run your account and the shared calendar, expenses, messages, to-dos and notes | Contract |
 | Keep messages and decisions as a permanent, time-stamped record both parents can rely on | Contract, and our legitimate interest in giving both parents a reliable shared record |
+| Seal a message record you save, so anyone you give it to can check it hasn't been changed | Contract |
 | Store your private notes | Contract |
 | Keep entries that mention you, including ones made before you joined | Our legitimate interest in letting both parents keep one shared record |
 | Manage subscriptions | Contract |
@@ -159,6 +161,7 @@ If a message you send may mean you're thinking of harming yourself, the same che
 | Alert sending problems (an error code, never the words) | 30 days |
 | Whether your family came back to Plus after its plan had been over for 30 days or more (which uses up its one-time offer), and when its plan had ended | As long as the family's shared records |
 | Which parents were sent the offer alert, and when | Until that parent deletes their account, or the family's shared records are deleted |
+| What we receive to seal a message record | Not kept. Security logs may show that a sealing request was made, and the dates it covered |
 | Support emails | 24 months |
 | Billing records | As long as tax law requires (5 years) |
 | App security logs | 7 days |
@@ -224,7 +227,8 @@ You need an email address to create an account. Everything else is optional, inc
 ## 16. Report files on your phone
 
 - **What's in them:** an expense report holds the expenses you chose, with each one's pay-by date and, if it was marked as paid, who marked it and on which day, and any receipt photos we still keep. A message record holds the messages between you and your co-parent from the dates you chose: who sent each one, when it was sent and viewed, its words, and lines recording expenses and decisions. At the top it names the children (first names), both parents, who made it and when, and your phone's time zone. If you blocked your co-parent, it says so. Private notes, to-dos and messages not sent yet are never included. A calendar record holds the changes to your shared calendar made in the dates you chose: schedule changes, swaps, holidays and events, with their details (such as an event's title and child, or a note sent with a swap), who made each change and when, by when an answer was asked, and how each request ended or that it's still open. At the top it names the same things as a message record. Private notes and your phone's public holidays are never included.
-- **Made on your phone:** the app makes them from what you can already see in the app, plus, only if you tick the box, the messages your block hides. A calendar record also uses the calendar's history that we already keep for both parents (who changed what, and when, removed events included). Your co-parent isn't told, and we keep no list of the records you make on our servers. Our security logs keep the app's requests for 7 days, like any request, so they may show that messages or the calendar's history were fetched (section 11).
+- **Made on your phone:** the app makes them from what you can already see in the app, plus, only if you tick the box, the messages your block hides. A calendar record also uses the calendar's history that we already keep for both parents (who changed what, and when, removed events included). Your co-parent isn't told, and we keep no list of the records you make on our servers. Our security logs keep the app's requests for 7 days, like any request, so they may show that messages or the calendar's history were fetched, or that a message record was sealed, and the dates chosen (section 11).
+- **Sealed message records:** from version 0.5.2, the app asks our server to seal each message record as you save it. Your phone sends us two fingerprints of the record, the dates you chose and whether you included messages your block hides, but never the PDF. Our server reads the same messages in its own copy, with your sign-in, and seals the record only if they match. So for a moment our server knows that you're saving a message record. It keeps nothing about it, and your co-parent isn't told. If it can't be sealed, for example without signal, the record is saved without a seal. The PDF also holds its messages as a small data file, so the [Check a message record](/check/) page can show them: anyone you give the PDF to can read both, even if you cover words on its pages. That page works in the reader's browser, and the PDF is never sent to us. Expense reports and calendar records aren't sealed.
 - **Where they go:** you choose where to save them, and we don't receive them. Settings → Records you saved lists the ones you saved on this phone: Open shows a file in an app on your phone, Share uses your phone's share menu to send it to the app or person you pick, and Delete removes the file from the folder you saved it in, after asking. To open or share a file, the app makes a copy in its own temporary storage on your phone. Signing out deletes these copies, and your phone may clear them sooner.
 - **Keep them safe:** store them carefully, and only share them with people you trust.
 

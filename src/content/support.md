@@ -40,8 +40,27 @@ No. Messages are permanent and time-stamped, so both parents can rely on them. T
 
 - **Expense reports:** Money > Report gives you an Excel or PDF file.
 - **Message records:** Messages > Save a record (PDF) saves a PDF of your messages with your co-parent: all of them, the last 3 months or dates you choose. It shows who sent each one, and when it was sent and viewed. Your co-parent isn't told. Settings > Records you saved lists them, on this phone only.
+- **Sealed message records:** from version 0.5.2, each message record is sealed as you save it, so anyone you give it to can check it hasn't been changed (see below).
 - **Calendar records:** Calendar > Save a record (PDF), at the bottom, saves a PDF of the changes to your shared calendar: schedule changes, swaps, holidays and events, who made each change and when, by when an answer was asked, and how each request ended. Choose all of them, the last 3 months or dates you choose (by when the change was made). Your co-parent isn't told. Settings > Records you saved lists them, on this phone only.
 - **Receipt photos:** tap Save or share under the photo. We delete them about 3 months after they're added.
+
+### How do I check a message record someone gave me?
+
+Open [Check a message record](/check/) and choose the PDF. It says if the file is unchanged since our server sealed it, and shows the messages as our server had them. The file never leaves your device, and nobody is told.
+
+It needs the original PDF, sent as a file. A printout, a screenshot or a copy saved again by another app can't be checked. It can't tell you who was holding the phone, or if what a message says is true.
+
+### Can I cover part of a sealed record before I share it?
+
+Not in the PDF. It also holds its messages as a small data file, so words you cover or cut in a PDF app can still be read, and the seal no longer matches. To share less, save a record with fewer days. Or print it and cover the words on paper.
+
+### Why doesn't my message record have a seal?
+
+It was saved with an older version of the app, or our server couldn't be reached at that moment. The record is still complete. To get a sealed one, update the app and save it again with a good connection.
+
+### What does Evenstep see when I save a message record?
+
+For a moment, our server sees that you're saving one: it gets two short codes that stand for the file, the dates you chose and whether you included messages your block hides, but never the PDF. It keeps nothing about it. Our hosting provider's security logs may show that the request was made, and the dates it covered, for 7 days. Your co-parent isn't told. Section 16 of our [Privacy Policy](/privacy/) says more.
 
 ### Can I avoid reading heated messages straight away?
 

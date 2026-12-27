@@ -21,4 +21,4 @@ The public pages for Evenstep, a co-parenting app by Wong Shou Hong. They live a
   3. Run `python3 src/tools/build.py`, check the pages, and push.
   4. Copy the changed text back into `launch-handoff/03`–`06` in the claude.ai project.
 
-There are no cookies and no outside requests. The only script is the calendar maker's, which runs in the visitor's browser and sends nothing. The handover is `launch-handoff/07 Website handover.md` in the claude.ai project "Co Parenting App".
+There are no cookies and no outside requests. Two pages have a script of our own, which runs in the visitor's browser and sends nothing: the calendar maker, and [Check a message record](https://vauntzteam.github.io/check/), which checks a PDF sealed by the app. The handover is `launch-handoff/07 Website handover.md` in the claude.ai project "Co Parenting App".
