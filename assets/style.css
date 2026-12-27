@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--f);overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);overflow-wrap:anywhere}  /* 400: reading text is lighter than the headings and labels (founder, 27 Dec 2026) */
 .wrap{max-width:44rem;margin:0 auto;padding:0 16px}
 a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--coral);text-decoration-thickness:.14em;text-underline-offset:.2em}
 a:hover{text-decoration-color:currentColor}
@@ -162,7 +162,7 @@ table.month{width:100%;border-collapse:separate;border-spacing:3px;table-layout:
   .printurl{margin:8pt 0 0}
   body:has(.printable) main{padding:0}
 }
-.doc pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:.8em 0 1.2em;font:500 .95rem/1.6 var(--f)}
+.doc pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:.8em 0 1.2em;font:400 .95rem/1.6 var(--f)}
 .doc code{font:inherit}
 .vnote{font-size:.95rem;margin:0 0 10px}
 .tbl caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--mut);padding:0 0 6px}
@@ -207,7 +207,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mk-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:24rem){.mk-more .mk-two{grid-template-columns:1fr}}
 .mk-f{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-weight:700;font-size:.92rem;line-height:1.35}
-.mk-f input,.mk-f select,.mk-link input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);font:600 1rem/1.3 var(--f)}
+.mk-f input,.mk-f select,.mk-link input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);font:400 1rem/1.3 var(--f)}
 .mk-f input[type=date]{-webkit-appearance:none;appearance:none}
 .mk-f input::-webkit-date-and-time-value{text-align:left}
 .mk-f input::placeholder{color:var(--mut);opacity:1}
@@ -245,7 +245,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sheet .month th{font-size:.58rem}
 .sheet .month td .d{font-size:.54rem}
 .month td.a .d,.month td.b .d{color:var(--ink)}
-.pkey .pkey-n{font-weight:500;font-size:.92rem;color:var(--mut)}
+.pkey .pkey-n{font-weight:400;font-size:.92rem;color:var(--mut)}
 .mk-dates{display:none;margin:0 0 20px}
 .feast-print,.pages{display:none}
 .mk-nights{font-size:1.02rem}
@@ -320,7 +320,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* tables with short cells: they stay tables on a phone */
 .keep{margin:1em 0 1.3em}
 .keep caption{caption-side:top;text-align:left;font-size:.88rem;line-height:1.45;color:var(--mut);padding:0 0 8px}
-.keep small{font-size:.8rem;color:var(--mut);font-weight:600}
+.keep small{font-size:.8rem;color:var(--mut);font-weight:400}
 .keep .sw,.keep .sw.b{margin:0 .5em 0 0;vertical-align:middle}
 .keep.pairing td{white-space:nowrap}
 @media (max-width:40rem){

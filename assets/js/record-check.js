@@ -61,13 +61,32 @@
   function parse(bytes) { try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch (e) { return null; } }
 
   /**
-   * Whether a PDF without a seal is a record all the same: by its title, or by the data file only a sealed one has
+   * What a PDF without a seal says it is, by its title: 'no-seal' (a message record), 'calendar-record' or
+   * 'expense-report', else 'not-a-record'. A message record is also known by the data file only a sealed one has
    * (another app saved it again, and the seal went). Both sit in the file's details, which may be packed.
+   * Anyone can type a title, so it only picks the words: "looks like", never "is". And a sign of a message
+   * record wins over any other title, so one whose seal was cut off can't be passed off as a calendar record.
    */
+  var TITLES = [
+    ['no-seal', /Message record \d{4}-\d\d-\d\d to /],
+    ['calendar-record', /Calendar record \d{4}-\d\d-\d\d to /],
+    ['expense-report', /Expense report \d{4}-\d\d-\d\d/]
+  ];
+  /** The most a file's packed details may open into, all together: a real one's are far smaller. */
+  var MOST_DETAILS = 32 * 1024 * 1024;
   function titled(bytes) {
-    var text = latin(bytes), wide = 'Message record '.split('').map(function (c) { return '00' + c.charCodeAt(0).toString(16); }).join('');
-    function has(t) { return t.indexOf('message-record.json') >= 0 || /Message record \d{4}-\d\d-\d\d to /.test(t) || t.toLowerCase().indexOf(wide) >= 0 || /M\0e\0s\0s\0a\0g\0e\0 \0r\0e\0c\0o\0r\0d\0 /.test(t); }
-    if (has(text)) return Promise.resolve(true);
+    var text = latin(bytes), left = MOST_DETAILS;
+    function kindOf(t) {
+      if (t.indexOf('message-record.json') >= 0) return 'no-seal';
+      // A title may be written plainly, or as two bytes a letter: in hex, or as they are.
+      var ways = [t, /r\0e\0[cp]\0o\0r/.test(t) ? t.replace(/\0/g, '') : '', (t.match(/<FEFF[0-9A-F]+>/gi) || []).map(function (hex) {
+        return hex.slice(5, -1).replace(/[0-9A-F]{4}/gi, function (c) { return String.fromCharCode(parseInt(c, 16)); });
+      }).join('\n')];
+      for (var i = 0; i < TITLES.length; i++) for (var w = 0; w < ways.length; w++) if (TITLES[i][1].test(ways[w])) return TITLES[i][0];
+      return null;
+    }
+    var plain = kindOf(text);
+    if (plain === 'no-seal') return Promise.resolve(plain);
     var packed = [], find = /\/ObjStm\b/g, m;
     while ((m = find.exec(text)) && packed.length < 400) {
       var from = text.indexOf('stream', m.index), to = text.indexOf('endstream', from);
@@ -77,15 +96,22 @@
     }
     // The details are among the last things written.
     return packed.reverse().reduce(function (known, part) {
-      return known.then(function (yes) { return yes || unpack(trimEnd(part), 4 * 1024 * 1024).then(function (out) { return !!out && has(latin(out)); }); });
-    }, Promise.resolve(false));
+      return known.then(function (kind) {
+        if (kind === 'no-seal' || left <= 0) return kind;
+        return unpack(trimEnd(part), Math.min(left, 4 * 1024 * 1024)).then(function (out) {
+          left -= out ? out.length : 4 * 1024 * 1024;
+          var here = out && kindOf(latin(out));
+          return here === 'no-seal' ? here : kind || here;
+        });
+      });
+    }, Promise.resolve(plain)).then(function (kind) { return kind || 'not-a-record'; });
   }
   function trimEnd(part) { var n = part.length; while (n && (part[n - 1] === 10 || part[n - 1] === 13)) n--; return part.subarray(0, n); }
 
   /**
    * What a file is: { result: 'unchanged', statement, data, timeZone }, or { result } of 'changed' (a seal, but
    * not this file's), 'unknown-seal' (made with a key this page doesn't have, or in a later way), 'no-seal' (a
-   * record without one) or 'not-a-record'.
+   * message record without one), 'calendar-record' or 'expense-report' (never sealed so far), or 'not-a-record'.
    * `keys`: { id: { x, y } }, every public key we've ever signed with.
    */
   function check(bytes, keys) {
@@ -97,7 +123,7 @@
       var all = latin(bytes);
       // Any trace of a seal: it was there, and the file has been changed or added to since.
       if (all.indexOf(SEAL) >= 0 || all.indexOf(DATA) >= 0) return Promise.resolve(changed);
-      return titled(bytes).then(function (yes) { return { result: yes ? 'no-seal' : 'not-a-record' }; });
+      return titled(bytes).then(function (kind) { return { result: kind }; });
     }
     var text = fromBase64url(m[4]), signature = fromBase64url(m[5]), statement = text && parse(text);
     if (!statement || !signature || signature.length !== 64 || !smallS(signature)) return Promise.resolve(changed);
@@ -273,9 +299,15 @@
       'It looks like an Evenstep message record, but it has no seal, so we can’t tell if it’s been changed.',
       'Records saved before sealing began don’t have one, and neither does a record saved when our server couldn’t be reached. A seal can also go missing if the file is edited, or if another app saves it again.',
       'A parent can save the record again in the app to get a sealed one.']],
-    'not-a-record': ['Not an Evenstep message record', [
-      'We can’t find a seal in this file, or a sign that it’s a message record from Evenstep. So we can’t tell you anything about it.',
-      'Only message records are sealed for now, not calendar records or expense reports. A message record without a seal, saved on an iPhone, can look like this too. If this is meant to be a message record, ask for the original PDF.']],
+    'calendar-record': ['Calendar records aren’t sealed', [
+      'This looks like a calendar record from Evenstep. Only message records are sealed for now, so this page can’t tell if a calendar record has been changed.',
+      'That doesn’t mean anything is wrong with it. Either parent can save the same calendar record from the app to compare.']],
+    'expense-report': ['Expense reports aren’t sealed', [
+      'This looks like an expense report from Evenstep. Only message records are sealed for now, so this page can’t tell if an expense report has been changed.',
+      'That doesn’t mean anything is wrong with it. Either parent can save an expense report from the app to compare. It can differ if expenses have changed since.']],
+    'not-a-record': ['We don’t know this file', [
+      'We can’t find a seal in it, or a sign that it’s a message record from Evenstep. So we can’t tell you anything about it.',
+      'Only message records are sealed for now, not calendar records or expense reports. An Evenstep record without a seal, saved on an iPhone, can look like this too. If it’s meant to be a message record, ask for the original PDF, sent as a file.']],
     unread: ['We couldn’t read that file', ['Please try again. If it’s in an online drive, download it to this device first.']]
   };
 
