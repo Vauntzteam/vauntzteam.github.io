@@ -317,10 +317,10 @@
     'unknown-seal': ['We don’t know this seal', [
       'It isn’t one this page recognises, so we can’t tell you anything about this file.',
       'If this page has been open for a while, reload it and check again. If it says the same, the seal may not be ours. Ask for the original PDF, or email us.']],
-    'no-seal': ['No seal in this record', [
-      'It looks like an Evenstep message record, but it has no seal, so we can’t tell if it’s been changed.',
-      'Records saved before sealing began don’t have one, and neither does a record saved when our server couldn’t be reached. A seal can also go missing if the file is edited, or if another app saves it again.',
-      'A parent can save the record again in the app to get a sealed one.']],
+    'no-seal': ['This looks like an Evenstep message record', [
+      'It has no seal, so this page can’t tell you if it’s been changed. That’s normal for records saved before version 0.5.2.',
+      'A record saved when our server couldn’t be reached doesn’t have one either. A seal can also go missing if the file is edited, or if another app saves it again.',
+      'With version 0.5.2 or later, a parent can save the record again in the app to get a sealed one.']],
     'calendar-record': ['This looks like an Evenstep calendar record', [
       'This page only checks message records for now, so it can’t tell you if this file has been changed since it was saved. That’s the same for every calendar record, and it doesn’t mean anything is wrong with yours.',
       'To compare, either parent can save the same calendar record from the app.']],
